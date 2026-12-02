@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import GlossaryVisual from '../../components/GlossaryVisual.astro';
 import { formatDate, getGlossary, getPosts, url } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -46,6 +47,8 @@ const changed = entry.data.updated ?? entry.data.pubDate;
       {entry.data.fullName && <p class="full">{entry.data.fullName}</p>}
       <p class="standfirst">{entry.data.summary}</p>
     </header>
+
+    {entry.data.visual && <GlossaryVisual visual={entry.data.visual} />}
 
     <div class="prose">
       <Content />

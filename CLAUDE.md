@@ -40,9 +40,17 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
    pubDate: "2026-12-02"
    updated: "2027-01-10"                         # optional, when rewritten
    related: ["economics-of-agentic-ai"]          # optional, slugs from src/content/writing
+   visual:                                       # optional, one per entry (see below)
+     kind: flow
+     title: "How RAG answers a question"
+     steps:                                      # 2 to 6 steps
+       - label: "You ask a question"
+         note: "About something the AI was never trained on"
+     caveat: "Where it falls short, in one sentence."   # optional
    draft: false
    ---
    ```
+   Visuals are drawn by `src/components/GlossaryVisual.astro` in the site's colours, with dark mode. Use `kind: flow` when the concept is a process. Use `kind: image` (`src: ../../assets/glossary/<slug>.png`, `alt`, optional `caption`) for an AI illustration, when a picture explains it better than steps.
 3. Body: plain paragraphs, no headings. Usual shape: what it is, his analogy, how it works, a real example, where it falls short, a one-line "In short" summary. About 250 to 400 words.
 4. **No employer specifics, ever.** Never name Euromonitor, Passport, Passport AI or any client, product, project, number or decision from his work, even if it's public. Talk about it conceptually instead: "One example I've come across..." or "In my experience...", described generically (e.g. "a business with years of published reports"). This is his rule for the whole Glossary (Dec 2026).
 

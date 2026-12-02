@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+type Visual = NonNullable<CollectionEntry<'glossary'>['data']['visual']>;
+interface Props { visual: Visual }
+const { visual } = Astro.props;
+---
+
+{visual.kind === 'flow' && (
+  <figure class="flow" aria-label={visual.title}>
+    <figcaption class="title">{visual.title}</figcaption>
+    <ol>
+      {visual.steps.map((step, i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <strong>{step.label}</strong>
+          <span class="note">{step.note}</span>
+        </li>
+      ))}
+    </ol>
+    {visual.caveat && (
+      <p class="caveat"><span class="flag">Where it falls short</span>{visual.caveat}</p>
+    )}
+  </figure>
+)}
+
+{visual.kind === 'image' && (
+  <figure class="illustration">
+    <Image src={visual.src} alt={visual.alt} widths={[608, 1216]} sizes="(max-width: 680px) 100vw, 38rem" />
+    {visual.caption && <figcaption>{visual.caption}</figcaption>}
+  </figure>
+)}
+
+<style>
+  figure { margin: 0 0 2.5rem; max-width: 46rem; font-family: var(--sans); }
+
+  .flow {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+  .title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  li { position: relative; display: flex; flex-direction: column; gap: 0.3rem; }
+  /* Arrow between steps */
+  li:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -1.4rem;
+    top: 0.15rem;
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .num {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: var(--paper-raised);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  strong { font-weight: 650; font-size: 1rem; line-height: 1.25; color: var(--ink); }
+  .note { font-size: 0.88rem; line-height: 1.4; color: var(--ink-soft); }
+  .caveat {
+    margin: 1.25rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--rule);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .flag { display: block; font-weight: 650; color: var(--ink); margin-bottom: 0.15rem; }
+
+  @media (max-width: 680px) {
+    ol { grid-auto-flow: row; gap: 1.1rem; }
+    li { padding-left: 2.6rem; }
+    .num { position: absolute; left: 0; top: -0.1rem; margin: 0; }
+    li:not(:last-child)::after { content: '↓'; right: auto; left: 0.55rem; top: auto; bottom: -1.15rem; }
+  }
+
+  .illustration img { width: 100%; height: auto; border-radius: 6px; }
+  .illustration figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--ink-faint); }
+</style>

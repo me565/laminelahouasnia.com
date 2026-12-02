@@ -17,13 +17,30 @@ const writing = defineCollection({
 // Glossary: AI concepts explained in Lamine's own words, one file per term.
 const glossary = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/glossary' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     term: z.string(), // as shown in the list, e.g. "RAG"
     fullName: z.string().optional(), // e.g. "Retrieval-augmented generation"
     summary: z.string(), // one plain sentence for the list and search results
     pubDate: z.coerce.date(),
     updated: z.coerce.date().optional(),
     related: z.array(z.string()).default([]), // slugs of articles in src/content/writing
+    // One visual per entry: a how-it-works flow diagram, or an illustration.
+    visual: z
+      .discriminatedUnion('kind', [
+        z.object({
+          kind: z.literal('flow'),
+          title: z.string(),
+          steps: z.array(z.object({ label: z.string(), note: z.string() })).min(2).max(6),
+          caveat: z.string().optional(), // shown under the flow, e.g. where it falls short
+        }),
+        z.object({
+          kind: z.literal('image'),
+          src: image(), // file in src/assets/glossary/
+          alt: z.string(),
+          caption: z.string().optional(),
+        }),
+      ])
+      .optional(),
     draft: z.boolean().default(false),
   }),
 });
