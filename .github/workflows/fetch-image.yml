@@ -1,6 +1,7 @@
 # Downloads a generated image from a temporary signed URL (e.g. OpenRouter)
-# and keeps it as a short-lived run artifact, so Claude can check it and
-# pull it into the site. Changes nothing on the live site; stores no keys.
+# and commits it to the separate `image-inbox` branch, so Claude can check it
+# and pull it into the site. Never touches `main`, so nothing changes on the
+# live site; stores no keys.
 # Run with: gh workflow run fetch-image.yml -f url=... -f name=slug.png
 name: Fetch image
 on:
@@ -13,7 +14,7 @@ on:
         description: File name to save as, e.g. context-window.png
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -27,8 +28,17 @@ jobs:
           case "$URL" in https://openrouter.ai/*|https://storage.googleapis.com/*) ;; *) echo "URL not allowed"; exit 1;; esac
           curl -fsSL --max-filesize 20000000 -o "$NAME" "$URL"
           file "$NAME"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: image
-          path: ${{ inputs.name }}
-          retention-days: 2
+      - name: Commit to image-inbox branch
+        env:
+          NAME: ${{ inputs.name }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir inbox && cd inbox
+          git init -q -b image-inbox
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin image-inbox; then git checkout -q -B image-inbox FETCH_HEAD; fi
+          cp "../$NAME" .
+          git add -A && git commit -q -m "Fetched $NAME" && git push -q origin image-inbox
