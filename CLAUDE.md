@@ -7,7 +7,7 @@ Lamine Lahouasnia's personal website: a home page, an About (bio) page and a blo
 - Always write "Gen AI" (never "Generative AI" or "GenAI"). His title is "Director of Gen AI".
 - British English spelling.
 - Family details (names, children, schools, where he lives) never go on the site. Heritage, triathlon and volunteering get a light mention only. The games studio can be featured.
-- Keep the design system in `src/styles/global.css` (tokens on `:root`, dark mode via `prefers-color-scheme`). Don't add new colours or fonts without asking.
+- Keep the design system in `src/styles/global.css` (tokens on `:root`, dark mode via `prefers-color-scheme`). Don't add new colours or fonts without asking. The one accent is electric violet (`--accent`, #7b2cff light / #b69bff dark), chosen Dec 2026 to replace ultramarine and to stay clear of Anthropic's orange; AI illustrations use the same violet as their single highlight.
 
 ## Publishing an article
 

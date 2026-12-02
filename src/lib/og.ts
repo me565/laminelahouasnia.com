@@ -10,7 +10,7 @@ const H = 630;
 const NIGHT = '#161816';
 const INK = '#e9ebe7';
 const SOFT = '#a4aaa6';
-const BLUE = '#9aa7ff';
+const BLUE = '#b69bff'; // accent (violet), dark-mode shade
 
 const fontDir = path.resolve('node_modules/@fontsource/schibsted-grotesk/files');
 const fonts = [
