@@ -1,0 +1,34 @@
+# Downloads a generated image from a temporary signed URL (e.g. OpenRouter)
+# and keeps it as a short-lived run artifact, so Claude can check it and
+# pull it into the site. Changes nothing on the live site; stores no keys.
+# Run with: gh workflow run fetch-image.yml -f url=... -f name=slug.png
+name: Fetch image
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Signed image URL (expires; contains no API key)
+        required: true
+      name:
+        description: File name to save as, e.g. context-window.png
+        required: true
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+        run: |
+          case "$NAME" in *[!A-Za-z0-9._-]*|'') echo "Bad file name"; exit 1;; esac
+          case "$URL" in https://openrouter.ai/*|https://storage.googleapis.com/*) ;; *) echo "URL not allowed"; exit 1;; esac
+          curl -fsSL --max-filesize 20000000 -o "$NAME" "$URL"
+          file "$NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image
+          path: ${{ inputs.name }}
+          retention-days: 2
