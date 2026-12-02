@@ -3,20 +3,13 @@ term: "RAG"
 fullName: "Retrieval-augmented generation"
 summary: "A way of letting AI consult a library it was never trained on, so its answers point back to a real source. Great for words, not for numbers."
 pubDate: "2026-12-02"
+updated: "2026-12-03"
 related: ["humans-are-terrible-fact-checkers", "economics-of-agentic-ai"]
 visual:
-  kind: flow
-  title: "How RAG answers a question"
-  steps:
-    - label: "You ask a question"
-      note: "About something the AI was never trained on"
-    - label: "It searches the library"
-      note: "An index of your own documents"
-    - label: "It pulls the best passages"
-      note: "The few chunks of text that answer it"
-    - label: "It answers, with sources"
-      note: "Its training plus those passages, pointing back to the report"
-  caveat: "Need a number calculated, like market size per capita? That's a job for a calculator on the database, not a search."
+  kind: image
+  src: ../../assets/glossary/rag.png
+  alt: "A woman sits at a reading desk beside a tall bookshelf. One book is missing from the shelf, leaving a gap; that book, the only violet one, lies open in front of her, and she points to a line on its page."
+  caption: "Before answering, it goes to the library and pulls the right book. The gap on the shelf shows exactly where the answer came from."
 ---
 
 AI models are incredibly powerful, but they only know what they've been trained on. That's mostly public text, and it's always finite. Ask about something live, or something private that was never in the public domain, and the model simply doesn't have it.
