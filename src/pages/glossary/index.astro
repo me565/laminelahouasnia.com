@@ -37,6 +37,7 @@ const termSetSchema = {
             {t.data.fullName && <span class="full">{t.data.fullName}</span>}
           </a>
           <p>{t.data.summary}</p>
+          <span class="more" aria-hidden="true">Read the full explanation <span class="arrow">→</span></span>
         </li>
       ))}
     </ul>
@@ -48,8 +49,34 @@ const termSetSchema = {
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; }
   .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
   .terms { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 46rem; }
-  .terms li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+  .terms li {
+    position: relative;
+    padding: 1.25rem 1rem;
+    margin-inline: -1rem;
+    border-top: 1px solid var(--rule);
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+  }
+  .terms li:hover, .terms li:focus-within { background: var(--paper-raised); }
   .terms a { font-family: var(--sans); color: var(--ink); text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  /* The whole row is the link: stretch the title link over the entry. */
+  .terms a::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
+  .terms a:focus-visible { outline: none; }
+  .terms li:has(a:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .more {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .arrow { display: inline-block; transition: transform 0.15s ease; }
+  .terms li:hover .arrow { transform: translateX(3px); }
+  @media (max-width: 560px) {
+    .terms li { margin-inline: 0; padding-inline: 0; }
+  }
+  .terms li:hover .more { text-decoration: underline; text-underline-offset: 0.18em; }
   .term { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
   .full { font-size: 1rem; color: var(--ink-faint); }
   .terms a:hover .term { color: var(--blue); text-decoration: underline; }
