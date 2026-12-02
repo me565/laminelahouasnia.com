@@ -44,7 +44,7 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
    ---
    ```
 3. Body: plain paragraphs, no headings. Usual shape: what it is, his analogy, how it works, a real example, where it falls short, a one-line "In short" summary. About 250 to 400 words.
-4. Euromonitor examples only if already public (e.g. Passport AI search). Never client names, internal numbers or unreleased work.
+4. **No employer specifics, ever.** Never name Euromonitor, Passport, Passport AI or any client, product, project, number or decision from his work, even if it's public. Talk about it conceptually instead: "One example I've come across..." or "In my experience...", described generically (e.g. "a business with years of published reports"). This is his rule for the whole Glossary (Dec 2026).
 
 The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
 
