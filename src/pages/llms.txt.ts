@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { LEXICON, SITE, getPosts } from '../lib/site';
+import { LEXICON, SITE, getGlossary, getPosts } from '../lib/site';
 
 // A plain-text guide to the site for AI tools (llmstxt.org format).
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getPosts();
+  const terms = await getGlossary();
   const abs = (p: string) => new URL(p, site).href;
   const lines = [
     `# ${SITE.name}`,
@@ -12,11 +13,16 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `- [About](${abs('/about/')}): biography and career`,
     `- [Writing](${abs('/writing/')}): all articles`,
+    `- [Glossary](${abs('/glossary/')}): AI concepts explained in plain English`,
     `- [LinkedIn](${SITE.linkedin})`,
     '',
     '## Ideas he has named',
     '',
     ...LEXICON.map((i) => `- [${i.term}](${abs(`/writing/${i.slug}/`)}): ${i.meaning}`),
+    '',
+    '## Glossary',
+    '',
+    ...terms.map((t) => `- [${t.data.term}${t.data.fullName ? ` (${t.data.fullName})` : ''}](${abs(`/glossary/${t.id}/`)}): ${t.data.summary}`),
     '',
     '## Articles',
     '',

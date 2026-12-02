@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getGlossary, getPosts, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const terms = await getGlossary();
+  return terms.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const posts = await getPosts();
+const related = entry.data.related
+  .map((slug) => posts.find((p) => p.id === slug))
+  .filter((p): p is (typeof posts)[number] => Boolean(p));
+
+const site = Astro.site!;
+const pageUrl = new URL(url(`/glossary/${entry.id}/`), site).href;
+const label = entry.data.fullName ? `${entry.data.term} (${entry.data.fullName})` : entry.data.term;
+const termSchema = {
+  '@type': 'DefinedTerm',
+  '@id': `${pageUrl}#term`,
+  name: entry.data.term,
+  ...(entry.data.fullName && { alternateName: entry.data.fullName }),
+  description: entry.data.summary,
+  url: pageUrl,
+  inDefinedTermSet: new URL(url('/glossary/'), site).href + '#set',
+};
+const changed = entry.data.updated ?? entry.data.pubDate;
+---
+
+<Base
+  title={`${label}, explained`}
+  description={entry.data.summary}
+  current="glossary"
+  type="article"
+  image={`/og/glossary-${entry.id}.png`}
+  published={entry.data.pubDate}
+  schema={[termSchema]}
+>
+  <article class="wrap page">
+    <p class="crumb"><a href={url('/glossary/')}>Glossary</a></p>
+    <header class="head">
+      <h1>{entry.data.term}</h1>
+      {entry.data.fullName && <p class="full">{entry.data.fullName}</p>}
+      <p class="standfirst">{entry.data.summary}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Where I've written about this</h2>
+        <ul>
+          {related.map((p) => (
+            <li><a href={url(`/writing/${p.id}/`)}>{p.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="stamp">
+      {entry.data.updated ? 'Updated' : 'Written'} <time datetime={changed.toISOString()}>{formatDate(changed)}</time>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .page { padding-top: clamp(2rem, 6vw, 4rem); }
+  .crumb { font-family: var(--sans); font-size: 0.95rem; margin-bottom: 1rem; }
+  .crumb a { color: var(--ink-faint); text-decoration: none; }
+  .crumb a:hover { color: var(--blue); text-decoration: underline; }
+  .head { max-width: 46rem; margin-bottom: 2.5rem; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .full { font-family: var(--sans); font-size: 1.2rem; color: var(--ink-faint); margin: 0.6rem 0 0; }
+  .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--ink-soft); margin-top: 1.25rem; max-width: var(--measure); }
+  .related {
+    max-width: var(--measure);
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+  }
+  .related h2 { font-size: 1.05rem; margin-bottom: 0.75rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; }
+  .related li { margin-bottom: 0.5rem; }
+  .stamp { max-width: var(--measure); margin-top: 2rem; font-family: var(--sans); font-size: 0.9rem; color: var(--ink-faint); }
+</style>

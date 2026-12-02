@@ -26,6 +26,28 @@ Lamine Lahouasnia's personal website: a home page, an About (bio) page and a blo
 
 If a new piece introduces a named idea, consider adding it to `LEXICON` in `src/lib/site.ts` (the "Ideas I've named" list on the home page).
 
+## Adding a glossary entry
+
+The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for business readers. Entries come from a short interview with him, written up in his voice (see the `glossary-entry` and `lamine-voice` skills), never from generic definitions.
+
+1. Add a Markdown file to `src/content/glossary/`. The file name becomes the URL: `src/content/glossary/context-window.md` → `/glossary/context-window/`.
+2. Front matter:
+   ```yaml
+   ---
+   term: "RAG"                                   # as shown in the list
+   fullName: "Retrieval-augmented generation"    # optional
+   summary: "One plain sentence for the list and search results."
+   pubDate: "2026-12-02"
+   updated: "2027-01-10"                         # optional, when rewritten
+   related: ["economics-of-agentic-ai"]          # optional, slugs from src/content/writing
+   draft: false
+   ---
+   ```
+3. Body: plain paragraphs, no headings. Usual shape: what it is, his analogy, how it works, a real example, where it falls short, a one-line "In short" summary. About 250 to 400 words.
+4. Euromonitor examples only if already public (e.g. Passport AI search). Never client names, internal numbers or unreleased work.
+
+The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
+
 ## Search, sharing and analytics
 
 - Every page carries schema.org structured data: a Person (Lamine, `personSchema` in `src/lib/site.ts`) and the WebSite; articles add a BlogPosting authored by him. Keep the Person's job title and `sameAs` links current.

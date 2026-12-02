@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getGlossary, url } from '../../lib/site';
+
+const terms = await getGlossary();
+const site = Astro.site!;
+const pageUrl = new URL(url('/glossary/'), site).href;
+const termSetSchema = {
+  '@type': 'DefinedTermSet',
+  '@id': `${pageUrl}#set`,
+  name: 'AI glossary',
+  url: pageUrl,
+  inLanguage: 'en-GB',
+  author: { '@id': new URL('/#person', site).href },
+  hasDefinedTerm: terms.map((t) => ({ '@id': new URL(url(`/glossary/${t.id}/`), site).href + '#term' })),
+};
+---
+
+<Base
+  title="Glossary"
+  description="AI concepts explained in plain English by Lamine Lahouasnia, the way he explains them to clients and colleagues."
+  current="glossary"
+  schema={[termSetSchema]}
+>
+  <div class="wrap page">
+    <h1>Glossary</h1>
+    <p class="lede">
+      AI concepts in plain English, the way I explain them to clients and colleagues. No maths, just what each idea is,
+      how it works and where it falls short.
+    </p>
+
+    <ul class="terms">
+      {terms.map((t) => (
+        <li>
+          <a href={url(`/glossary/${t.id}/`)}>
+            <span class="term">{t.data.term}</span>
+            {t.data.fullName && <span class="full">{t.data.fullName}</span>}
+          </a>
+          <p>{t.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(2rem, 6vw, 4rem); }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; }
+  .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
+  .terms { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 46rem; }
+  .terms li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+  .terms a { font-family: var(--sans); color: var(--ink); text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .term { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
+  .full { font-size: 1rem; color: var(--ink-faint); }
+  .terms a:hover .term { color: var(--blue); text-decoration: underline; }
+  .terms p { margin: 0.4rem 0 0; color: var(--ink-soft); }
+</style>
