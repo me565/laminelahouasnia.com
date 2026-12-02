@@ -92,13 +92,13 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
   .intro { padding-bottom: clamp(2rem, 5vw, 4rem); }
   h1 {
     font-size: clamp(3.2rem, 8.4vw, 6.6rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 0.9;
     margin-bottom: 1.5rem;
   }
   .role {
-    font-family: var(--sans);
+    font-family: var(--display);
     font-size: clamp(1.05rem, 2vw, 1.25rem);
     font-weight: 500;
     color: var(--night-ink);
@@ -123,7 +123,7 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
   }
   .entry { margin: 0; }
   .lexicon dt {
-    font-family: var(--sans);
+    font-family: var(--display);
     font-weight: 700;
     font-size: 1.2rem;
     letter-spacing: -0.01em;
@@ -135,7 +135,7 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
   .source {
     display: block;
     margin-top: 0.35rem;
-    font-family: var(--sans);
+    font-family: var(--display);
     font-size: 0.85rem;
     color: var(--ink-faint);
   }
@@ -146,7 +146,7 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    font-family: var(--sans);
+    font-family: var(--display);
   }
   .latest {
     list-style: none;
@@ -157,13 +157,13 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
   .latest li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
   .latest time {
     display: block;
-    font-family: var(--sans);
+    font-family: var(--display);
     font-size: 0.9rem;
     color: var(--ink-faint);
     margin-bottom: 0.2rem;
   }
   .latest .t {
-    font-family: var(--sans);
+    font-family: var(--display);
     font-weight: 650;
     font-size: 1.25rem;
     line-height: 1.25;

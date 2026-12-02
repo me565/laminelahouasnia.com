@@ -46,7 +46,7 @@ const termSetSchema = {
 
 <style>
   .page { padding-top: clamp(2rem, 6vw, 4rem); }
-  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
   .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
   .terms { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 46rem; }
   .terms li {
@@ -58,7 +58,7 @@ const termSetSchema = {
     transition: background-color 0.15s ease;
   }
   .terms li:hover, .terms li:focus-within { background: var(--paper-raised); }
-  .terms a { font-family: var(--sans); color: var(--ink); text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .terms a { font-family: var(--display); color: var(--ink); text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
   /* The whole row is the link: stretch the title link over the entry. */
   .terms a::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
   .terms a:focus-visible { outline: none; }
@@ -66,7 +66,7 @@ const termSetSchema = {
   .more {
     display: inline-block;
     margin-top: 0.6rem;
-    font-family: var(--sans);
+    font-family: var(--display);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--accent);

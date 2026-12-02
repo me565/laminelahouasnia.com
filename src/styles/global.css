@@ -1,6 +1,6 @@
-@import '@fontsource-variable/schibsted-grotesk';
-@import '@fontsource-variable/source-serif-4';
-@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/literata';
+@import '@fontsource-variable/literata/wght-italic.css';
 
 :root {
   /* Cool archival paper, graphite ink, one electric violet accent (Dec 2026). */
@@ -16,8 +16,8 @@
   --night-ink: #e9ebe7;
   --night-soft: #a4aaa6;
 
-  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
 
   --measure: 38rem;
   --wide: 68rem;
@@ -74,8 +74,8 @@ a:hover { color: var(--accent-hover); text-decoration-thickness: 0.12em; }
 }
 
 h1, h2, h3 {
-  font-family: var(--sans);
-  font-weight: 700;
+  font-family: var(--display);
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
   margin: 0;
@@ -90,7 +90,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
   top: 0.5rem;
   background: var(--paper-raised);
   padding: 0.5rem 0.75rem;
-  font-family: var(--sans);
+  font-family: var(--display);
   z-index: 10;
 }
 .skip:focus { left: 0.5rem; }
