@@ -21,4 +21,4 @@ To be honest, I'm not innocent of it myself. Some of what I first posted on Link
 
 Better prompting mattered a couple of years ago, and it's largely redundant now. What matters is context: giving the AI your taste, your expertise and your standards. I use a voice skill that has learned from years of my own emails and messages, so drafts sound like me rather than like everyone else. Then I check for the giveaways before anything goes out.
 
-In short, AI slop is what you get when nobody puts themselves into the work. Your taste and expertise are the fix.
+AI slop is what you get when nobody puts themselves into the work, and your own taste and expertise are what fix it.
