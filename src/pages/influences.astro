@@ -105,44 +105,49 @@ const groups = [
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
   .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
 
-  .group { margin-top: clamp(2.5rem, 6vw, 4rem); max-width: 52rem; }
+  .group { margin-top: clamp(2.5rem, 6vw, 4rem); }
   .group h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 0.4rem; }
   .intro { margin: 0 0 1.5rem; color: var(--ink-soft); max-width: var(--measure); }
 
-  .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  /* Up to three cards a row on wide screens, two on tablets, one on phones.
+     Cards in a row share a height, with the TikTok link on the bottom edge. */
+  .people {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  @media (max-width: 960px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .people { grid-template-columns: 1fr; } }
+
   .person {
     display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    column-gap: 1.2rem;
-    align-items: start;
+    grid-template-columns: 3.6rem 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 0.9rem;
+    row-gap: 0.8rem;
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 8px;
-    padding: 1.2rem 1.3rem 1.1rem;
+    padding: 1.2rem 1.25rem 1.1rem;
   }
-  .person > :not(.avatar) { grid-column: 2; }
   .avatar {
-    grid-row: 1 / span 3;
-    width: 4.5rem; height: 4.5rem;
+    grid-row: 1; grid-column: 1;
+    width: 3.6rem; height: 3.6rem;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--paper-raised);
     box-shadow: 0 0 0 1px var(--rule);
   }
-  @media (max-width: 520px) {
-    .person { grid-template-columns: 3.4rem 1fr; column-gap: 0.9rem; row-gap: 0.6rem; }
-    .avatar { grid-row: 1; width: 3.4rem; height: 3.4rem; }
-    .who { align-self: center; margin-bottom: 0; }
-    .person > :is(p, .follow):not(.avatar) { grid-column: 1 / -1; }
-  }
-  .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; margin-bottom: 0.45rem; }
-  h3 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+  .who { grid-row: 1; grid-column: 2; align-self: center; display: grid; gap: 0.15rem; }
+  .person > :is(p, .follow):not(.avatar) { grid-column: 1 / -1; }
+  h3 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
   .topic {
-    font-family: var(--display); font-size: 0.75rem; font-weight: 600;
+    font-family: var(--display); font-size: 0.72rem; font-weight: 600;
     letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
   }
-  .person p { margin: 0 0 0.75rem; max-width: 44rem; }
-  .follow { font-family: var(--display); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+  .person p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .follow { align-self: end; font-family: var(--display); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
   .follow:hover { text-decoration: underline; }
 
   .stamp { margin-top: 3rem; font-family: var(--display); font-size: 0.9rem; color: var(--ink-faint); }
