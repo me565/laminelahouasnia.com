@@ -23,7 +23,7 @@ const faces = [
   <section class="hero" aria-labelledby="hero-name">
     <div class="wrap hero-grid">
       <div class="photo">
-        <Image src={portrait} alt="Black-and-white portrait of Lamine Lahouasnia" width={400} height={400} loading="eager" />
+        <Image src={portrait} alt="Black-and-white portrait of Lamine Lahouasnia" width={400} height={400} loading="eager" fetchpriority="high" />
       </div>
       <div class="intro">
         <h1 id="hero-name">Lamine<br />Lahouasnia</h1>
@@ -45,7 +45,7 @@ const faces = [
       {latest.map((post) => (
         <li class="card">
           <div class="pic">
-            {post.data.image && <Image src={post.data.image.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+            {post.data.image && <Image src={post.data.image.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
           </div>
           <div class="text">
             <a href={url(`/writing/${post.id}/`)}><span class="title">{post.data.title}</span></a>
@@ -67,7 +67,7 @@ const faces = [
       {newestTerms.map((t) => (
         <li class="card">
           <div class="pic">
-            {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+            {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
           </div>
           <div class="text">
             <a href={url(`/glossary/${t.id}/`)}><span class="title">{t.data.term}</span></a>

@@ -8,7 +8,7 @@
   --paper-raised: #f6f7f4;
   --ink: #1b1e1c;
   --ink-soft: #4f5653;
-  --ink-faint: #7d8480;
+  --ink-faint: #656c68; /* darkened from #7d8480 (Dec 2026) to pass WCAG AA contrast */
   --rule: #c9cdc8;
   --accent: #5b2a86;
   --accent-hover: #421f63;

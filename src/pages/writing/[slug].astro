@@ -68,7 +68,7 @@ const articleSchema = {
 
     {post.data.image && (
       <figure class="lead">
-        <Image src={post.data.image.src} alt={post.data.image.alt} widths={[736, 1472]} sizes="(max-width: 800px) 100vw, 736px" loading="eager" />
+        <Image src={post.data.image.src} alt={post.data.image.alt} widths={[736, 1472]} sizes="(max-width: 800px) 100vw, 736px" loading="eager" fetchpriority="high" />
       </figure>
     )}
 

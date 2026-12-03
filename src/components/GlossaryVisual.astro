@@ -27,7 +27,7 @@ const { visual } = Astro.props;
 
 {visual.kind === 'image' && (
   <figure class="illustration">
-    <Image src={visual.src} alt={visual.alt} widths={[608, 1216]} sizes="(max-width: 680px) 100vw, 38rem" />
+    <Image src={visual.src} alt={visual.alt} widths={[608, 1216]} sizes="(max-width: 680px) 100vw, 38rem" loading="eager" fetchpriority="high" />
     {visual.caption && <figcaption>{visual.caption}</figcaption>}
   </figure>
 )}

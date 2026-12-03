@@ -63,9 +63,9 @@ const data = JSON.stringify({
               {n.kind === 'glossary'
                 ? <circle class="dot" r={r} />
                 : <rect class="doc" x={-r} y={-r} width={r * 2} height={r * 2} rx="3" />}
-              <a href={n.href} aria-label={n.title}>
+              <a href={n.href} aria-label={n.label}>
                 <text y={r + 20}>
-                  {wrap(n.label, 18).map((line, i) => <tspan x="0" dy={i === 0 ? 0 : "1.25em"}>{line}</tspan>)}
+                  {wrap(n.label, 18).map((line, i, all) => <tspan x="0" dy={i === 0 ? 0 : "1.25em"}>{i < all.length - 1 ? `${line} ` : line}</tspan>)}
                 </text>
               </a>
             </g>

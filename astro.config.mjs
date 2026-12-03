@@ -15,4 +15,6 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   integrations: [sitemap(), mdx(), entryPoints()],
+  // Inline the small stylesheets so the first paint doesn't wait on an extra request.
+  build: { inlineStylesheets: 'always' },
 });
