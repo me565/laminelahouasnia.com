@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getGlossary, url } from '../../lib/site';
+import { Image } from 'astro:assets';
+import { getGlossary, url, formatDate } from '../../lib/site';
 
 const terms = await getGlossary();
 const site = Astro.site!;
@@ -29,17 +30,31 @@ const termSetSchema = {
       how it works and where it falls short.
     </p>
 
-    <ul class="terms">
-      {terms.map((t) => (
-        <li>
-          <a href={url(`/glossary/${t.id}/`)}>
-            <span class="term">{t.data.term}</span>
-            {t.data.fullName && <span class="full">{t.data.fullName}</span>}
-          </a>
-          <p>{t.data.summary}</p>
-          <span class="more" aria-hidden="true">Read the full explanation <span class="arrow">→</span></span>
-        </li>
-      ))}
+    <ul class="cards">
+      {terms.map((t) => {
+        const pic = t.data.visual?.kind === 'image' ? t.data.visual.src : undefined;
+        return (
+          <li class="card">
+            <div class="pic">
+              {pic ? (
+                <Image src={pic} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />
+              ) : (
+                <div class="fallback" aria-hidden="true">
+                  <svg viewBox="50 130 400 260"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>
+                </div>
+              )}
+            </div>
+            <div class="text">
+              <a href={url(`/glossary/${t.id}/`)}>
+                <span class="term">{t.data.term}</span>
+                {t.data.fullName && <span class="full">{t.data.fullName}</span>}
+              </a>
+              <p>{t.data.summary}</p>
+              <time datetime={(t.data.updated ?? t.data.pubDate).toISOString()}>{formatDate(t.data.updated ?? t.data.pubDate)}</time>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </Base>
@@ -48,37 +63,65 @@ const termSetSchema = {
   .page { padding-top: clamp(2rem, 6vw, 4rem); }
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
   .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
-  .terms { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 46rem; }
-  .terms li {
+
+  /* Equal cards: every picture is cropped to 16:9, cards in a row stretch to the
+     same height and the date sits on the bottom edge, so the grid lines up. */
+  .cards {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+  @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
     position: relative;
-    padding: 1.25rem 1rem;
-    margin-inline: -1rem;
-    border-top: 1px solid var(--rule);
-    border-radius: 4px;
-    transition: background-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.15s ease;
   }
-  .terms li:hover, .terms li:focus-within { background: var(--paper-raised); }
-  .terms a { font-family: var(--display); color: var(--ink); text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
-  /* The whole row is the link: stretch the title link over the entry. */
-  .terms a::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
-  .terms a:focus-visible { outline: none; }
-  .terms li:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .more {
-    display: inline-block;
-    margin-top: 0.6rem;
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fallback { width: 100%; height: 100%; display: grid; place-items: center; color: #b69bff; }
+  .fallback svg { width: 34%; height: auto; }
+
+  .text { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
+  .text a {
     font-family: var(--display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.6rem;
   }
-  .arrow { display: inline-block; transition: transform 0.15s ease; }
-  .terms li:hover .arrow { transform: translateX(3px); }
-  @media (max-width: 560px) {
-    .terms li { margin-inline: 0; padding-inline: 0; }
+  /* The whole card is the link. */
+  .text a::after { content: ''; position: absolute; inset: 0; }
+  .text a:focus-visible { outline: none; }
+  .term { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .card:hover .term { color: var(--accent); }
+  .full { font-size: 0.9rem; color: var(--ink-faint); }
+  .text p {
+    margin: 0.45rem 0 0.9rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
   }
-  .terms li:hover .more { text-decoration: underline; text-underline-offset: 0.18em; }
-  .term { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
-  .full { font-size: 1rem; color: var(--ink-faint); }
-  .terms a:hover .term { color: var(--accent); text-decoration: underline; }
-  .terms p { margin: 0.4rem 0 0; color: var(--ink-soft); }
+  time {
+    margin-top: auto;
+    font-family: var(--display);
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
