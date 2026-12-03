@@ -13,14 +13,14 @@
     "writing/three-ai-predictions-2026": "3 AI Predictions for 2026"
   },
   "reviewed": {
-    "glossary/context-window": "8c8e631390dd",
-    "glossary/hallucination": "881689ea66b9",
-    "glossary/model-collapse": "fee3ff039419",
-    "glossary/prompt-injection": "1dbbff3b8f5f",
-    "glossary/rag": "5bde36e10cf5",
-    "glossary/temperature-and-top-p": "57e4c6c1fe53",
-    "glossary/velocity-sickness": "9e71c72a8b86",
-    "glossary/vibe-check": "0ab990af1b59",
+    "glossary/context-window": "daa68ca5f86e",
+    "glossary/hallucination": "a3cfcc52e0f9",
+    "glossary/model-collapse": "61ad2e427393",
+    "glossary/prompt-injection": "8bbe9188c329",
+    "glossary/rag": "ba16721e2987",
+    "glossary/temperature-and-top-p": "33030569c589",
+    "glossary/velocity-sickness": "9220e06192b2",
+    "glossary/vibe-check": "4c319d2ce56b",
     "writing/crisis-of-consistency": "f17a1c5d9eb9",
     "writing/economics-of-agentic-ai": "4fd7d7231421",
     "writing/feel-right-versus-be-right": "e9b2aaad7585",
@@ -31,7 +31,7 @@
     "writing/the-plausibility-trap": "f997b3c61c74",
     "writing/the-symmetry-tax": "33736db39b87",
     "writing/three-ai-predictions-2026": "3f93355cef32",
-    "glossary/human-in-the-loop": "b97c5679f8eb",
+    "glossary/human-in-the-loop": "6d2dd52ef43a",
     "glossary/ai-slop": "e7e22e46c691"
   },
   "links": [

@@ -20,6 +20,6 @@ It works in three steps. First the library gets indexed. When a question comes i
 
 One example I've come across is a business sitting on years of its own published reports. Out of the box, an AI model has never read any of them. Index them, let the AI search them, and every answer points back to a real report the business can stand behind.
 
-Where RAG falls short is numbers. It searches text, so it can find a growth rate quoted in a report... but a report is a snapshot in time, and the statistics behind it get updated quarterly or annually. And if the number needs calculating, say market size per capita, it's probably not written down anywhere. You'd need to retrieve the market size, retrieve the population and divide one by the other. That's a calculation, not a search, and RAG can't do it. For that, the AI needs a calculator pointed at the actual database.
+Where RAG falls short is numbers. It searches text, so it can find a growth rate quoted in a report... but a report is a snapshot in time, and the statistics behind it get updated quarterly or annually. And if the number needs calculating, say market size per capita, it's probably not written down anywhere. You'd need to retrieve the market size, retrieve the population and divide one by the other. That's a calculation, and RAG can't do it. For that, the AI needs a calculator pointed at the actual database.
 
 In short, RAG extends what AI knows and grounds its answers in real sources. Use it for words, not numbers.

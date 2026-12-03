@@ -18,8 +18,8 @@ The trouble is that a couple of good runs tell you very little. AI doesn't give 
 
 The grown-up, professional version is evals, short for evaluations. Instead of eyeballing a few outputs, you set out what good looks like across several criteria, build a set of test cases, and measure accuracy systematically. Because it's repeatable, you can run it again every time you change something and see whether you've made things better or worse. Vibe checks are manual, so they can't scale like that, and they depend on whoever happens to be looking.
 
-One example I've come across is in my own work on the illustrations for this site. The first few images looked great, and it would have been easy to call the process done. Once I started logging every image against the same checks, only three in ten were passing first time. That log was the step from vibe check to eval.
+I saw this in my own work on the illustrations for this site. The first few images looked great, and it would have been easy to call the process done. Once I started logging every image against the same checks, only three in ten were passing first time. That log was the step from vibe check to eval.
 
-To be fair to vibe checks, they aren't worthless. They're the right way to start, and they catch things a scorecard can miss, like tone. And evals aren't perfectly objective either: a person still decides what counts as good. They're just consistent.
+Vibe checks still have their place. They're the right way to start, and they catch things a scorecard can miss, like tone. And evals aren't perfectly objective either: a person still decides what counts as good. They're just consistent.
 
-In short, a vibe check tells you it worked once. An eval tells you it keeps working.
+A vibe check tells you it worked once. An eval tells you it keeps working.

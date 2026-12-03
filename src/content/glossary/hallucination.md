@@ -20,6 +20,4 @@ The effect is what worries me most. Picture a rope bridge where every plank look
 
 This is where people tend to get caught out. They check the first few claims, find them right, and relax. The wrong one is usually the specific detail: a number, a date, a name, a quote.
 
-There are ways to reduce it. Grounding the AI in real sources, as with [RAG](/glossary/rag/), helps a lot, and so does asking it to show where each claim comes from. But they reduce hallucination rather than eliminate it. For anything that matters, the specific facts still need checking against a source.
-
-In short, an AI that sounds confident isn't the same as an AI that's right. Check the planks that carry the weight.
+There are ways to reduce it. Grounding the AI in real sources, as with [RAG](/glossary/rag/), helps a lot, and so does asking it to show where each claim comes from. But they reduce hallucination rather than eliminate it. For anything that matters, the specific facts still need checking against a source. Check the planks that carry the weight.

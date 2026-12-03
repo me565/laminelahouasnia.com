@@ -14,7 +14,7 @@ Velocity sickness is the struggle people have keeping up with how much AI now pr
 
 As AI has got better at generating good output, the volume has exploded. Longer reports, more drafts, more code, more analysis. But our ability to read hasn't changed. We don't read any faster than we did five years ago. So the human becomes the bottleneck: someone still has to review all of it, and that someone is getting buried.
 
-The "sickness" part is real, at least in my experience. Spend a whole day reading and reviewing AI-generated content and you come out of it in a bit of a daze. It's not that any single piece is hard. It's the sheer amount, and the feeling that it never stops.
+The "sickness" part is real, at least in my experience. Spend a whole day reading and reviewing AI-generated content and you come out of it in a bit of a daze. No single piece is hard. It's the sheer amount, and the feeling that it never stops.
 
 It's most acute in software engineering, where developers face a growing queue of pull requests to review, much of it written by AI. But it's just as true in insight and editorial work, where we can now generate far longer reports far more quickly than anyone can properly read them. And when people are overwhelmed, the important thing gets missed: the one paragraph that was wrong, the one finding that changes the decision.
 
@@ -22,4 +22,4 @@ So what's the way out? I don't think there's one perfect answer, but I see three
 
 That last one comes with a catch. AI reviewing AI only works if someone has decided what good looks like and tested it properly. Otherwise it's just a [vibe check](/glossary/vibe-check/) at scale.
 
-In short, AI has sped up the writing, but not the reading. Design your process around the reader.
+AI has sped up the writing but not the reading, so design your process around the reader.
