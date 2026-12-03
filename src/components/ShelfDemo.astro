@@ -27,9 +27,24 @@ const FACINGS = 20;
     </div>
 
     <div class="fixture" aria-hidden="true">
-      <div class="facings"></div>
-      <div class="ledge"></div>
+      <div class="bay"><div class="facings"></div></div>
+      <div class="lip"></div>
+      <div class="tickets"></div>
     </div>
+    <template class="carton-tpl">
+      <svg class="carton" viewBox="0 0 44 102">
+        <ellipse class="shadow" cx="22" cy="100" rx="21" ry="2" />
+        <polygon class="side" points="32,34 42,28 42,93 32,99" />
+        <polygon class="side-roof" points="32,34 16,18 26,12 42,28" />
+        <polygon class="fin" points="16,18 26,12 26,8 16,14" />
+        <rect class="front" x="0" y="34" width="32" height="65" />
+        <polygon class="roof" points="0,34 16,18 32,34" />
+        <ellipse class="cap" cx="10.5" cy="28.5" rx="4" ry="2.6" />
+        <rect class="band" x="0" y="55" width="32" height="22" />
+        <path class="drop" d="M16 72 C 10.5 68 11.5 61.5 16 59 C 20.5 61.5 21.5 68 16 72 Z" />
+        <rect class="base" x="0" y="92" width="32" height="7" />
+      </svg>
+    </template>
 
     <ul class="legend" aria-live="polite">
       {products.map(([name], i) => (
@@ -64,6 +79,8 @@ const FACINGS = 20;
     const topp = fig.querySelector<HTMLInputElement>('input.p')!;
     const [tOut, pOut] = [...fig.querySelectorAll('output')];
     const shelf = fig.querySelector<HTMLElement>('.facings')!;
+    const tickets = fig.querySelector<HTMLElement>('.tickets')!;
+    const tpl = fig.querySelector<HTMLTemplateElement>('.carton-tpl')!;
     const items = [...fig.querySelectorAll<HTMLElement>('.legend li')];
     const buys = [...fig.querySelectorAll<HTMLElement>('.shoppers li')];
     items.forEach((li, i) => li.style.setProperty('--shade', String(SHADES[i])));
@@ -94,16 +111,29 @@ const FACINGS = 20;
       topp.setAttribute('aria-valuetext', `${p.toFixed(2)}: ${stocked} of ${products.length} products stocked`);
 
       shelf.innerHTML = '';
+      tickets.innerHTML = '';
       n.forEach((count, i) => {
         if (!count) return;
+        const shade = String(SHADES[i]);
         const block = document.createElement('div');
         block.className = 'block';
         block.style.flexGrow = String(count);
-        block.style.setProperty('--shade', String(SHADES[i]));
-        for (let k = 0; k < count; k++) block.append(Object.assign(document.createElement('span'), { className: 'carton' }));
-        if (count >= 3) block.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: products[i][0] }));
+        block.style.setProperty('--shade', shade);
+        for (let k = 0; k < count; k++) block.append(tpl.content.firstElementChild!.cloneNode(true));
         shelf.append(block);
+        const ticket = document.createElement('div');
+        ticket.className = 'ticket';
+        ticket.style.flexGrow = String(count);
+        ticket.style.setProperty('--shade', shade);
+        ticket.textContent = products[i][0];
+        tickets.append(ticket);
       });
+      // Wait for the widths to settle, then blank any ticket too narrow for its name.
+      setTimeout(() => {
+        tickets.querySelectorAll<HTMLElement>('.ticket').forEach((tk) => {
+          tk.classList.toggle('tight', tk.scrollWidth > tk.clientWidth + 1);
+        });
+      }, 220);
 
       items.forEach((li, i) => {
         li.classList.toggle('cut', !kept[i]);
@@ -154,31 +184,53 @@ const FACINGS = 20;
     background: var(--c); border: 3px solid var(--paper-raised); box-shadow: 0 0 0 1px var(--c);
   }
 
-  /* The shelf: cartons stand on a ledge, grouped by product */
-  .fixture { margin-bottom: 1rem; }
-  :global(.shelf-demo .facings) {
-    display: flex; gap: 3px; align-items: flex-end;
-    height: 5.2rem; padding: 0 2px;
+  /* The shelf bay: cartons stand on a lip, with shelf-edge tickets beneath */
+  .fixture { margin-bottom: 1.1rem; }
+  .bay {
+    padding: 0.9rem 0.5rem 0;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 9%, var(--paper)), var(--paper) 40%);
+    box-shadow: inset 0 6px 10px -6px rgb(0 0 0 / 0.25);
   }
+  :global(.shelf-demo .facings) { display: flex; gap: 4px; align-items: flex-end; min-height: 3rem; }
   :global(.shelf-demo .block) {
-    position: relative;
+    --body: color-mix(in srgb, var(--accent) calc(var(--shade) * 100%), var(--paper-raised));
     display: flex; gap: 1px; align-items: flex-end;
-    flex-basis: 0; min-width: 0; height: 100%;
+    flex-basis: 0; min-width: 0;
     transition: flex-grow 0.2s ease;
   }
-  :global(.shelf-demo .carton) {
-    flex: 1; min-width: 0; height: 78%;
-    background: color-mix(in srgb, var(--accent) calc(var(--shade) * 100%), var(--paper));
-    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
+  :global(.shelf-demo .carton) { flex: 1 1 0; min-width: 0; width: 100%; height: auto; aspect-ratio: 44 / 102; display: block; max-width: 3.2rem; }
+  :global(.shelf-demo .carton .front) { fill: var(--body); }
+  :global(.shelf-demo .carton .roof) { fill: color-mix(in srgb, var(--body) 82%, white); }
+  :global(.shelf-demo .carton .fin) { fill: color-mix(in srgb, var(--body) 70%, white); }
+  :global(.shelf-demo .carton .side) { fill: color-mix(in srgb, var(--body) 72%, black); }
+  :global(.shelf-demo .carton .side-roof) { fill: color-mix(in srgb, var(--body) 85%, black); }
+  :global(.shelf-demo .carton .base) { fill: color-mix(in srgb, var(--body) 85%, black); }
+  :global(.shelf-demo .carton .band) { fill: color-mix(in srgb, var(--body) 12%, white); }
+  :global(.shelf-demo .carton .drop) { fill: var(--body); }
+  :global(.shelf-demo .carton .cap) { fill: color-mix(in srgb, var(--body) 15%, white); stroke: color-mix(in srgb, var(--body) 60%, black); stroke-width: 0.8; }
+  :global(.shelf-demo .carton .shadow) { fill: rgb(0 0 0 / 0.22); }
+  .lip {
+    height: 10px;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 30%, var(--paper)), color-mix(in srgb, var(--ink) 50%, var(--paper)));
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 3px 5px rgb(0 0 0 / 0.15);
   }
-  :global(.shelf-demo .tag) {
-    position: absolute; left: 0; right: 0; bottom: 30%;
-    text-align: center; font-size: 0.72rem; font-weight: 700;
-    color: var(--paper-raised);
-    white-space: nowrap; overflow: hidden; text-overflow: clip;
-    pointer-events: none;
+  :global(.shelf-demo .tickets) { display: flex; gap: 4px; padding: 0 0.5rem; margin-top: 3px; }
+  :global(.shelf-demo .ticket) {
+    flex-basis: 0; min-width: 0;
+    height: 1.25rem;
+    display: grid; place-items: center;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
+    white-space: nowrap; overflow: hidden;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-top: 3px solid color-mix(in srgb, var(--accent) calc(var(--shade) * 100%), var(--paper-raised));
+    border-radius: 0 0 3px 3px;
+    transition: flex-grow 0.2s ease;
   }
-  .ledge { height: 8px; border-radius: 2px; background: var(--ink-faint); opacity: 0.55; }
+  :global(.shelf-demo .ticket.tight) { color: transparent; }
 
   .legend {
     list-style: none; margin: 0 0 1.1rem; padding: 0;
@@ -214,7 +266,7 @@ const FACINGS = 20;
 
   @container (max-width: 520px) {
     .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    :global(.shelf-demo .tag) { font-size: 0.64rem; }
+    :global(.shelf-demo .ticket) { font-size: 0.6rem; }
   }
-  @media (prefers-reduced-motion: reduce) { :global(.shelf-demo .block) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.shelf-demo .block), :global(.shelf-demo .ticket) { transition: none; } }
 </style>
