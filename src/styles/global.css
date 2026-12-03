@@ -25,8 +25,22 @@
   color-scheme: light;
 }
 
+/* Dark mode: the header toggle sets data-theme on <html> (remembered per visitor,
+   otherwise following the system). Without scripts, the system setting applies. */
+:root[data-theme='dark'] {
+  --paper: #161816;
+  --paper-raised: #1e211f;
+  --ink: #e6e8e4;
+  --ink-soft: #b3b9b5;
+  --ink-faint: #858c88;
+  --rule: #343935;
+  --accent: #b69bff;
+  --accent-hover: #d6c8ff;
+  --night: #0f110f;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --paper: #161816;
     --paper-raised: #1e211f;
     --ink: #e6e8e4;
