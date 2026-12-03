@@ -34,7 +34,8 @@
     "glossary/human-in-the-loop": "6d2dd52ef43a",
     "glossary/ai-slop": "219272e6d9f1",
     "glossary/sycophancy": "94d864c32a0a",
-    "glossary/evals": "72d9685f3cb9"
+    "glossary/evals": "72d9685f3cb9",
+    "glossary/secret-cyborgs": "0711164bf0ab"
   },
   "links": [
     {
@@ -351,6 +352,26 @@
       "a": "glossary/evals",
       "b": "future/golden-sets",
       "why": "The agreed examples each score is measured against"
+    },
+    {
+      "a": "glossary/secret-cyborgs",
+      "b": "writing/insight-engineers",
+      "why": "The people quietly getting the most from AI"
+    },
+    {
+      "a": "glossary/secret-cyborgs",
+      "b": "writing/reliability-gap-ai-knowledge-architect",
+      "why": "Why organisations struggle to capture AI's value"
+    },
+    {
+      "a": "glossary/secret-cyborgs",
+      "b": "future/shadow-ai",
+      "why": "AI work done on personal subscriptions"
+    },
+    {
+      "a": "glossary/secret-cyborgs",
+      "b": "future/measuring-ai-value",
+      "why": "Time and quality gains that never show up as money"
     }
   ],
   "future": [
@@ -393,11 +414,6 @@
       "id": "future/data-as-a-moat",
       "label": "Data as a moat",
       "source": "mentioned"
-    },
-    {
-      "id": "future/secret-cyborgs",
-      "label": "Secret cyborgs",
-      "source": "named"
     },
     {
       "id": "future/fine-tuning",
@@ -462,6 +478,16 @@
     {
       "id": "future/golden-sets",
       "label": "Golden sets",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/shadow-ai",
+      "label": "Shadow AI",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/measuring-ai-value",
+      "label": "Measuring AI's value",
       "source": "mentioned"
     }
   ]
