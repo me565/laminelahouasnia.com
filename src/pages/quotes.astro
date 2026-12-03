@@ -20,6 +20,7 @@ const quotes = [
     actually:
       'Right, for once. Zhuangzi was a Chinese philosopher writing in the 4th century BCE, and this comes from his chapter called “The Mountain Tree”. This English line is from Thomas Merton’s 1965 translation.',
     note: 'It’s the last line of a story. An empty boat drifts into yours and you shrug; put someone in it and you’re shouting. Same bump, opposite reaction, because the anger comes from the intent you read into it. The ending is the bit people miss: the advice is to empty your own boat.',
+    mine: 'For me this is about perspective. The same bump can upset you in one context and barely register in another, so a lot of the time what upsets you is the context more than the thing itself. Take the person out of the boat and most of the anger goes with them.',
   },
   {
     img: cup,
@@ -29,6 +30,7 @@ const quotes = [
     actually:
       'Nobody I can find. The closest ancestor is the comedian Louis C.K., who has said the only time you should look in your neighbour’s bowl is to check they have enough.',
     note: 'The online version adds a second person who measures the other way, which turns a rule for yourself into a test of someone else.',
+    mine: 'This one cuts two ways for me. Someone checking whether your cup holds more than theirs will never be content, because they’re always looking at what they don’t have instead of valuing what they do. The other person is asking a different question altogether: how can I help, add something, make someone else’s life a bit richer? That gap in mindset says a lot about a person.',
   },
   {
     img: coal,
@@ -38,6 +40,7 @@ const quotes = [
     actually:
       'Half right. The image is genuinely Buddhist, from Buddhaghosa’s Visuddhimagga, written around the 5th century CE, roughly a thousand years after the Buddha. The polished English sentence dates from a 1988 self-help book.',
     note: 'Its cousin, about drinking poison and waiting for the other person to die, has no Buddhist source at all. It first shows up in print in 12-step recovery writing in the early 1990s.',
+    mine: 'For me this is as much about resentment as anger. You can be upset with someone, but they often walk away and forget the whole thing ever happened. If you’re still carrying it long after they’ve stopped thinking about you, the only person it’s hurting is you. The anger has nowhere useful to go.',
   },
   {
     img: train,
@@ -47,6 +50,7 @@ const quotes = [
     actually:
       'Unresolved. Several sources say it was distilled from “Life is like a train ride” by JohnA Passaro, a published, credited piece.',
     note: 'The piece is long, so here’s the gist. People board as we go: brothers and sisters, friends, children, the love of our life. At some station our parents step down, and others leave so quietly we never notice the empty seat. We don’t know which station is ours, so we should leave good memories in the seat behind us.',
+    mine: 'For me it’s about accepting that not everyone in your life now will be there for all of it. Some people ride with you from the first station to the third; others join at the second and stay until the sixth. Some of that is in your control, some is in theirs, and a lot of it is simply fate. Life is your own journey, and plenty of people share parts of it. Someone getting off doesn’t take away what they gave you while they were aboard.',
   },
 ];
 ---
@@ -76,6 +80,10 @@ const quotes = [
             <dd>{q.actually}</dd>
           </dl>
           <p class="note">{q.note}</p>
+          <div class="mine">
+            <p class="label">Why it stays with me</p>
+            <p>{q.mine}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -99,6 +107,10 @@ const quotes = [
   dt:nth-of-type(2) { color: var(--accent); }
   dd { margin: 0; }
   .note { margin: 0; color: var(--ink-soft); max-width: var(--measure); }
+
+  .mine { margin-top: 1.1rem; padding: 0.9rem 1.1rem; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px; max-width: var(--measure); }
+  .mine p { margin: 0; }
+  .mine .label { font-family: var(--display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
 
   @media (max-width: 520px) {
     dl { grid-template-columns: 1fr; gap: 0.1rem; }
