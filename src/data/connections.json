@@ -35,7 +35,8 @@
     "glossary/ai-slop": "b2a2b7cebfbb",
     "glossary/sycophancy": "94d864c32a0a",
     "glossary/evals": "72d9685f3cb9",
-    "glossary/secret-cyborgs": "0711164bf0ab"
+    "glossary/secret-cyborgs": "0711164bf0ab",
+    "glossary/agentic-ai": "5f5059993221"
   },
   "links": [
     {
@@ -155,23 +156,23 @@
     },
     {
       "a": "writing/economics-of-agentic-ai",
-      "b": "future/agentic-ai",
+      "b": "glossary/agentic-ai",
       "why": "What agents cost to run"
     },
     {
       "a": "writing/three-ai-predictions-2026",
-      "b": "future/agentic-ai",
-      "why": "AI that acts, not just answers"
+      "b": "glossary/agentic-ai",
+      "why": "The Action Layer is agentic AI at work"
     },
     {
       "a": "glossary/prompt-injection",
-      "b": "future/agentic-ai",
+      "b": "glossary/agentic-ai",
       "why": "Agents raise the stakes"
     },
     {
       "a": "writing/reliability-gap-ai-knowledge-architect",
-      "b": "future/agentic-ai",
-      "why": "Agents are now reliable enough to build on"
+      "b": "glossary/agentic-ai",
+      "why": "Agents now reliable enough to build on"
     },
     {
       "a": "glossary/model-collapse",
@@ -377,17 +378,37 @@
       "a": "writing/feel-right-versus-be-right",
       "b": "future/wise-spouse-test",
       "why": "Backing down as soon as you push back"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "glossary/human-in-the-loop",
+      "why": "Ask before anything it can't undo"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/guardrails",
+      "why": "Powerful tools need limits"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/mcp",
+      "why": "How an agent finds the right connector"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/agent-sprawl",
+      "why": "A hundred agents doing the same job"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/least-privilege",
+      "why": "Give it only the access it needs"
     }
   ],
   "future": [
     {
       "id": "future/rlhf",
       "label": "RLHF",
-      "source": "mentioned"
-    },
-    {
-      "id": "future/agentic-ai",
-      "label": "Agentic AI",
       "source": "mentioned"
     },
     {
@@ -493,6 +514,16 @@
     {
       "id": "future/measuring-ai-value",
       "label": "Measuring AI's value",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/agent-sprawl",
+      "label": "Agent sprawl",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/least-privilege",
+      "label": "Least privilege",
       "source": "mentioned"
     }
   ]
