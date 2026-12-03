@@ -2,11 +2,21 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpg';
-import { LEXICON, formatDate, getPosts, url } from '../lib/site';
+import nate from '../assets/influences/nate.jpg';
+import nat from '../assets/influences/nat.jpg';
+import tunde from '../assets/influences/tunde.jpg';
+import rachel from '../assets/influences/rachel.jpg';
+import kyle from '../assets/influences/kyle.jpg';
+import { LEXICON, formatDate, getGlossary, getPosts, url } from '../lib/site';
 
 const posts = await getPosts();
-const latest = posts.slice(0, 4);
-const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
+const latest = posts.slice(0, 3);
+const terms = await getGlossary();
+const newestTerms = [...terms].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const faces = [
+  { name: 'Nate B Jones', photo: nate }, { name: 'Brand Nat', photo: nat }, { name: 'Tunde Alao', photo: tunde },
+  { name: 'Rachel Woods', photo: rachel }, { name: 'Kyle Balmer', photo: kyle },
+];
 ---
 
 <Base current="home">
@@ -26,47 +36,78 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
     </div>
   </section>
 
+  <section class="wrap block" aria-labelledby="latest-title">
+    <div class="head-row">
+      <h2 id="latest-title">Latest writing</h2>
+      <a href={url('/writing/')}>All {posts.length} articles →</a>
+    </div>
+    <ul class="cards">
+      {latest.map((post) => (
+        <li class="card">
+          <div class="pic">
+            {post.data.image && <Image src={post.data.image.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+          </div>
+          <div class="text">
+            <a href={url(`/writing/${post.id}/`)}><span class="title">{post.data.title}</span></a>
+            <p>{post.data.description}</p>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="glossary-title">
+    <div class="head-row">
+      <h2 id="glossary-title">From the glossary</h2>
+      <a href={url('/glossary/')}>All {terms.length} terms →</a>
+    </div>
+    <p class="lede">AI concepts in plain English, some of them interactive.</p>
+    <ul class="cards">
+      {newestTerms.map((t) => (
+        <li class="card">
+          <div class="pic">
+            {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+          </div>
+          <div class="text">
+            <a href={url(`/glossary/${t.id}/`)}><span class="title">{t.data.term}</span></a>
+            <p>{t.data.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="wrap block" aria-labelledby="lexicon-title">
     <h2 id="lexicon-title">Ideas I’ve named</h2>
-    <p class="lede">Most of my writing names a way AI goes wrong in research, or a way to fix it. Each one links to the piece that introduced it.</p>
+    <p class="lede">Most of my writing names a way AI goes wrong in research, or a way to fix it.</p>
     <dl class="lexicon">
       {LEXICON.map((item) => (
         <div class="entry">
           <dt><a href={url(`/writing/${item.slug}/`)}>{item.term}</a></dt>
-          <dd>{item.meaning}<span class="source">From “{titles[item.slug]}”</span></dd>
+          <dd>{item.meaning}</dd>
         </div>
       ))}
     </dl>
   </section>
 
-  <section class="wrap block" aria-labelledby="latest-title">
-    <div class="head-row">
-      <h2 id="latest-title">Latest writing</h2>
-      <a href={url('/writing/')}>All {posts.length} articles</a>
-    </div>
-    <ol class="latest">
-      {latest.map((post) => (
-        <li>
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-          <a class="t" href={url(`/writing/${post.id}/`)}>{post.data.title}</a>
-          <p>{post.data.description}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="wrap block building" aria-labelledby="building-title">
-    <h2 id="building-title">What I’m building</h2>
-    <div class="building-text">
+  <section class="wrap block duo">
+    <div class="panel" aria-labelledby="building-title">
+      <h2 id="building-title">What I’m building</h2>
       <p>
         Outside work I’m running a small, AI-native games studio. <strong>The Moth House</strong> is an eerie
         point-and-click puzzle game in the spirit of Rusty Lake. AI agents triage feedback, build and test from a work
         board, and I review and sign off each week.
       </p>
-      <p>
-        It’s the most honest test I know of where AI genuinely helps, and where taste still has to come from a
-        person. <a href={url('/about/#building')}>More about the studio</a>
-      </p>
+      <p><a href={url('/about/#building')}>More about the studio →</a></p>
+    </div>
+    <div class="panel" aria-labelledby="learn-title">
+      <h2 id="learn-title">Who I learn from</h2>
+      <p>The five people who keep me current on AI, and what each of them gives me.</p>
+      <a class="faces" href={url('/influences/')} aria-label="Who I learn from">
+        {faces.map((f) => <Image src={f.photo} alt={f.name} width={96} height={96} />)}
+      </a>
+      <p><a href={url('/influences/')}>Meet them →</a></p>
     </div>
   </section>
 </Base>
@@ -111,74 +152,76 @@ const titles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
     margin: 0;
   }
 
-  .block { margin-top: clamp(3.5rem, 8vw, 6rem); }
-  .block h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.75rem; }
-  .lede { max-width: var(--measure); color: var(--ink-soft); }
-
-  .lexicon {
-    margin: 2rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 3rem;
-  }
-  .entry { margin: 0; }
-  .lexicon dt {
+  .block { margin-top: clamp(3rem, 7vw, 5rem); }
+  .block h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0; }
+  .lede { max-width: var(--measure); color: var(--ink-soft); margin: 0.5rem 0 0; }
+  .head-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
     font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.3rem;
   }
+  .head-row a { text-decoration: none; font-weight: 600; }
+  .head-row a:hover { text-decoration: underline; }
+
+  /* Image cards, the same pattern as the glossary page */
+  .cards {
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .text { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
+  .text a { color: var(--ink); text-decoration: none; }
+  .text a::after { content: ''; position: absolute; inset: 0; }
+  .text a:focus-visible { outline: none; }
+  .title { font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .card:hover .title { color: var(--accent); }
+  .text p { margin: 0.45rem 0 0.8rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.5; }
+  .text time { margin-top: auto; font-family: var(--display); font-size: 0.85rem; color: var(--ink-faint); }
+
+  /* Ideas I've named: tighter, no repeated article titles */
+  .lexicon {
+    margin: 1.5rem 0 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 3rem;
+  }
+  .entry { margin: 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .lexicon dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.2rem; }
   .lexicon dt a { text-decoration: none; }
   .lexicon dt a:hover { text-decoration: underline; }
-  .lexicon dd { margin: 0; line-height: 1.55; }
-  .source {
-    display: block;
-    margin-top: 0.35rem;
-    font-family: var(--display);
-    font-size: 0.85rem;
-    color: var(--ink-faint);
-  }
+  .lexicon dd { margin: 0; line-height: 1.5; color: var(--ink-soft); font-size: 0.98rem; }
 
-  .head-row {
-    max-width: 46rem;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    font-family: var(--display);
+  /* Two panels side by side */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+  .panel {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 1.4rem 1.5rem;
   }
-  .latest {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 0;
-    max-width: 46rem;
+  .panel h2 { margin-bottom: 0.6rem; }
+  .panel p { margin: 0 0 0.9rem; }
+  .panel p:last-child { margin: 0; font-family: var(--display); font-weight: 600; }
+  .panel p:last-child a { text-decoration: none; }
+  .faces { display: flex; margin: 0.2rem 0 1rem; }
+  .faces img {
+    width: 3.4rem; height: 3.4rem; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--paper-raised); margin-left: -0.7rem;
   }
-  .latest li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
-  .latest time {
-    display: block;
-    font-family: var(--display);
-    font-size: 0.9rem;
-    color: var(--ink-faint);
-    margin-bottom: 0.2rem;
-  }
-  .latest .t {
-    font-family: var(--display);
-    font-weight: 650;
-    font-size: 1.25rem;
-    line-height: 1.25;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .latest .t:hover { color: var(--accent); text-decoration: underline; }
-  .latest p { margin: 0.4rem 0 0; color: var(--ink-soft); }
+  .faces img:first-child { margin-left: 0; }
 
-  .building-text { max-width: var(--measure); }
-
+  @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .hero-grid { grid-template-columns: 1fr; align-items: start; }
     .photo { max-width: 15rem; order: -1; }
     .intro { padding-bottom: 2.5rem; }
-    .lexicon { grid-template-columns: 1fr; gap: 1.5rem; }
+    .lexicon, .duo { grid-template-columns: 1fr; }
   }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
