@@ -30,7 +30,8 @@
     "writing/reliability-gap-ai-knowledge-architect": "5072f28ad9cb",
     "writing/the-plausibility-trap": "f76ec8a7666a",
     "writing/the-symmetry-tax": "896269749bd4",
-    "writing/three-ai-predictions-2026": "97bd087a5924"
+    "writing/three-ai-predictions-2026": "97bd087a5924",
+    "glossary/human-in-the-loop": "b97c5679f8eb"
   },
   "links": [
     {
@@ -149,21 +150,6 @@
       "why": "Systematic checks instead of eyeballing"
     },
     {
-      "a": "writing/humans-are-terrible-fact-checkers",
-      "b": "future/human-in-the-loop",
-      "why": "Why it can't be the whole strategy"
-    },
-    {
-      "a": "glossary/prompt-injection",
-      "b": "future/human-in-the-loop",
-      "why": "A person approves anything risky"
-    },
-    {
-      "a": "glossary/velocity-sickness",
-      "b": "future/human-in-the-loop",
-      "why": "The human becomes the bottleneck"
-    },
-    {
       "a": "writing/feel-right-versus-be-right",
       "b": "future/sycophancy",
       "why": "The digital yes-man"
@@ -247,6 +233,46 @@
       "a": "glossary/prompt-injection",
       "b": "future/guardrails",
       "why": "Limiting what an agent can do"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "writing/humans-are-terrible-fact-checkers",
+      "why": "Why a person can't be the only check"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "glossary/prompt-injection",
+      "why": "A person approves anything risky"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "glossary/velocity-sickness",
+      "why": "Too much output for people to review"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/automation-bias",
+      "why": "Trusting the machine over your own eyes"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/prevalence-effect",
+      "why": "The rarer the fault, the more it's missed"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/vigilance-decrement",
+      "why": "Attention fades watching for rare faults"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/human-on-the-loop",
+      "why": "Overseeing the system, not every item"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/guardrails",
+      "why": "The safeguard most people reach for"
     }
   ],
   "future": [
@@ -254,11 +280,6 @@
       "id": "future/evals",
       "label": "Evals",
       "source": "mentioned"
-    },
-    {
-      "id": "future/human-in-the-loop",
-      "label": "Human in the loop",
-      "source": "named"
     },
     {
       "id": "future/sycophancy",
@@ -329,6 +350,21 @@
       "id": "future/data-poisoning",
       "label": "Data poisoning",
       "source": "named"
+    },
+    {
+      "id": "future/human-on-the-loop",
+      "label": "Human on the loop",
+      "source": "named"
+    },
+    {
+      "id": "future/prevalence-effect",
+      "label": "Prevalence effect",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/vigilance-decrement",
+      "label": "Vigilance decrement",
+      "source": "mentioned"
     }
   ]
 }
