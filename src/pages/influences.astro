@@ -1,10 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import nate from '../assets/influences/nate.jpg';
+import nat from '../assets/influences/nat.jpg';
+import tunde from '../assets/influences/tunde.jpg';
+import rachel from '../assets/influences/rachel.jpg';
+import kyle from '../assets/influences/kyle.jpg';
 import { url } from '../lib/site';
 
 // The people who shape how Lamine thinks about AI, in his words (interview, Dec 2026).
 // Keep it short and current: add one only with a line on what they taught him, and
 // drop anyone whose takes stop holding up. Thanks, not reviews: no criticism here.
+// Photos are their own profile pictures, supplied by Lamine (Dec 2026).
 const groups = [
   {
     title: 'Keeping up',
@@ -12,18 +19,21 @@ const groups = [
     people: [
       {
         name: 'Nate B Jones',
+        photo: nate,
         handle: 'nate.b.jones',
         topic: 'News and strategy',
         line: 'My filter for AI news. He takes new releases and the studies doing the rounds, and drills them down to what they actually do and what they mean, in plain human terms. He backs it with data and always adds his own take. One that stuck with me: a study showing how many people quietly save hours with AI at work and keep it to themselves.',
       },
       {
         name: 'Brand Nat',
+        photo: nat,
         handle: 'brandnat',
         topic: 'Tips and new tools',
         line: 'One of the first to show me AI tips, new features and new models, condensed into seconds. Her hooks tell you straight away whether a video is for you, or whether to move on.',
       },
       {
         name: 'Tunde Alao',
+        photo: tunde,
         handle: 'itstundealao',
         topic: 'Fact or hype',
         line: 'He actually tests the AI claims everyone else just repeats. His “fact or hype” verdicts (and that jingle I can’t get out of my head) mean I know what’s real before it comes up with colleagues or clients.',
@@ -36,12 +46,14 @@ const groups = [
     people: [
       {
         name: 'Rachel Woods',
+        photo: rachel,
         handle: 'the.rachelwoods',
         topic: 'AI at work',
         line: 'Where I go for the bigger picture: what AI means for careers, how organisations are designed, and where corporate AI is heading. Down to earth and honest.',
       },
       {
         name: 'Kyle Balmer',
+        photo: kyle,
         handle: 'iamkylebalmer',
         topic: 'Startup mindset',
         line: 'The other end of the spectrum: the startup mindset, and how to move fast in a small space. I’m more of an intrapreneur than a founder, but I borrow a lot from how he thinks.',
@@ -69,6 +81,7 @@ const groups = [
         <ul class="people">
           {g.people.map((p) => (
             <li class="person">
+              <Image class="avatar" src={p.photo} alt={`${p.name}`} width={160} height={160} />
               <div class="who">
                 <h3>{p.name}</h3>
                 <span class="topic">{p.topic}</span>
@@ -98,10 +111,29 @@ const groups = [
 
   .people { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .person {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: 1.2rem;
+    align-items: start;
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 8px;
     padding: 1.2rem 1.3rem 1.1rem;
+  }
+  .person > :not(.avatar) { grid-column: 2; }
+  .avatar {
+    grid-row: 1 / span 3;
+    width: 4.5rem; height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  @media (max-width: 520px) {
+    .person { grid-template-columns: 3.4rem 1fr; column-gap: 0.9rem; row-gap: 0.6rem; }
+    .avatar { grid-row: 1; width: 3.4rem; height: 3.4rem; }
+    .who { align-self: center; margin-bottom: 0; }
+    .person > :is(p, .follow):not(.avatar) { grid-column: 1 / -1; }
   }
   .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; margin-bottom: 0.45rem; }
   h3 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
