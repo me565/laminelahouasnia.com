@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import LoopVideo from '../components/LoopVideo.astro';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.jpg';
 import nate from '../assets/influences/nate.jpg';
@@ -67,7 +68,7 @@ const faces = [
       {newestTerms.map((t) => (
         <li class="card">
           <div class="pic">
-            {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+            {t.data.cardLoop ? <LoopVideo name={t.data.cardLoop.name} label={t.data.cardLoop.label} /> : t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
           </div>
           <div class="text">
             <a href={url(`/glossary/${t.id}/`)}><span class="title">{t.data.term}</span></a>

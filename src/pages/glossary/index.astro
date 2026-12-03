@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
+import LoopVideo from '../../components/LoopVideo.astro';
 import { getGlossary, url, formatDate } from '../../lib/site';
 
 const terms = await getGlossary();
@@ -36,7 +37,9 @@ const termSetSchema = {
         return (
           <li class="card">
             <div class="pic">
-              {pic ? (
+              {t.data.cardLoop ? (
+                <LoopVideo name={t.data.cardLoop.name} label={t.data.cardLoop.label} />
+              ) : pic ? (
                 <Image src={pic} alt="" widths={[360, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />
               ) : (
                 <div class="fallback" aria-hidden="true">

@@ -1,0 +1,43 @@
+---
+// A short silent clip that plays on a loop, like a moving picture (his idea, Dec 2026,
+// borrowed from wattenberger.com). Used on cards to show an interactive demo in action.
+// Two versions, light and dark, follow the site's theme. Readers who ask for reduced
+// motion get the still poster frame instead.
+import { url } from '../lib/site';
+interface Props { name: string; label: string }
+const { name, label } = Astro.props;
+---
+
+{['light', 'dark'].map((mode) => (
+  <video
+    class={`loop-video loop-${mode}`}
+    src={url(`/loops/${name}-${mode}.mp4`)}
+    poster={url(`/loops/${name}-${mode}.jpg`)}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label={label}
+  ></video>
+))}
+
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video.loop-video').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+</script>
+
+<style is:global>
+  .loop-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .loop-dark { display: none; }
+  :root[data-theme='dark'] .loop-dark { display: block; }
+  :root[data-theme='dark'] .loop-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .loop-dark { display: block; }
+    :root:not([data-theme]) .loop-light { display: none; }
+  }
+</style>

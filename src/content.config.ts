@@ -46,6 +46,8 @@ const glossary = defineCollection({
         }),
       ])
       .optional(),
+    // Optional looping clip shown on cards instead of the image (public/loops/<name>-light|dark.mp4).
+    cardLoop: z.object({ name: z.string(), label: z.string() }).optional(),
     draft: z.boolean().default(false),
   }),
 });
