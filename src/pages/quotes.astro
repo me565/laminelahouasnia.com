@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import boat from '../assets/quotes/empty-boat.png';
+import cup from '../assets/quotes/cup.png';
+import coal from '../assets/quotes/hot-coal.png';
+import train from '../assets/quotes/train.png';
+import { url } from '../lib/site';
+
+// Quotes Lamine collects, each checked for who really said it (Dec 2026).
+// Rules: short lines only (a sentence or two, always credited); long pieces are
+// summarised, never reproduced. No family details: this page is about the quotes.
+// Each picture is in the explainer-images house style, one violet element.
+const quotes = [
+  {
+    img: boat,
+    alt: 'A calm man sits in his rowing boat, seen from behind. An empty violet boat has drifted against the side of his.',
+    text: 'Such is the perfect man: his boat is empty.',
+    credited: 'Zhuangzi',
+    actually:
+      'Right, for once. Zhuangzi was a Chinese philosopher writing in the 4th century BCE, and this comes from his chapter called “The Mountain Tree”. This English line is from Thomas Merton’s 1965 translation.',
+    note: 'It’s the last line of a story. An empty boat drifts into yours and you shrug; put someone in it and you’re shouting. Same bump, opposite reaction, because the anger comes from the intent you read into it. The ending is the bit people miss: the advice is to empty your own boat.',
+  },
+  {
+    img: cup,
+    alt: 'A woman pours from a jug into the violet cup in front of the man opposite her, while her own white cup sits untouched.',
+    text: 'I looked in your cup to see if you had enough. You looked in mine to see if I had more.',
+    credited: 'Always posted as “Unknown”',
+    actually:
+      'Nobody I can find. The closest ancestor is the comedian Louis C.K., who has said the only time you should look in your neighbour’s bowl is to check they have enough.',
+    note: 'The online version adds a second person who measures the other way, which turns a rule for yourself into a test of someone else.',
+  },
+  {
+    img: coal,
+    alt: 'A man winces as he grips a violet hot coal with heat rising from it, while the person he’s angry with walks away, unbothered.',
+    text: 'Holding onto anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.',
+    credited: 'Usually credited to the Buddha',
+    actually:
+      'Half right. The image is genuinely Buddhist, from Buddhaghosa’s Visuddhimagga, written around the 5th century CE, roughly a thousand years after the Buddha. The polished English sentence dates from a 1988 self-help book.',
+    note: 'Its cousin, about drinking poison and waiting for the other person to die, has no Buddhist source at all. It first shows up in print in 12-step recovery writing in the early 1990s.',
+  },
+  {
+    img: train,
+    alt: 'A train carriage with a passenger in every window except one, where the seat is empty and violet. Its passenger walks away along the platform.',
+    text: 'At birth we board the train and meet our parents, believing they will always travel by our side.',
+    credited: 'Shared as anonymous, under the title “The Train of Life”',
+    actually:
+      'Unresolved. Several sources say it was distilled from “Life is like a train ride” by JohnA Passaro, a published, credited piece.',
+    note: 'The piece is long, so here’s the gist. People board as we go: brothers and sisters, friends, children, the love of our life. At some station our parents step down, and others leave so quietly we never notice the empty seat. We don’t know which station is ours, so we should leave good memories in the seat behind us.',
+  },
+];
+---
+
+<Base
+  title="Who really said it"
+  description="Quotes Lamine Lahouasnia collects, each traced back to who really said it. Most are credited to someone who never did."
+  current="about"
+>
+  <div class="wrap page">
+    <h1>Who really said it</h1>
+    <p class="lede">
+      I collect quotes that stay with me, then check where they actually come from. Most of the time they’re credited
+      to someone who never said them. It’s the same habit I bring to AI: a line can sound completely right and still
+      have the wrong name on it. (More on that in <a href={url('/writing/the-plausibility-trap/')}>The Plausibility Trap</a>.)
+    </p>
+
+    <ol class="quotes">
+      {quotes.map((q) => (
+        <li class="quote">
+          <Image class="pic" src={q.img} alt={q.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 46rem" />
+          <blockquote><p>{q.text}</p></blockquote>
+          <dl>
+            <dt>Credited to</dt>
+            <dd>{q.credited}</dd>
+            <dt>Actually</dt>
+            <dd>{q.actually}</dd>
+          </dl>
+          <p class="note">{q.note}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="stamp">More added as I find them. Last updated December 2026. More about me on the <a href={url('/about/')}>About</a> page.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: clamp(2rem, 6vw, 4rem); }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .lede { max-width: var(--measure); color: var(--ink-soft); font-size: 1.2rem; }
+
+  .quotes { list-style: none; margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: 0; display: grid; gap: clamp(3rem, 7vw, 5rem); max-width: 46rem; }
+  .pic { width: 100%; height: auto; border-radius: 8px; display: block; }
+  blockquote { margin: 1.4rem 0 1rem; padding: 0 0 0 1rem; border-left: 3px solid var(--accent); }
+  blockquote p { margin: 0; font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0 0 0.9rem; }
+  dt { font-family: var(--display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); padding-top: 0.2rem; }
+  dt:nth-of-type(2) { color: var(--accent); }
+  dd { margin: 0; }
+  .note { margin: 0; color: var(--ink-soft); max-width: var(--measure); }
+
+  @media (max-width: 520px) {
+    dl { grid-template-columns: 1fr; gap: 0.1rem; }
+    dd { margin-bottom: 0.6rem; }
+  }
+
+  .stamp { margin-top: 3rem; font-family: var(--display); font-size: 0.9rem; color: var(--ink-faint); }
+</style>
