@@ -1,0 +1,161 @@
+---
+// Interactive: how temperature reshapes an AI's odds for its next word.
+// The odds are illustrative but the maths is the real one (softmax with temperature),
+// computed in the page as the reader drags. No AI calls are made.
+const words = [
+  ['creamy', 2.4], ['smooth', 1.7], ['delicious', 1.3], ['oaty', 0.7],
+  ['dreamy', 0.3], ['plant-powered', 0.0], ['rebellious', -0.6], ['purple', -1.5],
+] as const;
+---
+
+<figure class="demo" data-words={JSON.stringify(words)}>
+  <figcaption class="title">Try it: what temperature does</figcaption>
+  <p class="prompt"><span>Prompt</span>Finish the tagline: “Oat milk that’s ___”</p>
+
+  <div class="control">
+    <label for="temp">Temperature</label>
+    <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" />
+    <output for="temp" class="value">0.7</output>
+  </div>
+
+  <p class="sub">The AI’s odds for the next word</p>
+  <ul class="bars">
+    {words.map(([w]) => (
+      <li data-word={w}>
+        <span class="word">{w}</span>
+        <span class="track"><span class="fill"></span></span>
+        <span class="pct">0%</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="runs-head">
+    <p class="sub">Three runs, same prompt</p>
+    <button type="button" class="again">Run again</button>
+  </div>
+  <ol class="runs" aria-live="polite">
+    <li>Oat milk that’s <mark>creamy</mark>.</li>
+    <li>Oat milk that’s <mark>creamy</mark>.</li>
+    <li>Oat milk that’s <mark>creamy</mark>.</li>
+  </ol>
+  <p class="note">Odds simplified for illustration. The maths that reshapes them is the real one.</p>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('figure.demo').forEach((fig) => {
+    const words: [string, number][] = JSON.parse(fig.dataset.words!);
+    const slider = fig.querySelector<HTMLInputElement>('input[type=range]')!;
+    const out = fig.querySelector('output')!;
+    const rows = [...fig.querySelectorAll<HTMLElement>('.bars li')];
+    const runs = [...fig.querySelectorAll<HTMLElement>('.runs mark')];
+    // Fixed dice rolls, so the runs change smoothly as you drag; "Run again" re-rolls.
+    let rolls = [0.2, 0.62, 0.93];
+
+    const odds = (t: number) => {
+      if (t === 0) return words.map((_, i) => (i === 0 ? 1 : 0));
+      const top = Math.max(...words.map(([, l]) => l));
+      const e = words.map(([, l]) => Math.exp((l - top) / t));
+      const sum = e.reduce((a, b) => a + b, 0);
+      return e.map((x) => x / sum);
+    };
+    const pick = (p: number[], u: number) => {
+      let c = 0;
+      for (let i = 0; i < p.length; i++) { c += p[i]; if (u < c) return i; }
+      return p.length - 1;
+    };
+    const draw = () => {
+      const t = Number(slider.value);
+      const p = odds(t);
+      out.textContent = t.toFixed(1);
+      slider.setAttribute('aria-valuetext', `${t.toFixed(1)}: ${t < 0.4 ? 'cautious' : t < 1.2 ? 'balanced' : 'adventurous'}`);
+      slider.style.setProperty('--pos', `${(t / 2) * 100}%`);
+      rows.forEach((row, i) => {
+        const pct = p[i] * 100;
+        (row.querySelector('.fill') as HTMLElement).style.width = `${pct}%`;
+        row.querySelector('.pct')!.textContent = pct < 1 && pct > 0 ? '<1%' : `${Math.round(pct)}%`;
+        row.classList.toggle('faint', pct < 1);
+      });
+      runs.forEach((m, k) => { m.textContent = words[pick(p, rolls[k])][0]; });
+    };
+    slider.addEventListener('input', draw);
+    fig.querySelector('.again')!.addEventListener('click', () => {
+      rolls = rolls.map(() => Math.random());
+      draw();
+    });
+    draw();
+  });
+</script>
+
+<style>
+  .demo {
+    margin: 0 0 2.5rem;
+    max-width: 46rem;
+    font-family: var(--display);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .title, .sub, .prompt span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .title { margin-bottom: 0.9rem; }
+  .prompt { margin: 0 0 1.1rem; font-size: 1.05rem; color: var(--ink); }
+  .prompt span { display: block; margin-bottom: 0.2rem; }
+
+  .control { display: grid; grid-template-columns: auto 1fr 2.5rem; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem; }
+  label { font-weight: 700; color: var(--accent); }
+  .value { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); text-align: right; }
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--accent) var(--pos, 35%), var(--rule) var(--pos, 35%));
+    cursor: pointer;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .sub { margin: 0 0 0.5rem; }
+  .bars { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 0.3rem; }
+  .bars li { display: grid; grid-template-columns: 7.5rem 1fr 2.6rem; align-items: center; gap: 0.6rem; font-size: 0.95rem; transition: opacity 0.2s; }
+  .bars li.faint { opacity: 0.45; }
+  .word { color: var(--ink); }
+  .track { height: 0.7rem; background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.15s ease; }
+  .pct { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+
+  .runs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .again {
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); background: none;
+    border: 1px solid var(--accent); border-radius: 4px;
+    padding: 0.2rem 0.6rem; cursor: pointer;
+  }
+  .again:hover { background: var(--accent); color: var(--paper-raised); }
+  .runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .runs li { font-family: var(--serif); font-size: 1.05rem; background: var(--paper); border-radius: 4px; padding: 0.5rem 0.75rem; }
+  mark { background: none; color: var(--accent); font-weight: 700; }
+  .note { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @media (max-width: 480px) {
+    .demo { padding: 1rem 0.9rem 0.9rem; }
+    .bars li { grid-template-columns: 6.6rem 1fr 2.4rem; font-size: 0.88rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill, .bars li { transition: none; } }
+</style>

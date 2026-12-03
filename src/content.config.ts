@@ -26,7 +26,7 @@ const glossary = defineCollection({
     pubDate: z.coerce.date(),
     updated: z.coerce.date().optional(),
     related: z.array(z.string()).default([]), // slugs of articles in src/content/writing
-    // One visual per entry: a how-it-works flow diagram, or an illustration.
+    // One visual per entry: a how-it-works flow diagram, an illustration, or an interactive demo.
     visual: z
       .discriminatedUnion('kind', [
         z.object({
@@ -40,6 +40,10 @@ const glossary = defineCollection({
           src: image(), // file in src/assets/glossary/
           alt: z.string(),
           caption: z.string().optional(),
+        }),
+        z.object({
+          kind: z.literal('interactive'),
+          demo: z.enum(['temperature']), // a component in src/components
         }),
       ])
       .optional(),

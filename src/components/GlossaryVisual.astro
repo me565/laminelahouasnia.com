@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import TemperatureDemo from './TemperatureDemo.astro';
 
 type Visual = NonNullable<CollectionEntry<'glossary'>['data']['visual']>;
 interface Props { visual: Visual }
@@ -31,6 +32,8 @@ const { visual } = Astro.props;
     {visual.caption && <figcaption>{visual.caption}</figcaption>}
   </figure>
 )}
+
+{visual.kind === 'interactive' && visual.demo === 'temperature' && <TemperatureDemo />}
 
 <style>
   figure { margin: 0 0 2.5rem; max-width: 46rem; font-family: var(--display); }

@@ -142,3 +142,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* A word in the text that names an interactive control, drawn in the control's colour
+   so readers can see which part of the text drives which part of the demo. */
+.ctl { color: var(--accent); font-weight: 600; }
