@@ -84,6 +84,10 @@ On screens 1100px and wider the panel sits in a column to the right of the text 
 
 `related` in glossary front matter is no longer shown; the panel replaced the old "Where I've written about this" list.
 
+## No orphan pages
+
+Every page needs at least two ways in: links from two or more other pages (header and footer links count, since they're on every page). His rule, Dec 2026, after the Who I learn from page went live with only one link. `scripts/check-entry-points.mjs` runs after every build and fails it, naming the page, if any page has fewer. When adding a page, give it a home: a section page, the footer, or related pieces. Don't fix a failure by adding the page to the script's exceptions (only the home page and 404 are exempt).
+
 ## Header
 
 - Logo mark (Dec 2026, his pick): noise that settles into one clean line ending in a dot. Inline SVG in `Base.astro`, drawn in `--accent` so it follows light/dark. Favicon `public/favicon.svg` (violet mark on `--night`), plus `favicon-32.png` and `apple-touch-icon.png` rendered from it; re-render both if the favicon changes.
