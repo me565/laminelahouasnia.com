@@ -12,6 +12,7 @@
   --rule: #c9cdc8;
   --accent: #7b2cff;
   --accent-hover: #5a16c8;
+  --accent-2: #08706a; /* teal, second control colour in interactive demos only (his pick, Dec 2026) */
   --night: #161816; /* matches the portrait's dark backdrop */
   --night-ink: #e9ebe7;
   --night-soft: #a4aaa6;
@@ -36,6 +37,7 @@
   --rule: #343935;
   --accent: #b69bff;
   --accent-hover: #d6c8ff;
+  --accent-2: #4fd1c5;
   --night: #0f110f;
   color-scheme: dark;
 }
@@ -49,6 +51,7 @@
     --rule: #343935;
     --accent: #b69bff;
     --accent-hover: #d6c8ff;
+  --accent-2: #4fd1c5;
     --night: #0f110f;
     color-scheme: dark;
   }
@@ -146,3 +149,4 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 /* A word in the text that names an interactive control, drawn in the control's colour
    so readers can see which part of the text drives which part of the demo. */
 .ctl { color: var(--accent); font-weight: 600; }
+.ctl-2 { color: var(--accent-2); font-weight: 600; }

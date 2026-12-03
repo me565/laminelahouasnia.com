@@ -1,0 +1,220 @@
+---
+// Interactive: temperature and top-p as a shop shelf (a planogram).
+// Top-p decides which products get stocked at all; temperature decides how the
+// facings are shared between them. Same maths and same scores as the chat demo.
+const products = [
+  ['Oat', 2.4], ['Almond', 1.7], ['Soy', 1.3], ['Coconut', 0.7],
+  ['Rice', 0.3], ['Pea', 0.0], ['Cashew', -0.6], ['Hemp', -1.5],
+] as const;
+const FACINGS = 20;
+---
+
+<figure class="shelf-demo" data-products={JSON.stringify(products)} data-facings={FACINGS} aria-label="Interactive demo: temperature and top-p as a shop shelf">
+  <div class="panel">
+    <p class="title">The plant milk shelf</p>
+
+    <div class="controls">
+      <div class="ctrl temp">
+        <label for="shelf-temp">Temperature</label>
+        <input id="shelf-temp" class="t" type="range" min="0" max="2" step="0.1" value="0.7" />
+        <output for="shelf-temp">0.7</output>
+      </div>
+      <div class="ctrl topp">
+        <label for="shelf-topp">Top-p</label>
+        <input id="shelf-topp" class="p" type="range" min="0.1" max="1" step="0.05" value="1" />
+        <output for="shelf-topp">1.00</output>
+      </div>
+    </div>
+
+    <div class="fixture" aria-hidden="true">
+      <div class="facings"></div>
+      <div class="ledge"></div>
+    </div>
+
+    <ul class="legend" aria-live="polite">
+      {products.map(([name], i) => (
+        <li data-i={i}>
+          <span class="swatch"></span>
+          <span class="name">{name}</span>
+          <span class="count"></span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="shoppers">
+      <p class="sub">The next three shoppers buy</p>
+      <ol aria-live="polite"><li></li><li></li><li></li></ol>
+      <button type="button" class="again">New shoppers</button>
+    </div>
+  </div>
+  <figcaption class="note">Twenty facings on one shelf. Popularity scores simplified for illustration; the maths that shares out the space is the real one.</figcaption>
+</figure>
+
+<script>
+  import { sample, pick } from '../lib/sampling';
+
+  // Each product keeps its own shade of violet so its block stays recognisable.
+  const SHADES = [1, 0.78, 0.62, 0.5, 0.4, 0.32, 0.26, 0.2];
+
+  document.querySelectorAll<HTMLElement>('figure.shelf-demo').forEach((fig) => {
+    const products: [string, number][] = JSON.parse(fig.dataset.products!);
+    const total = Number(fig.dataset.facings);
+    const scores = products.map(([, s]) => s);
+    const temp = fig.querySelector<HTMLInputElement>('input.t')!;
+    const topp = fig.querySelector<HTMLInputElement>('input.p')!;
+    const [tOut, pOut] = [...fig.querySelectorAll('output')];
+    const shelf = fig.querySelector<HTMLElement>('.facings')!;
+    const items = [...fig.querySelectorAll<HTMLElement>('.legend li')];
+    const buys = [...fig.querySelectorAll<HTMLElement>('.shoppers li')];
+    items.forEach((li, i) => li.style.setProperty('--shade', String(SHADES[i])));
+    let rolls = [0.2, 0.62, 0.93];
+
+    // Share out whole facings in proportion to the odds (largest remainder).
+    const facings = (odds: number[]) => {
+      const raw = odds.map((x) => x * total);
+      const n = raw.map(Math.floor);
+      let left = total - n.reduce((a, b) => a + b, 0);
+      raw.map((x, i) => [x - Math.floor(x), i] as const)
+        .sort((a, b) => b[0] - a[0])
+        .forEach(([, i]) => { if (left > 0 && odds[i] > 0) { n[i]++; left--; } });
+      return n;
+    };
+
+    const draw = () => {
+      const t = Number(temp.value);
+      const p = Number(topp.value);
+      const { odds, kept } = sample(scores, t, p);
+      const n = facings(odds);
+      tOut.textContent = t.toFixed(1);
+      pOut.textContent = p.toFixed(2);
+      temp.style.setProperty('--pos', `${(t / 2) * 100}%`);
+      topp.style.setProperty('--pos', `${((p - 0.1) / 0.9) * 100}%`);
+      const stocked = kept.filter(Boolean).length;
+      temp.setAttribute('aria-valuetext', `${t.toFixed(1)}: ${t < 0.4 ? 'bestseller dominates' : t < 1.2 ? 'balanced' : 'space shared evenly'}`);
+      topp.setAttribute('aria-valuetext', `${p.toFixed(2)}: ${stocked} of ${products.length} products stocked`);
+
+      shelf.innerHTML = '';
+      n.forEach((count, i) => {
+        if (!count) return;
+        const block = document.createElement('div');
+        block.className = 'block';
+        block.style.flexGrow = String(count);
+        block.style.setProperty('--shade', String(SHADES[i]));
+        for (let k = 0; k < count; k++) block.append(Object.assign(document.createElement('span'), { className: 'carton' }));
+        if (count >= 3) block.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: products[i][0] }));
+        shelf.append(block);
+      });
+
+      items.forEach((li, i) => {
+        li.classList.toggle('cut', !kept[i]);
+        li.classList.toggle('none', kept[i] && n[i] === 0);
+        li.querySelector('.count')!.textContent = !kept[i]
+          ? 'not stocked'
+          : `${n[i]} facing${n[i] === 1 ? '' : 's'}`;
+      });
+      buys.forEach((b, k) => { b.textContent = `${products[pick(odds, rolls[k])][0]} milk`; });
+    };
+    temp.addEventListener('input', draw);
+    topp.addEventListener('input', draw);
+    fig.querySelector('.again')!.addEventListener('click', () => { rolls = rolls.map(() => Math.random()); draw(); });
+    draw();
+  });
+</script>
+
+<style>
+  .shelf-demo { margin: 2rem 0 2.5rem; max-width: 46rem; font-family: var(--display); container-type: inline-size; }
+  .panel {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1rem;
+  }
+  .title, .sub {
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .controls { display: grid; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .ctrl { --c: var(--accent); display: grid; grid-template-columns: 6.6rem 1fr 2.6rem; align-items: center; gap: 0.6rem; }
+  .ctrl.topp { --c: var(--accent-2); }
+  label { font-weight: 700; color: var(--c); font-size: 0.95rem; }
+  output { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--c); text-align: right; }
+  input[type='range'] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 3px; cursor: pointer;
+    background: linear-gradient(to right, var(--c) var(--pos, 35%), var(--rule) var(--pos, 35%));
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--c); border: 3px solid var(--paper-raised); box-shadow: 0 0 0 1px var(--c);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--c); border: 3px solid var(--paper-raised); box-shadow: 0 0 0 1px var(--c);
+  }
+
+  /* The shelf: cartons stand on a ledge, grouped by product */
+  .fixture { margin-bottom: 1rem; }
+  :global(.shelf-demo .facings) {
+    display: flex; gap: 3px; align-items: flex-end;
+    height: 5.2rem; padding: 0 2px;
+  }
+  :global(.shelf-demo .block) {
+    position: relative;
+    display: flex; gap: 1px; align-items: flex-end;
+    flex-basis: 0; min-width: 0; height: 100%;
+    transition: flex-grow 0.2s ease;
+  }
+  :global(.shelf-demo .carton) {
+    flex: 1; min-width: 0; height: 78%;
+    background: color-mix(in srgb, var(--accent) calc(var(--shade) * 100%), var(--paper));
+    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
+  }
+  :global(.shelf-demo .tag) {
+    position: absolute; left: 0; right: 0; bottom: 30%;
+    text-align: center; font-size: 0.72rem; font-weight: 700;
+    color: var(--paper-raised);
+    white-space: nowrap; overflow: hidden; text-overflow: clip;
+    pointer-events: none;
+  }
+  .ledge { height: 8px; border-radius: 2px; background: var(--ink-faint); opacity: 0.55; }
+
+  .legend {
+    list-style: none; margin: 0 0 1.1rem; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem 0.9rem;
+    font-size: 0.88rem;
+  }
+  .legend li { display: grid; grid-template-columns: 0.8rem 1fr; column-gap: 0.4rem; align-items: center; }
+  .swatch { width: 0.8rem; height: 0.8rem; border-radius: 2px; background: color-mix(in srgb, var(--accent) calc(var(--shade) * 100%), var(--paper)); }
+  .name { color: var(--ink); font-weight: 600; }
+  .count { grid-column: 2; font-size: 0.78rem; color: var(--ink-soft); }
+  .legend li.none .count { color: var(--ink-faint); }
+  .legend li.cut .swatch { background: none; border: 1px dashed var(--accent-2); }
+  .legend li.cut .name { text-decoration: line-through; text-decoration-color: var(--accent-2); color: var(--ink-faint); }
+  .legend li.cut .count { color: var(--accent-2); font-weight: 600; }
+
+  .shoppers { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 1rem; }
+  .shoppers .sub { margin: 0; grid-column: 1 / -1; }
+  .shoppers ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .shoppers li {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+  }
+  .again {
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); background: none;
+    border: 1px solid var(--accent); border-radius: 6px;
+    padding: 0.25rem 0.65rem; cursor: pointer;
+  }
+  .again:hover { background: var(--accent); color: var(--paper-raised); }
+
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (max-width: 520px) {
+    .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :global(.shelf-demo .tag) { font-size: 0.64rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(.shelf-demo .block) { transition: none; } }
+</style>

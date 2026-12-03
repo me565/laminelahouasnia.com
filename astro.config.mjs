@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
 
 // SITE_URL and BASE_PATH are set by the deploy workflow.
 // While the site lives at me565.github.io/laminelahouasnia.com the base is
@@ -12,5 +13,5 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap(), mdx()],
 });

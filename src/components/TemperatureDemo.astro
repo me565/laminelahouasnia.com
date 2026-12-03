@@ -15,7 +15,7 @@ const prompt = 'Finish the tagline: “Oat milk that’s ___”';
 const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256';
 ---
 
-<figure class="demo" data-words={JSON.stringify(words)} aria-label="Interactive demo: what temperature does">
+<figure class="demo" data-words={JSON.stringify(words)} aria-label="Interactive demo: what temperature and top-p do">
   <div class="app">
     <div class="chrome" aria-hidden="true">
       <span class="dots"><i></i><i></i><i></i></span>
@@ -39,9 +39,16 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
       </div>
 
       <div class="settings">
-        <label for="temp">Temperature</label>
-        <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" />
-        <output for="temp" class="value">0.7</output>
+        <div class="ctrl temp">
+          <label for="chat-temp">Temperature</label>
+          <input id="chat-temp" class="t" type="range" min="0" max="2" step="0.1" value="0.7" />
+          <output for="chat-temp" class="value">0.7</output>
+        </div>
+        <div class="ctrl topp">
+          <label for="chat-topp">Top-p</label>
+          <input id="chat-topp" class="p" type="range" min="0.1" max="1" step="0.05" value="1" />
+          <output for="chat-topp" class="value">1.00</output>
+        </div>
       </div>
 
       <div class="thread">
@@ -85,42 +92,39 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
 </figure>
 
 <script>
+  import { sample, pick, pct } from '../lib/sampling';
+
   document.querySelectorAll<HTMLElement>('figure.demo').forEach((fig) => {
     const words: [string, number][] = JSON.parse(fig.dataset.words!);
-    const slider = fig.querySelector<HTMLInputElement>('input[type=range]')!;
-    const out = fig.querySelector('output')!;
+    const scores = words.map(([, s]) => s);
+    const temp = fig.querySelector<HTMLInputElement>('input.t')!;
+    const topp = fig.querySelector<HTMLInputElement>('input.p')!;
+    const [tOut, pOut] = [...fig.querySelectorAll('output')];
     const rows = [...fig.querySelectorAll<HTMLElement>('.bars li')];
     const runs = [...fig.querySelectorAll<HTMLElement>('.runs mark')];
     // Fixed dice rolls, so the runs change smoothly as you drag; "Run again" re-rolls.
     let rolls = [0.2, 0.62, 0.93];
 
-    const odds = (t: number) => {
-      if (t === 0) return words.map((_, i) => (i === 0 ? 1 : 0));
-      const top = Math.max(...words.map(([, l]) => l));
-      const e = words.map(([, l]) => Math.exp((l - top) / t));
-      const sum = e.reduce((a, b) => a + b, 0);
-      return e.map((x) => x / sum);
-    };
-    const pick = (p: number[], u: number) => {
-      let c = 0;
-      for (let i = 0; i < p.length; i++) { c += p[i]; if (u < c) return i; }
-      return p.length - 1;
-    };
     const draw = () => {
-      const t = Number(slider.value);
-      const p = odds(t);
-      out.textContent = t.toFixed(1);
-      slider.setAttribute('aria-valuetext', `${t.toFixed(1)}: ${t < 0.4 ? 'cautious' : t < 1.2 ? 'balanced' : 'adventurous'}`);
-      slider.style.setProperty('--pos', `${(t / 2) * 100}%`);
+      const t = Number(temp.value);
+      const p = Number(topp.value);
+      const { odds, kept } = sample(scores, t, p);
+      tOut.textContent = t.toFixed(1);
+      pOut.textContent = p.toFixed(2);
+      temp.setAttribute('aria-valuetext', `${t.toFixed(1)}: ${t < 0.4 ? 'cautious' : t < 1.2 ? 'balanced' : 'adventurous'}`);
+      topp.setAttribute('aria-valuetext', `${p.toFixed(2)}: ${kept.filter(Boolean).length} of ${words.length} words allowed`);
+      temp.style.setProperty('--pos', `${(t / 2) * 100}%`);
+      topp.style.setProperty('--pos', `${((p - 0.1) / 0.9) * 100}%`);
       rows.forEach((row, i) => {
-        const pct = p[i] * 100;
-        (row.querySelector('.fill') as HTMLElement).style.width = `${pct}%`;
-        row.querySelector('.pct')!.textContent = pct < 1 && pct > 0 ? '<1%' : `${Math.round(pct)}%`;
-        row.classList.toggle('faint', pct < 1);
+        (row.querySelector('.fill') as HTMLElement).style.width = `${odds[i] * 100}%`;
+        row.querySelector('.pct')!.textContent = kept[i] ? pct(odds[i]) : 'cut';
+        row.classList.toggle('cut', !kept[i]);
+        row.classList.toggle('faint', kept[i] && odds[i] < 0.01);
       });
-      runs.forEach((m, k) => { m.textContent = words[pick(p, rolls[k])][0]; });
+      runs.forEach((m, k) => { m.textContent = words[pick(odds, rolls[k])][0]; });
     };
-    slider.addEventListener('input', draw);
+    temp.addEventListener('input', draw);
+    topp.addEventListener('input', draw);
     fig.querySelector('.again')!.addEventListener('click', () => {
       rolls = rolls.map(() => Math.random());
       draw();
@@ -130,9 +134,11 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
 </script>
 
 <style>
+  /* Wider than the text column on big screens, like a figure in a magazine. */
   .demo {
-    margin: 0 0 2.5rem;
-    max-width: 58rem;
+    margin: 2rem 0 2.5rem;
+    width: min(54rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
     font-family: var(--display);
     container-type: inline-size;
   }
@@ -206,6 +212,9 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
   .bars { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.28rem; }
   .bars li { display: grid; grid-template-columns: 6.6rem 1fr 2.4rem; align-items: center; gap: 0.55rem; font-size: 0.88rem; transition: opacity 0.2s; }
   .bars li.faint { opacity: 0.45; }
+  .bars li.cut .word { text-decoration: line-through; text-decoration-color: var(--accent-2); color: var(--ink-faint); }
+  .bars li.cut .pct { color: var(--accent-2); font-weight: 600; }
+  .bars li.cut .track { background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--accent-2) 22%, transparent) 4px 6px); }
   .word { color: var(--ink); }
   .track { height: 0.6rem; background: var(--paper); border-radius: 3px; overflow: hidden; }
   .fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.15s ease; }
@@ -231,38 +240,44 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
   .settings {
     order: 2;
     display: grid;
-    grid-template-columns: auto 1fr 2.2rem;
-    align-items: center;
-    gap: 0.75rem;
+    gap: 0.45rem;
     margin: 0.6rem 0.9rem 0;
     padding: 0.55rem 0.8rem;
     border: 1px solid var(--rule);
     border-radius: 14px;
     background: var(--paper);
   }
+  .ctrl {
+    --c: var(--accent);
+    display: grid;
+    grid-template-columns: 6.6rem 1fr 2.6rem;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ctrl.topp { --c: var(--accent-2); }
   .thread { order: 1; }
   .composer { order: 3; }
-  label { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
-  .value { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); text-align: right; }
+  label { font-weight: 700; color: var(--c); font-size: 0.95rem; }
+  .value { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--c); text-align: right; }
   input[type='range'] {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
     height: 6px;
     border-radius: 3px;
-    background: linear-gradient(to right, var(--accent) var(--pos, 35%), var(--rule) var(--pos, 35%));
+    background: linear-gradient(to right, var(--c) var(--pos, 35%), var(--rule) var(--pos, 35%));
     cursor: pointer;
   }
   input[type='range']::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 22px; height: 22px; border-radius: 50%;
-    background: var(--accent); border: 3px solid var(--paper-raised);
-    box-shadow: 0 0 0 1px var(--accent);
+    background: var(--c); border: 3px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--c);
   }
   input[type='range']::-moz-range-thumb {
     width: 16px; height: 16px; border-radius: 50%;
-    background: var(--accent); border: 3px solid var(--paper-raised);
-    box-shadow: 0 0 0 1px var(--accent);
+    background: var(--c); border: 3px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--c);
   }
 
   /* Message box */
@@ -338,9 +353,11 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
       border-radius: 0;
       background: none;
       padding: 0.6rem 1.25rem;
-      grid-template-columns: auto minmax(8rem, 16rem) 2.2rem;
-      justify-content: end;
+      grid-template-columns: 1fr;
+      row-gap: 0.35rem;
+      justify-items: stretch;
     }
+    .ctrl { grid-template-columns: 6.6rem 1fr 2.6rem; }
     .thread { padding: 1.25rem 1.5rem 0.5rem; gap: 1.1rem; }
     .msg.user { max-width: 70%; }
     .reply { grid-template-columns: 2.1rem 1fr; gap: 0.8rem; }
@@ -349,6 +366,12 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
     .composer { margin: 0.75rem 1.5rem 1.1rem; border-radius: 14px; padding: 0.5rem 0.5rem 0.5rem 1rem; }
     .again { padding: 0 0.9rem; border-radius: 10px; }
     .again-text { display: inline; }
+  }
+
+  /* Roomy desktop: the two sliders sit side by side in the top bar */
+  @container (min-width: 780px) {
+    .settings { grid-template-columns: 1fr 1fr; column-gap: 1.75rem; }
+    .ctrl { grid-template-columns: auto 1fr 2.6rem; }
   }
 
   @media (prefers-reduced-motion: reduce) { .fill, .bars li { transition: none; } }

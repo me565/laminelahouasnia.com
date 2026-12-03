@@ -18,7 +18,7 @@ const writing = defineCollection({
 
 // Glossary: AI concepts explained in Lamine's own words, one file per term.
 const glossary = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/glossary' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/glossary' }),
   schema: ({ image }) => z.object({
     term: z.string(), // as shown in the list, e.g. "RAG"
     fullName: z.string().optional(), // e.g. "Retrieval-augmented generation"

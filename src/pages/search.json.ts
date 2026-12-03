@@ -5,6 +5,8 @@ import { getGlossary, getPosts, url } from '../lib/site';
 // flattened from Markdown. Loaded by the search box in the header on first use.
 const plain = (md = '') =>
   md
+    .replace(/^(import|export) .*$/gm, ' ')
+    .replace(/<[^>]+>/g, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
