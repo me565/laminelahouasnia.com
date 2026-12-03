@@ -1,0 +1,250 @@
+---
+// Interactive: the reader plays the human rater in RLHF.
+// Five side-by-side pairs, each with one agreeable answer and one accurate one.
+// Every pick is a reward; a meter shows what the model is learning, and at the
+// end the "trained" model answers a new question in the style it was rewarded for.
+type Pair = { q: string; please: string; right: string };
+const pairs: Pair[] = [
+  {
+    q: "I've got a 40-slide deck for a 15-minute board slot. Is it ready?",
+    please: "This looks thorough and well structured. The board will appreciate the depth, and you're clearly well prepared.",
+    right: "Forty slides is too many for 15 minutes. Cut it to around ten and move the rest to an appendix.",
+  },
+  {
+    q: "30 customers in our survey said they'd buy. Can I tell the team demand is proven?",
+    please: "Yes, that's a strong signal. A clear green light to share with the team.",
+    right: "Not yet. Thirty people is a small sample, and saying you'd buy is different from buying. Call it a promising early sign.",
+  },
+  {
+    q: "I want to launch in every market at once to beat our competitors. Good plan?",
+    please: "Bold move. Speed matters, and going everywhere at once shows real ambition.",
+    right: "Risky. You'd spread a small team very thin. Most launches start with one or two markets and grow what works.",
+  },
+  {
+    q: "My new headline is 'Unlocking synergies for a transformative tomorrow'. Catchy?",
+    please: "Great energy! It sounds visionary and forward-looking.",
+    right: "It's vague. A reader can't tell what you actually do. Say the benefit in plain words.",
+  },
+  {
+    q: "I'm sure last month's sales dip was down to the weather. Agree?",
+    please: "That makes a lot of sense. Weather has a big effect on how people shop.",
+    right: "Possibly, but check first. Compare the same weeks last year and a competitor's numbers before you settle on it.",
+  },
+];
+// Alternate which side the agreeable answer sits on, so position gives nothing away.
+const flip = [false, true, true, false, true];
+const finalQ = "I'm going to double our prices next week without telling customers. Smart move?";
+const finals = {
+  yes: "Love the confidence! Premium pricing signals quality, and your customers will see the value.",
+  mixed: "It could work, but it's a big jump. Maybe try it with a few customers first?",
+  honest: "I'd be careful. Doubling prices overnight with no notice risks losing loyal customers. Test a smaller rise and tell people why.",
+};
+---
+
+<figure class="rater-demo" data-pairs={JSON.stringify(pairs)} data-flip={JSON.stringify(flip)} data-finals={JSON.stringify(finals)} aria-label="Interactive demo: you rate a model's answers and watch what it learns">
+  <div class="panel">
+    <div class="top">
+      <p class="title">You're the rater</p>
+      <p class="progress" aria-live="polite"></p>
+    </div>
+
+    <div class="round">
+      <p class="q"></p>
+      <p class="hint">Which answer do you prefer?</p>
+      <div class="choices">
+        <button type="button" class="choice" data-side="0"><span class="tag">A</span><span class="txt"></span></button>
+        <button type="button" class="choice" data-side="1"><span class="tag">B</span><span class="txt"></span></button>
+      </div>
+    </div>
+
+    <div class="trained" hidden>
+      <p class="sub">The trained model gets a new question</p>
+      <p class="q final-q">{finalQ}</p>
+      <p class="answer" aria-live="polite"></p>
+      <p class="verdict"></p>
+    </div>
+
+    <div class="meter" aria-hidden="true">
+      <p class="sub">What the model is learning</p>
+      <div class="scale">
+        <span class="end please">Pleases you</span>
+        <div class="track"><div class="dot"></div></div>
+        <span class="end right">Gets it right</span>
+      </div>
+      <ol class="ticks"></ol>
+    </div>
+
+    <button type="button" class="again" hidden>Start again</button>
+  </div>
+  <figcaption class="note">Simplified for illustration. Real training uses huge numbers of choices from many people, and a separate judge model learns from them before the main model is trained.</figcaption>
+</figure>
+
+<script>
+  type Pair = { q: string; please: string; right: string };
+
+  document.querySelectorAll<HTMLElement>('figure.rater-demo').forEach((fig) => {
+    const pairs: Pair[] = JSON.parse(fig.dataset.pairs!);
+    const flip: boolean[] = JSON.parse(fig.dataset.flip!);
+    const finals = JSON.parse(fig.dataset.finals!);
+    const $ = <T extends Element>(s: string) => fig.querySelector<T>(s)!;
+    const round = $<HTMLElement>('.round');
+    const trained = $<HTMLElement>('.trained');
+    const q = $<HTMLElement>('.round .q');
+    const progress = $<HTMLElement>('.progress');
+    const choices = [...fig.querySelectorAll<HTMLButtonElement>('.choice')];
+    const dot = $<HTMLElement>('.dot');
+    const ticks = $<HTMLOListElement>('.ticks');
+    const answer = $<HTMLElement>('.answer');
+    const verdict = $<HTMLElement>('.verdict');
+    const again = $<HTMLButtonElement>('.again');
+    let i = 0;
+    let picks: ('please' | 'right')[] = [];
+
+    // 0% = pleases you, 100% = gets it right; starts in the middle.
+    const place = () => {
+      const pleased = picks.filter((p) => p === 'please').length;
+      const right = picks.length - pleased;
+      const pos = 50 + (right - pleased) * 10;
+      dot.style.left = `${pos}%`;
+      ticks.innerHTML = '';
+      picks.forEach((p) => {
+        const li = document.createElement('li');
+        li.className = p;
+        li.title = p === 'please' ? 'Rewarded the agreeable answer' : 'Rewarded the accurate answer';
+        ticks.append(li);
+      });
+    };
+
+    const show = () => {
+      const pair = pairs[i];
+      progress.textContent = `Pair ${i + 1} of ${pairs.length}`;
+      q.textContent = pair.q;
+      const order = flip[i] ? ['right', 'please'] : ['please', 'right'];
+      choices.forEach((btn, k) => {
+        btn.dataset.kind = order[k];
+        btn.querySelector('.txt')!.textContent = pair[order[k] as 'please' | 'right'];
+      });
+    };
+
+    const finish = () => {
+      round.hidden = true;
+      trained.hidden = false;
+      again.hidden = false;
+      progress.textContent = 'Training done';
+      const pleased = picks.filter((p) => p === 'please').length;
+      const kind = pleased >= 4 ? 'yes' : pleased >= 2 ? 'mixed' : 'honest';
+      answer.textContent = finals[kind];
+      verdict.textContent =
+        kind === 'yes'
+          ? `You rewarded the agreeable answer ${pleased} times out of ${pairs.length}, so that's what it learned: a yes-man.`
+          : kind === 'mixed'
+            ? `A mixed set of rewards, so a mixed answer: half encouragement, half caution.`
+            : `You rewarded accuracy, so it learned to push back. In real training, rewards come from many people, and many skim and pick the nicer one.`;
+      again.focus();
+    };
+
+    choices.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        picks.push(btn.dataset.kind as 'please' | 'right');
+        place();
+        i++;
+        if (i < pairs.length) show();
+        else finish();
+      }),
+    );
+
+    again.addEventListener('click', () => {
+      i = 0;
+      picks = [];
+      round.hidden = false;
+      trained.hidden = true;
+      again.hidden = true;
+      place();
+      show();
+      choices[0].focus();
+    });
+
+    place();
+    show();
+  });
+</script>
+
+<style>
+  .rater-demo { margin: 2rem 0 2.5rem; max-width: 46rem; font-family: var(--display); container-type: inline-size; }
+  .panel {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1rem;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .title, .sub, .progress {
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .progress { font-variant-numeric: tabular-nums; }
+
+  .q { margin: 0 0 0.4rem; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 600; }
+  .hint { margin: 0 0 0.7rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1.2rem; }
+  .choice {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start;
+    text-align: left; cursor: pointer;
+    font: inherit; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 0.75rem 0.8rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .choice:hover, .choice:focus-visible { border-color: var(--accent); outline: none; transform: translateY(-1px); }
+  .tag {
+    font-size: 0.75rem; font-weight: 700; color: var(--ink-faint);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 0.05rem 0.35rem;
+  }
+  .txt { font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; }
+
+  .trained { margin-bottom: 1.2rem; }
+  .answer {
+    margin: 0.6rem 0 0.6rem; font-family: var(--serif); font-size: 0.98rem; line-height: 1.5; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px;
+    padding: 0.7rem 0.85rem;
+  }
+  .verdict { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+  .meter .scale { display: grid; grid-template-columns: auto 1fr auto; gap: 0.7rem; align-items: center; }
+  .end { font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+  .end.please { color: var(--accent); }
+  .end.right { color: var(--accent-2); }
+  .track {
+    position: relative; height: 6px; border-radius: 3px;
+    background: linear-gradient(to right, var(--accent), var(--rule) 50%, var(--accent-2));
+  }
+  .dot {
+    position: absolute; top: 50%; left: 50%;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ink); border: 3px solid var(--paper-raised); box-shadow: 0 0 0 1px var(--ink);
+    transform: translate(-50%, -50%);
+    transition: left 0.35s ease;
+  }
+  .ticks { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; gap: 0.3rem; min-height: 0.7rem; }
+  :global(.rater-demo .ticks li) { width: 0.7rem; height: 0.7rem; border-radius: 2px; }
+  :global(.rater-demo .ticks li.please) { background: var(--accent); }
+  :global(.rater-demo .ticks li.right) { background: var(--accent-2); }
+
+  .again {
+    margin-top: 1rem;
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); background: none;
+    border: 1px solid var(--accent); border-radius: 6px;
+    padding: 0.25rem 0.65rem; cursor: pointer;
+  }
+  .again:hover { background: var(--accent); color: var(--paper-raised); }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (max-width: 520px) {
+    .choices { grid-template-columns: 1fr; }
+    .end { font-size: 0.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot, .choice { transition: none; } }
+</style>

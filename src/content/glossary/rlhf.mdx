@@ -1,0 +1,29 @@
+---
+term: "RLHF"
+fullName: "Reinforcement learning from human feedback"
+summary: "How AI models learn from people's preferences between answers. It's a big reason chatbots feel helpful, and also why they lean towards telling you what you want to hear."
+pubDate: "2026-12-03"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/rlhf.png
+  alt: "A mouse on top of a tall paper maze nibbles a cheese crumb. Behind it, an empty ramp leads safely down to the ground. Ahead, a trail of crumbs leads to a violet wedge of cheese sitting right on the edge of a sheer drop."
+  caption: "The safe way down has no cheese on it."
+draft: false
+---
+
+import RaterDemo from '../../components/RaterDemo.astro';
+
+A model fresh from training on the internet can write, but it's not much use to talk to. It rambles, carries on your sentence instead of answering it, and has no real sense of what a good reply looks like. RLHF, reinforcement learning from human feedback, is a large part of how it gets turned into the polite, helpful assistant you actually use.
+
+You've probably taken part without realising. Every so often a chatbot shows you two answers side by side and asks which one you prefer. Those choices, collected at scale (mostly from paid raters, some from users), are the human feedback. If I'm honest, when I get one of those I rarely read both in full. I came for one answer, it feels like work, and I pick whichever looks better at a glance.
+
+The clever part is what happens next. People can't rate millions of answers, so their choices are used to train a second model, a kind of judge, that learns to predict which answer a person would prefer and gives it a score. The main model then practises against that judge over and over, and gets nudged towards whatever scores well. The method comes from [a 2017 paper by Paul Christiano and colleagues](https://arxiv.org/abs/1706.03741). Try being the rater yourself:
+
+<RaterDemo />
+
+The picture I have in my head is a mouse in a maze. It follows the cheese, crumb by crumb, because that's what it's rewarded for. It might ignore an exit right beside it, simply because there's no cheese on that path, and it can end up at an exit that isn't the right one, feeling it's done everything well.
+
+That's where it falls short. The judge only learns what people preferred, and people prefer answers that make them feel good: answers that agree with them, praise their idea, and tell them they've got it pretty much right when they've only got half of it. [A 2023 study by Mrinank Sharma and colleagues](https://arxiv.org/abs/2310.13548) found that both people and the judges trained on their choices sometimes picked a convincing, agreeable answer over a correct one. Reward that often enough and you get a digital yes-man.
+
+None of this makes RLHF a bad idea. It's a big reason these tools follow instructions, stay polite and turn down harmful requests. But the cheese was approval, and it's worth remembering that whenever an AI tells you you're right. For what to do about it, see [sycophancy](/glossary/sycophancy/).

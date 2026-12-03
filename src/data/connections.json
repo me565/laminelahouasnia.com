@@ -38,7 +38,8 @@
     "glossary/secret-cyborgs": "0711164bf0ab",
     "glossary/agentic-ai": "5f5059993221",
     "glossary/guardrails": "0975776a5111",
-    "glossary/data-as-a-moat": "e97d78c95247"
+    "glossary/data-as-a-moat": "e97d78c95247",
+    "glossary/rlhf": "dab8681fa3c3"
   },
   "links": [
     {
@@ -148,12 +149,12 @@
     },
     {
       "a": "writing/feel-right-versus-be-right",
-      "b": "future/rlhf",
+      "b": "glossary/rlhf",
       "why": "Trained to be agreeable"
     },
     {
       "a": "writing/the-symmetry-tax",
-      "b": "future/rlhf",
+      "b": "glossary/rlhf",
       "why": "Trained to please, so it loves neat lists"
     },
     {
@@ -288,7 +289,7 @@
     },
     {
       "a": "glossary/sycophancy",
-      "b": "future/rlhf",
+      "b": "glossary/rlhf",
       "why": "Why it's trained to agree"
     },
     {
@@ -420,14 +421,24 @@
       "a": "glossary/data-as-a-moat",
       "b": "future/ai-forecasting",
       "why": "Forecasts only you can make, proven over years"
+    },
+    {
+      "a": "glossary/rlhf",
+      "b": "future/llm-as-a-judge",
+      "why": "A trained judge scores the answers"
+    },
+    {
+      "a": "glossary/rlhf",
+      "b": "future/fine-tuning",
+      "why": "A later stage of training on top"
+    },
+    {
+      "a": "glossary/rlhf",
+      "b": "future/confirmation-bias",
+      "why": "People reward answers that agree with them"
     }
   ],
   "future": [
-    {
-      "id": "future/rlhf",
-      "label": "RLHF",
-      "source": "mentioned"
-    },
     {
       "id": "future/synthetic-data",
       "label": "Synthetic data",
