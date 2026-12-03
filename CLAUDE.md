@@ -76,6 +76,8 @@ Each time a piece is published, updated or unpublished:
 6. `npm run build` checks the file: it stops if a published piece is missing from `reviewed`, an article has no label, a link names an unknown piece, or a piece has more than 5 links. Drafts drop out of the graph on their own.
 7. Mention the new links in one line of the publish report, so he can see them after the fact.
 
+On screens 1100px and wider the panel sits in a column to the right of the text and stays in view while reading (his call, Dec 2026); narrower screens show it under the text. Anything that normally breaks out wider than the text (e.g. `figure.demo`) is held to the text column there, so the panel never covers it (his pick: the chat demo shows its phone-style frame beside the panel). A new wide component needs the same rule in `global.css`.
+
 `related` in glossary front matter is no longer shown; the panel replaced the old "Where I've written about this" list.
 
 ## Header

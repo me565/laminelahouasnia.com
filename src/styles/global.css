@@ -169,3 +169,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
     top: 1.5rem;
   }
 }
+@media (min-width: 1100px) {
+  /* Figures that normally break out wider than the text keep to the text column when the panel sits beside it. */
+  .with-side figure.demo { width: 100%; }
+}
