@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GlossaryVisual from '../../components/GlossaryVisual.astro';
-import { formatDate, getGlossary, getPosts, url } from '../../lib/site';
+import ConnectedIdeas from '../../components/ConnectedIdeas.astro';
+import { formatDate, getGlossary, url } from '../../lib/site';
 
 export async function getStaticPaths() {
   const terms = await getGlossary();
@@ -11,10 +12,6 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const posts = await getPosts();
-const related = entry.data.related
-  .map((slug) => posts.find((p) => p.id === slug))
-  .filter((p): p is (typeof posts)[number] => Boolean(p));
 
 const site = Astro.site!;
 const pageUrl = new URL(url(`/glossary/${entry.id}/`), site).href;
@@ -54,16 +51,7 @@ const changed = entry.data.updated ?? entry.data.pubDate;
       <Content />
     </div>
 
-    {related.length > 0 && (
-      <section class="related" aria-labelledby="related-title">
-        <h2 id="related-title">Where I've written about this</h2>
-        <ul>
-          {related.map((p) => (
-            <li><a href={url(`/writing/${p.id}/`)}>{p.data.title}</a></li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <ConnectedIdeas id={`glossary/${entry.id}`} />
 
     <p class="stamp">
       {entry.data.updated ? 'Updated' : 'Written'} <time datetime={changed.toISOString()}>{formatDate(changed)}</time>
@@ -80,15 +68,5 @@ const changed = entry.data.updated ?? entry.data.pubDate;
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
   .full { font-family: var(--display); font-size: 1.2rem; color: var(--ink-faint); margin: 0.6rem 0 0; }
   .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--ink-soft); margin-top: 1.25rem; max-width: var(--measure); }
-  .related {
-    max-width: var(--measure);
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    font-family: var(--display);
-  }
-  .related h2 { font-size: 1.05rem; margin-bottom: 0.75rem; }
-  .related ul { list-style: none; padding: 0; margin: 0; }
-  .related li { margin-bottom: 0.5rem; }
   .stamp { max-width: var(--measure); margin-top: 2rem; font-family: var(--display); font-size: 0.9rem; color: var(--ink-faint); }
 </style>

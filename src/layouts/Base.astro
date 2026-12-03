@@ -5,7 +5,7 @@ import { SITE, personSchema, url } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
-  current?: 'home' | 'writing' | 'glossary' | 'about';
+  current?: 'home' | 'writing' | 'glossary' | 'map' | 'about';
   type?: 'website' | 'article';
   /** Path of the share image, e.g. "/og/my-article.png". */
   image?: string;
@@ -102,6 +102,7 @@ const jsonLd = JSON.stringify({
         <nav aria-label="Main">
           <a href={url('/writing/')} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
           <a href={url('/glossary/')} aria-current={current === 'glossary' ? 'page' : undefined}>Glossary</a>
+          <a href={url('/map/')} aria-current={current === 'map' ? 'page' : undefined}>Map</a>
           <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
         <div class="tools">
