@@ -2,48 +2,47 @@
 title: "Humans Are Terrible Fact-Checkers. So Why Is 'Human-in-the-Loop' Our Go-To AI Strategy?"
 description: "Human-in-the-loop is everyone’s favourite guardrail, and on its own it fails. Delegate the task, never the responsibility."
 pubDate: "2025-10-13"
+rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/humans-terrible-fact-checkers-so-why-our-go-to-ai-lamine-lahouasnia-rp6fc/"
 image:
   src: ../../assets/writing/humans-are-terrible-fact-checkers.png
   alt: "A tired man on a stool peers through a magnifying glass at a long paper scroll of grey lines. Behind him, on the part he has already checked, one violet line has slipped past unnoticed."
 ---
 
+Last week, after the widely reported Deloitte AI incident, I asked my network what they saw as the single most important guardrail for our industry.
 
-Last week, following the high-profile Deloitte AI incident, I asked my network what they believed was the single most critical guardrail for our industry.
+It was a landslide. 87% chose mandatory human-in-the-loop (HITL) review.
 
-The response was a landslide: a massive 87% pointed to Mandatory Human-in-the-Loop (HITL) review.
+I understand the instinct, but I think it's dangerous. It rests on a rosy view of human oversight, and on its own, human-in-the-loop is a weak strategy for market research and consulting.
 
-This instinct is completely understandable, but it is also dangerous.
+We like to treat human analysts as the gold standard next to AI. In practice, people get tired, bored and distracted. Consider three data points:
 
-It rests on a romanticised view of human oversight that ignores a fundamental truth: human-in-the-loop alone is a deeply flawed strategy for market research and consulting.
+- Studies in legal e-discovery have found that lawyers reviewing documents can be surprisingly inaccurate, and AI now does that task more reliably.
+- A recent study from the Stanford Human-Computer Interaction Lab found that "automation bias", where people over-trust automated systems, leads to a 25% increase in missed errors after just 20 minutes of review.
+- Research from institutions like University College London (UCL) has shown that people can only spot AI-generated text accurately about 60% of the time.
 
-We often point to human analysts as the artisanal gold standard next to AI. The reality is different. Humans are fallible and subject to boredom. Consider three data points:
+Asking our best analysts to check every data point in a global market report or consulting study by hand is inefficient. It also wears down their motivation and, ironically, leads to more missed errors.
 
-- Studies in legal e-discovery have shown that human lawyers' accuracy in reviewing documents can be surprisingly low, a task AI now consistently outperforms.
-- A recent study from the Stanford Human-Computer Interaction Lab found that 'automation bias', where humans over-trust automated systems, leads to a 25% increase in missed errors after just 20 minutes of review.
-- Research from institutions like University College London (UCL) has shown that humans can only accurately detect AI-generated text about 60% of the time.
+So setting HITL against AI validation misreads both of them. Trustworthy research comes from a workflow that uses what each does best.
 
-Expecting our best analysts to manually check every data point in a global market report or consulting study is not just inefficient; it's a recipe for reduced motivation and, ironically, more missed errors.
+## Who does what
 
-Pitting HITL against "AI Validation" fundamentally misunderstands their roles. The future of trustworthy insights isn't about choosing one; it's about architecting a sophisticated research workflow that leverages the unique strengths of both.
+The principle I keep coming back to is this: delegate the task, but never the responsibility. Think of a spell checker. Nobody expects a person to find every spelling mistake in a document any more, because software catches most of them. The editor's job moves up a level, to the flow, the argument and whether the piece lands. Nobody should be correcting an AI's spelling by hand.
 
-## The Real Roles: The Research Director and The Automated System
+So the answer is a system that protects methodological rigour, with people placed where they add the most, rather than people dropped into every step.
 
-As leaders in this industry, our mantra should be: delegate the task, but never the responsibility. Think of it like a spell checker. We no longer rely on humans to find every single spelling error in a document; we have automated systems to catch the vast bulk of those issues. The human editor's role is elevated to that of an overall quality assessor, focusing on flow, argument, and strategic impact. We should never have to correct an AI's "spelling" manually.
+AI validation is the quality control that scales. A closed-loop RAG system, for example, is verifiable by design: it can't reach unvetted sources, and it has to stick to a consistent taxonomy. In my own work, a lot of our effort now goes into building these "check the checker" steps into the system itself.
 
-The solution is not to manually stuff humans in the loop everywhere, but to build systemic approaches to ensure methodological rigour.
+That changes the human role. The analyst becomes the person who designs and oversees the system, making sure the checks are working as they should. Their review of the output stops being a low-value data check and becomes a strategic critique. They finally have time for the why behind the what, and for connecting the data to the client's commercial goals.
 
-AI Validation is our automated, scalable quality control system. This is the architecture of trust. A closed-loop RAG system, for example, is designed to be verifiable by default, preventing the AI from accessing unvetted sources or violating a consistent taxonomy. This principle is a crucial component of how we've decided to embrace AI responsibly at Euromonitor International, where much of our work now involves building these critical 'check-the-checker' workflows into our systems.
+## How the two layers fit
 
-The Human-in-the-Loop role is then elevated. It becomes the strategic architect and overseer of that system. The analyst's job is to ensure the validation systems are functioning as expected. Their review of the output is then transformed from a low-value data check into a high-value strategic critique. They can finally focus on uncovering the "why" behind the "what" and connecting the data to the client's commercial objectives.
+The first layer is the system checking itself. A closed-loop tool can only draw on a vetted library of reports and datasets, so the basic fact-checking happens before a person ever sees the answer.
 
-## Building a System of Verifiable Integrity
+The second layer is the expert. Once the system has produced an answer with its sources attached, the analyst reviews whether it holds up strategically, knowing the underlying data has already been checked. Their questions move from what the answer says to what it means.
 
-This "bionic" workflow is how we delegate the task without abdicating responsibility.
+That's how you hand over the task without handing over the responsibility.
 
-- System-Level Validation (The AI's Job): First, the AI must validate itself within an architectural cage. A closed-loop system, like the one we use for our Passport AI, provides this first layer of quality control, as it is architecturally constrained to its vetted, proprietary library of syndicated reports and datasets.
-- Logic-Level Validation (The Analyst's Elevated Role): Once the system has produced a verifiably sourced answer, the human expert engages. They are reviewing the strategic integrity of the output, confident that the foundational data checking has already been handled at a systemic level. They interrogate the implications, not just the information.
+To show how easily a plausible fact slips past us, I put three data points near the top of this article. Two are true and one is made up.
 
-To prove my point about how easily plausible-sounding facts can slip past our critical review, I've embedded three data points earlier in this article. Two are true, one is a lie.
-
-My final question to my network is this: without using AI to check, how confident are you that you spotted the lie? Let me know in the comments. It's a sobering exercise.
+Without using AI to check, how sure are you that you spotted it? It's a sobering exercise.
