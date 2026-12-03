@@ -10,7 +10,7 @@ visual:
   caption: "The courier is doing his job well. He's just following the wrong person's instructions."
 ---
 
-Prompt injection is when someone slips their own instructions into something an AI is going to read, and the AI follows them as if they came from you.
+Prompt injection is when someone slips their own instructions into something an AI is going to read, and the AI follows them as if they came from you. The name comes from the programmer [Simon Willison](https://simonwillison.net/2022/Sep/12/prompt-injection/), who coined it in 2022 after Riley Goodside showed the trick working.
 
 I think of it as a courier delivering a parcel. He knows the job: take it to this address and hand it over. Then he arrives and finds a note on the door: "Not in, please leave with the neighbour." It looks perfectly normal, so he does what it says. But the note wasn't written by the person expecting the parcel. It was written by someone who wanted it, and they're waiting next door.
 

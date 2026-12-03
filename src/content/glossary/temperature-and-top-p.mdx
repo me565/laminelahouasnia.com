@@ -17,7 +17,7 @@ Every time an AI writes, it's predicting the next word, one word at a time. It d
 
 <TemperatureDemo />
 
-The way I think about it is a shop shelf. The shop has far more products in the stockroom than it can display. <span class="ctl-2">Top-p</span> decides which of them make it onto the shelf at all: it keeps the bestsellers that together cover most of the sales, say 90%, and leaves the rest in the back. <span class="ctl">Temperature</span> then decides how the shelf space is shared between the products that made it. Turn it down and the bestseller takes over the whole shelf, so almost every shopper walks out with the same thing. Turn it up and the space is shared out more evenly, so the odd items get picked too.
+The way I think about it is a shop shelf. The shop has far more products in the stockroom than it can display. <span class="ctl-2">Top-p</span> decides which of them make it onto the shelf at all: it keeps the bestsellers that together cover most of the sales, say 90%, and leaves the rest in the back. <span class="ctl">Temperature</span> then decides how the shelf space is shared between the products that made it. Turn it down and the bestseller takes over the whole shelf, so almost every shopper walks out with the same thing. Turn it up and the space is shared out more evenly, so the odd items get picked too. (Top-p's technical name is nucleus sampling, from [a 2019 paper by Ari Holtzman and colleagues](https://arxiv.org/abs/1904.09751).)
 
 <ShelfDemo />
 

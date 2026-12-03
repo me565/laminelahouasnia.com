@@ -9,7 +9,7 @@ visual:
   caption: "Same clip-art cover as everything else in the bin, so it goes in unread. The violet one was the good one."
 ---
 
-AI slop is AI used without care, attention or expertise. It's the equivalent of typing "write me a report on topic X" into an assistant and sending whatever comes back. The term was popularised by the programmer Simon Willison in 2024, and it has stuck because everyone recognises it the moment they see it.
+AI slop is AI used without care, attention or expertise. It's the equivalent of typing "write me a report on topic X" into an assistant and sending whatever comes back. The term was popularised by the programmer [Simon Willison in 2024](https://simonwillison.net/2024/May/8/slop/), and it has stuck because everyone recognises it the moment they see it.
 
 The best comparison I have is the stock photo in a slide deck. Two people in suits shaking hands, or a bit of clip art. There's nothing technically wrong with either, but you know instantly that a hundred thousand other organisations have used the same picture, and it signals that nobody thought very hard about the slide. Most people stop reading at that point, even if the slide itself is good.
 

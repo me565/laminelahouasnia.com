@@ -16,7 +16,7 @@ Now, we're running out of those corners. Almost everything public has already be
 
 Think of it as asking an artist to draw a picture of a photo. Then you hand that drawing to another artist and ask them to draw it. Then another, and another. Each copy loses a little, and by the time you get to the tenth, you've drifted a long way from the original.
 
-That drift is model collapse. And what goes first isn't random. The rare, unusual details disappear first, and what's left slides towards a bland, safe average. It's what I call the tyranny of the average, built into the training itself.
+That drift is model collapse, a name that comes from [a 2023 paper by Ilia Shumailov and colleagues](https://arxiv.org/abs/2305.17493). And what goes first isn't random. The rare, unusual details disappear first, and what's left slides towards a bland, safe average. Statisticians have long warned about the [tyranny of averages](https://en.wikipedia.org/wiki/Tyranny_of_averages), and here it's built into the training itself.
 
 It isn't only a deliberate choice, either. The web is filling up with AI-written content, so even a fresh scrape of the internet now swallows AI output by accident (some of it slop that nobody checked).
 

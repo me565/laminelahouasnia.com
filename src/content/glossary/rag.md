@@ -14,7 +14,7 @@ visual:
 
 AI models are incredibly powerful, but they only know what they've been trained on. That's mostly public text, and it's always finite. Ask about something live, or something private that was never in the public domain, and the model simply doesn't have it.
 
-RAG is a way of extending its reach. Think of it as saying to the AI: great that you've got your own training, but for this topic you need to go and consult this library of books.
+RAG is a way of extending its reach. The idea and the name come from [a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research](https://arxiv.org/abs/2005.11401). Think of it as saying to the AI: great that you've got your own training, but for this topic you need to go and consult this library of books.
 
 It works in three steps. First the library gets indexed. When a question comes in, the AI searches that index and pulls out the most relevant passages (chunks of text, essentially). Those passages are then added to what the model already knows before it answers. The result is an answer grounded in a specific source you can check, which helps with trust and cuts the risk of hallucination.
 

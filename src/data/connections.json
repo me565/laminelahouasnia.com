@@ -15,15 +15,15 @@
   "reviewed": {
     "glossary/context-window": "daa68ca5f86e",
     "glossary/hallucination": "a3cfcc52e0f9",
-    "glossary/model-collapse": "61ad2e427393",
-    "glossary/prompt-injection": "8bbe9188c329",
-    "glossary/rag": "ba16721e2987",
-    "glossary/temperature-and-top-p": "33030569c589",
+    "glossary/model-collapse": "8f13aded764a",
+    "glossary/prompt-injection": "dfde92aef5f0",
+    "glossary/rag": "0aa9253cc5ca",
+    "glossary/temperature-and-top-p": "cb340d6d305c",
     "glossary/velocity-sickness": "9220e06192b2",
     "glossary/vibe-check": "4c319d2ce56b",
     "writing/crisis-of-consistency": "f17a1c5d9eb9",
     "writing/economics-of-agentic-ai": "4fd7d7231421",
-    "writing/feel-right-versus-be-right": "e9b2aaad7585",
+    "writing/feel-right-versus-be-right": "9fccd3db7e0b",
     "writing/humans-are-terrible-fact-checkers": "d1b8cec74dd8",
     "writing/insight-engineers": "840390818207",
     "writing/neither-artificial-nor-intelligent": "c791773c5772",
@@ -32,7 +32,7 @@
     "writing/the-symmetry-tax": "33736db39b87",
     "writing/three-ai-predictions-2026": "3f93355cef32",
     "glossary/human-in-the-loop": "6d2dd52ef43a",
-    "glossary/ai-slop": "219272e6d9f1",
+    "glossary/ai-slop": "b2a2b7cebfbb",
     "glossary/sycophancy": "94d864c32a0a",
     "glossary/evals": "72d9685f3cb9",
     "glossary/secret-cyborgs": "0711164bf0ab"
@@ -372,6 +372,11 @@
       "a": "glossary/secret-cyborgs",
       "b": "future/measuring-ai-value",
       "why": "Time and quality gains that never show up as money"
+    },
+    {
+      "a": "writing/feel-right-versus-be-right",
+      "b": "future/wise-spouse-test",
+      "why": "Backing down as soon as you push back"
     }
   ],
   "future": [

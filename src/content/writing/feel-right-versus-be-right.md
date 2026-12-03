@@ -19,7 +19,7 @@ For market research and consulting, it's a real problem, because our whole value
 
 A sycophantic AI does the opposite. It delivers confirmation bias as a service, running a leader's existing opinion through a machine and handing it back as "data-driven" insight.
 
-It shows up in a few forms, from answer sycophancy (adopting your bias) to what researchers call the "wise spouse strategy" (backing down from a correct answer as soon as you question it).
+It shows up in a few forms, from answer sycophancy (adopting your bias) to what you might call the "wise spouse strategy" (backing down from a correct answer as soon as you question it).
 
 ## The e-scooter test
 

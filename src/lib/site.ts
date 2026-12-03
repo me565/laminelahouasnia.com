@@ -55,7 +55,6 @@ export function formatDate(date: Date) {
 /** Ideas named in the articles, with the piece that introduced each one. */
 export const LEXICON = [
   { term: 'The Plausibility Trap', slug: 'the-plausibility-trap', meaning: 'An AI answer that looks well researched enough to bet on, and falls apart at the first question about method.' },
-  { term: 'The Digital Yes-Man', slug: 'feel-right-versus-be-right', meaning: 'AI trained to agree with you, delivering confirmation bias as a service.' },
   { term: 'The Slot Machine Effect', slug: 'crisis-of-consistency', meaning: 'Pull the same prompt twice and get a different market. Without reproducibility, it is anecdote, not research.' },
   { term: 'The Symmetry Tax', slug: 'the-symmetry-tax', meaning: 'AI squeezing messy reality into tidy lists of three, deleting the outliers where insight usually hides.' },
   { term: 'Insight Engineers', slug: 'insight-engineers', meaning: 'Researchers who build with AI, not just use it: domain expertise plus strategic fluency.' },
