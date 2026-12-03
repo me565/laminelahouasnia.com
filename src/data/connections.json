@@ -31,7 +31,8 @@
     "writing/the-plausibility-trap": "f997b3c61c74",
     "writing/the-symmetry-tax": "33736db39b87",
     "writing/three-ai-predictions-2026": "3f93355cef32",
-    "glossary/human-in-the-loop": "b97c5679f8eb"
+    "glossary/human-in-the-loop": "b97c5679f8eb",
+    "glossary/ai-slop": "e7e22e46c691"
   },
   "links": [
     {
@@ -273,6 +274,26 @@
       "a": "glossary/human-in-the-loop",
       "b": "future/guardrails",
       "why": "The safeguard most people reach for"
+    },
+    {
+      "a": "glossary/ai-slop",
+      "b": "writing/insight-engineers",
+      "why": "My own post, with its slop habits marked"
+    },
+    {
+      "a": "glossary/ai-slop",
+      "b": "writing/the-symmetry-tax",
+      "why": "Tidy lists of three are a slop giveaway"
+    },
+    {
+      "a": "glossary/ai-slop",
+      "b": "glossary/model-collapse",
+      "why": "Both drift towards the bland average"
+    },
+    {
+      "a": "glossary/ai-slop",
+      "b": "future/context-engineering",
+      "why": "The fix: give the AI your taste"
     }
   ],
   "future": [
@@ -364,6 +385,11 @@
     {
       "id": "future/vigilance-decrement",
       "label": "Vigilance decrement",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/context-engineering",
+      "label": "Context engineering",
       "source": "mentioned"
     }
   ]
