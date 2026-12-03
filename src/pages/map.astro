@@ -4,13 +4,19 @@
 import Base from '../layouts/Base.astro';
 import { getGraph, layout, wrap } from '../lib/graph';
 
-const { nodes, links } = await getGraph();
-const W = 1000, H = 720;
-const pos = layout(nodes, links, W, H);
-const degree = (id: string) => links.filter((l) => l.a === id || l.b === id).length;
+const { nodes, links, future, futureLinks } = await getGraph();
+// Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
+const everyNode = [...nodes, ...future];
+const everyLink = [...links, ...futureLinks];
+const W = 1000, H = 900;
+const pos = layout(everyNode, everyLink, W, H);
+const degree = (id: string) => everyLink.filter((l) => l.a === id || l.b === id).length;
+const mentions = (id: string) => futureLinks.filter((l) => l.b === id).map((l) => nodes.find((n) => n.id === l.a)!);
+const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id).length || a.label.localeCompare(b.label));
 const data = JSON.stringify({
-  nodes: nodes.map((n) => ({ id: n.id, ...pos.get(n.id)! })),
-  links: links.map((l) => ({ a: l.a, b: l.b, why: l.why })),
+  nodes: everyNode.map((n) => ({ id: n.id, ...pos.get(n.id)! })),
+  links: everyLink.map((l) => ({ a: l.a, b: l.b, why: l.why })),
+  future: future.map((f) => f.id),
 });
 ---
 
@@ -23,19 +29,32 @@ const data = JSON.stringify({
     <header class="head">
       <h1>Map of ideas</h1>
       <p class="standfirst">
-        Everything I've written here, and how it connects. Hover or tap an idea to see its links, drag to rearrange,
-        and click a name to read it.
+        Everything I've written here, and how it connects, plus the ideas I haven't written about yet. Hover or tap an
+        idea to see its links, drag to rearrange, and click a name to read it.
       </p>
     </header>
 
     <div class="frame">
       <svg id="map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of how the articles and glossary entries connect">
         <g class="edges">
-          {links.map((l) => {
+          {everyLink.map((l) => {
             const a = pos.get(l.a)!, b = pos.get(l.b)!;
-            return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} data-a={l.a} data-b={l.b}><title>{l.why}</title></line>;
+            return <line class={l.b.startsWith('future/') ? 'to-future' : undefined} x1={a.x} y1={a.y} x2={b.x} y2={b.y} data-a={l.a} data-b={l.b}><title>{l.why}</title></line>;
           })}
         </g>
+        {future.map((f) => {
+          const p = pos.get(f.id)!;
+          const r = 6 + degree(f.id) * 1.6;
+          return (
+            <g class="node future" data-id={f.id} transform={`translate(${p.x} ${p.y})`} tabindex="0" aria-label={`${f.title}, discussed in ${mentions(f.id).length} pieces`}>
+              <title>Not written yet</title>
+              <circle class="ghost" r={r} />
+              <text y={r + 20}>
+                {wrap(f.label, 18).map((line, i) => <tspan x="0" dy={i === 0 ? 0 : '1.25em'}>{line}</tspan>)}
+              </text>
+            </g>
+          );
+        })}
         {nodes.map((n) => {
           const p = pos.get(n.id)!;
           const r = 8 + degree(n.id) * 1.6;
@@ -57,6 +76,7 @@ const data = JSON.stringify({
       <ul class="legend" aria-hidden="true">
         <li><span class="k-dot"></span>Glossary</li>
         <li><span class="k-doc"></span>Article</li>
+        <li><span class="k-ghost"></span>Not written yet</li>
         <li>Bigger shapes have more links</li>
       </ul>
     </div>
@@ -78,11 +98,29 @@ const data = JSON.stringify({
         })}
       </ul>
     </section>
+
+    <section class="list" aria-labelledby="next-title">
+      <h2 id="next-title">Not written yet</h2>
+      <p class="list-note">Ideas that come up in what I've written, or that I plan to cover, most discussed first.</p>
+      <ul>
+        {toWrite.map((f) => {
+          const from = mentions(f.id);
+          return (
+            <li>
+              <strong>{f.label}</strong>
+              {from.length > 0 ? <>, discussed in{' '}
+                {from.map((n, i) => <>{i > 0 && (i === from.length - 1 ? ' and ' : ', ')}<a href={n.href}>{n.label}</a></>)}
+              </> : <>, on my list to write about</>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   </div>
 </Base>
 
 <script define:vars={{ data }}>
-  const { nodes, links } = JSON.parse(data);
+  const { nodes, links, future } = JSON.parse(data);
   const svg = document.getElementById('map');
   const why = document.getElementById('map-why');
   const rest = why.textContent;
@@ -99,6 +137,10 @@ const data = JSON.stringify({
     for (const ln of lines) ln.classList.toggle('lit', ln.dataset.a === id || ln.dataset.b === id);
     if (!id) { why.textContent = rest; return; }
     const count = near.size - 1;
+    if (future.includes(id)) {
+      why.textContent = count ? `Not written yet. Discussed in ${count} ${count === 1 ? 'piece' : 'pieces'} so far.` : 'Not written yet. On my list to write about.';
+      return;
+    }
     why.textContent = count ? `Connects to ${count} other ${count === 1 ? 'idea' : 'ideas'}. Click its name to read it.` : rest;
   }
 
@@ -113,19 +155,20 @@ const data = JSON.stringify({
   let drag = null, moved = false;
   const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
   for (const g of groups) {
-    const shape = g.querySelector('.dot, .doc');
+    const shape = g.querySelector('.dot, .doc, .ghost');
     shape.addEventListener('pointerdown', (e) => { drag = g.dataset.id; moved = false; shape.setPointerCapture(e.pointerId); focus(drag); });
     shape.addEventListener('pointermove', (e) => {
       if (drag !== g.dataset.id) return;
       const q = toSvg(e); moved = true;
-      pos[drag].x = Math.min(990, Math.max(10, q.x)); pos[drag].y = Math.min(710, Math.max(10, q.y));
+      pos[drag].x = Math.min(990, Math.max(10, q.x)); pos[drag].y = Math.min(890, Math.max(10, q.y));
       draw();
     });
     shape.addEventListener('pointerup', () => { drag = null; });
     g.addEventListener('mouseenter', () => { if (!drag) focus(g.dataset.id); });
     g.addEventListener('mouseleave', () => { if (!drag) focus(null); });
-    g.querySelector('a').addEventListener('focus', () => focus(g.dataset.id));
-    g.querySelector('a').addEventListener('blur', () => focus(null));
+    const target = g.querySelector('a') ?? g;
+    target.addEventListener('focus', () => focus(g.dataset.id));
+    target.addEventListener('blur', () => focus(null));
   }
   svg.addEventListener('pointerdown', (e) => { if (e.target === svg) focus(null); });
 </script>
@@ -147,6 +190,11 @@ const data = JSON.stringify({
   .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, opacity 0.2s; }
   .dot { fill: var(--accent); cursor: grab; }
   .doc { fill: var(--paper-raised); stroke: var(--accent); stroke-width: 2.5; cursor: grab; }
+  .ghost { fill: var(--paper-raised); stroke: var(--ink-faint); stroke-width: 2; stroke-dasharray: 4 3; cursor: grab; }
+  .future text { fill: var(--ink-faint); font-style: italic; }
+  .future:focus-visible { outline: none; }
+  .future:focus-visible .ghost { stroke: var(--accent); }
+  .edges line.to-future { stroke-dasharray: 5 5; }
   .node { transition: opacity 0.2s; }
   .node text { font-family: var(--display); font-size: 15px; fill: var(--ink); text-anchor: middle; }
   .node a { text-decoration: none; }
@@ -159,6 +207,9 @@ const data = JSON.stringify({
   .legend li { display: flex; align-items: center; gap: 0.4rem; }
   .k-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
   .k-doc { width: 10px; height: 10px; border-radius: 2px; border: 2px solid var(--accent); }
+  .k-ghost { width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed var(--ink-faint); }
+  .list-note { color: var(--ink-soft); font-size: 1rem; }
+  .list strong { font-weight: 600; }
   .list { max-width: var(--measure); margin-top: 3rem; }
   .list h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
   .list ul { padding-left: 1.1em; }

@@ -1,5 +1,5 @@
 {
-  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. Every published piece must be listed in 'reviewed', even if it has no links yet. Articles need a short label for the graph.",
+  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. Every published piece must be listed in 'reviewed', even if it has no links yet. Articles need a short label for the graph. Future topics ('future/<slug>') are ideas a piece genuinely discusses, or Lamine names, that have no page yet. They show on the map only, as hollow dots.",
   "labels": {
     "writing/crisis-of-consistency": "The Crisis of Consistency",
     "writing/economics-of-agentic-ai": "The Economics of Agentic AI",
@@ -33,26 +33,302 @@
     "writing/three-ai-predictions-2026"
   ],
   "links": [
-    { "a": "glossary/rag", "b": "glossary/hallucination", "why": "Grounding answers in real sources cuts hallucination" },
-    { "a": "glossary/rag", "b": "glossary/context-window", "why": "Retrieved passages are added to the context window" },
-    { "a": "glossary/rag", "b": "writing/economics-of-agentic-ai", "why": "Retrieval versus research, and what each costs" },
-    { "a": "glossary/rag", "b": "writing/humans-are-terrible-fact-checkers", "why": "Answers you can check against a source" },
-    { "a": "glossary/hallucination", "b": "writing/the-plausibility-trap", "why": "The subtler, more dangerous cousin of hallucination" },
-    { "a": "glossary/hallucination", "b": "writing/humans-are-terrible-fact-checkers", "why": "Why people miss the wrong plank" },
-    { "a": "glossary/temperature-and-top-p", "b": "writing/crisis-of-consistency", "why": "The settings behind the Slot Machine Effect" },
-    { "a": "glossary/vibe-check", "b": "writing/crisis-of-consistency", "why": "The same prompt gives different answers" },
-    { "a": "glossary/temperature-and-top-p", "b": "glossary/vibe-check", "why": "Why two good runs prove so little" },
-    { "a": "glossary/vibe-check", "b": "writing/humans-are-terrible-fact-checkers", "why": "Systematic checks beat eyeballing" },
-    { "a": "glossary/velocity-sickness", "b": "writing/humans-are-terrible-fact-checkers", "why": "Too much output for people to review well" },
-    { "a": "glossary/prompt-injection", "b": "writing/three-ai-predictions-2026", "why": "AI that can act raises the stakes" },
-    { "a": "glossary/model-collapse", "b": "writing/the-symmetry-tax", "why": "Both lose the outliers first" },
-    { "a": "glossary/context-window", "b": "writing/reliability-gap-ai-knowledge-architect", "why": "Rebuilding context every time" },
-    { "a": "writing/the-plausibility-trap", "b": "writing/feel-right-versus-be-right", "why": "Plausible answers that tell you what you want to hear" },
-    { "a": "writing/neither-artificial-nor-intelligent", "b": "writing/the-plausibility-trap", "why": "One of the challenges it sums up" },
-    { "a": "writing/neither-artificial-nor-intelligent", "b": "writing/feel-right-versus-be-right", "why": "One of the challenges it sums up" },
-    { "a": "writing/feel-right-versus-be-right", "b": "writing/the-symmetry-tax", "why": "Both come from training AI to please us" },
-    { "a": "writing/reliability-gap-ai-knowledge-architect", "b": "writing/three-ai-predictions-2026", "why": "A follow-up to the predictions" },
-    { "a": "writing/economics-of-agentic-ai", "b": "writing/three-ai-predictions-2026", "why": "Agents that act, and what they cost" },
-    { "a": "writing/insight-engineers", "b": "writing/reliability-gap-ai-knowledge-architect", "why": "The new roles AI calls for" }
+    {
+      "a": "glossary/rag",
+      "b": "glossary/hallucination",
+      "why": "Grounding answers in real sources cuts hallucination"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "glossary/context-window",
+      "why": "Retrieved passages are added to the context window"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "writing/economics-of-agentic-ai",
+      "why": "Retrieval versus research, and what each costs"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "writing/humans-are-terrible-fact-checkers",
+      "why": "Answers you can check against a source"
+    },
+    {
+      "a": "glossary/hallucination",
+      "b": "writing/the-plausibility-trap",
+      "why": "The subtler, more dangerous cousin of hallucination"
+    },
+    {
+      "a": "glossary/hallucination",
+      "b": "writing/humans-are-terrible-fact-checkers",
+      "why": "Why people miss the wrong plank"
+    },
+    {
+      "a": "glossary/temperature-and-top-p",
+      "b": "writing/crisis-of-consistency",
+      "why": "The settings behind the Slot Machine Effect"
+    },
+    {
+      "a": "glossary/vibe-check",
+      "b": "writing/crisis-of-consistency",
+      "why": "The same prompt gives different answers"
+    },
+    {
+      "a": "glossary/temperature-and-top-p",
+      "b": "glossary/vibe-check",
+      "why": "Why two good runs prove so little"
+    },
+    {
+      "a": "glossary/vibe-check",
+      "b": "writing/humans-are-terrible-fact-checkers",
+      "why": "Systematic checks beat eyeballing"
+    },
+    {
+      "a": "glossary/velocity-sickness",
+      "b": "writing/humans-are-terrible-fact-checkers",
+      "why": "Too much output for people to review well"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "writing/three-ai-predictions-2026",
+      "why": "AI that can act raises the stakes"
+    },
+    {
+      "a": "glossary/model-collapse",
+      "b": "writing/the-symmetry-tax",
+      "why": "Both lose the outliers first"
+    },
+    {
+      "a": "glossary/context-window",
+      "b": "writing/reliability-gap-ai-knowledge-architect",
+      "why": "Rebuilding context every time"
+    },
+    {
+      "a": "writing/the-plausibility-trap",
+      "b": "writing/feel-right-versus-be-right",
+      "why": "Plausible answers that tell you what you want to hear"
+    },
+    {
+      "a": "writing/neither-artificial-nor-intelligent",
+      "b": "writing/the-plausibility-trap",
+      "why": "One of the challenges it sums up"
+    },
+    {
+      "a": "writing/neither-artificial-nor-intelligent",
+      "b": "writing/feel-right-versus-be-right",
+      "why": "One of the challenges it sums up"
+    },
+    {
+      "a": "writing/feel-right-versus-be-right",
+      "b": "writing/the-symmetry-tax",
+      "why": "Both come from training AI to please us"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "writing/three-ai-predictions-2026",
+      "why": "A follow-up to the predictions"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "writing/three-ai-predictions-2026",
+      "why": "Agents that act, and what they cost"
+    },
+    {
+      "a": "writing/insight-engineers",
+      "b": "writing/reliability-gap-ai-knowledge-architect",
+      "why": "The new roles AI calls for"
+    },
+    {
+      "a": "glossary/vibe-check",
+      "b": "future/evals",
+      "why": "The grown-up version of a vibe check"
+    },
+    {
+      "a": "writing/humans-are-terrible-fact-checkers",
+      "b": "future/evals",
+      "why": "Systematic checks instead of eyeballing"
+    },
+    {
+      "a": "writing/humans-are-terrible-fact-checkers",
+      "b": "future/human-in-the-loop",
+      "why": "Why it can't be the whole strategy"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "future/human-in-the-loop",
+      "why": "A person approves anything risky"
+    },
+    {
+      "a": "glossary/velocity-sickness",
+      "b": "future/human-in-the-loop",
+      "why": "The human becomes the bottleneck"
+    },
+    {
+      "a": "writing/feel-right-versus-be-right",
+      "b": "future/sycophancy",
+      "why": "The digital yes-man"
+    },
+    {
+      "a": "writing/feel-right-versus-be-right",
+      "b": "future/rlhf",
+      "why": "Trained to be agreeable"
+    },
+    {
+      "a": "writing/the-symmetry-tax",
+      "b": "future/rlhf",
+      "why": "Trained to please, so it loves neat lists"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/agentic-ai",
+      "why": "What agents cost to run"
+    },
+    {
+      "a": "writing/three-ai-predictions-2026",
+      "b": "future/agentic-ai",
+      "why": "AI that acts, not just answers"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "future/agentic-ai",
+      "why": "Agents raise the stakes"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "future/agentic-ai",
+      "why": "Agents are now reliable enough to build on"
+    },
+    {
+      "a": "glossary/model-collapse",
+      "b": "future/synthetic-data",
+      "why": "Training AI on AI-written text"
+    },
+    {
+      "a": "glossary/context-window",
+      "b": "future/tokens",
+      "why": "The window is measured in tokens"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/tokens",
+      "why": "Every step burns tokens"
+    },
+    {
+      "a": "writing/the-plausibility-trap",
+      "b": "future/deep-research",
+      "why": "Polished answers that are still wrong"
+    },
+    {
+      "a": "writing/humans-are-terrible-fact-checkers",
+      "b": "future/automation-bias",
+      "why": "People over-trust machines"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "future/amaras-law",
+      "why": "Short-run hype, long-run impact"
+    },
+    {
+      "a": "writing/neither-artificial-nor-intelligent",
+      "b": "future/data-as-a-moat",
+      "why": "Why only the data owner can build it"
+    },
+    {
+      "a": "glossary/model-collapse",
+      "b": "future/data-as-a-moat",
+      "why": "Original data is worth more, not less"
+    },
+    {
+      "a": "writing/humans-are-terrible-fact-checkers",
+      "b": "future/guardrails",
+      "why": "The guardrail most people pick"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "future/guardrails",
+      "why": "Limiting what an agent can do"
+    }
+  ],
+  "future": [
+    {
+      "id": "future/evals",
+      "label": "Evals",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/human-in-the-loop",
+      "label": "Human in the loop",
+      "source": "named"
+    },
+    {
+      "id": "future/sycophancy",
+      "label": "Sycophancy",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/rlhf",
+      "label": "RLHF",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/agentic-ai",
+      "label": "Agentic AI",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/synthetic-data",
+      "label": "Synthetic data",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/tokens",
+      "label": "Tokens",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/deep-research",
+      "label": "Deep research",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/automation-bias",
+      "label": "Automation bias",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/amaras-law",
+      "label": "Amara's Law",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/data-as-a-moat",
+      "label": "Data as a moat",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/secret-cyborgs",
+      "label": "Secret cyborgs",
+      "source": "named"
+    },
+    {
+      "id": "future/fine-tuning",
+      "label": "Fine-tuning",
+      "source": "named"
+    },
+    {
+      "id": "future/guardrails",
+      "label": "Guardrails",
+      "source": "named"
+    },
+    {
+      "id": "future/mcp",
+      "label": "MCP",
+      "source": "named"
+    },
+    {
+      "id": "future/data-poisoning",
+      "label": "Data poisoning",
+      "source": "named"
+    }
   ]
 }

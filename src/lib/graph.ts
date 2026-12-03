@@ -5,6 +5,8 @@ import connections from '../data/connections.json';
 import { getGlossary, getPosts, url } from './site';
 
 export type GraphNode = { id: string; kind: 'glossary' | 'writing'; label: string; title: string; href: string };
+// A topic a piece discusses (or Lamine names) that has no page yet. Map only, not clickable.
+export type FutureNode = { id: string; kind: 'future'; label: string; title: string; href: null; source: 'named' | 'mentioned' };
 export type GraphLink = { a: string; b: string; why: string };
 
 const MAX_LINKS = 5;
@@ -38,12 +40,27 @@ export async function getGraph() {
     if (n.kind === 'writing' && !labels[n.id]) problems.push(`${n.id} needs a short label in "labels".`);
   }
 
+  const future: FutureNode[] = (connections.future as { id: string; label: string; source: 'named' | 'mentioned' }[]).map((f) => ({
+    ...f,
+    kind: 'future' as const,
+    title: `${f.label} (not written yet)`,
+    href: null,
+  }));
+  const futureIds = new Set(future.map((f) => f.id));
+  for (const f of future) {
+    if (!f.id.startsWith('future/')) problems.push(`Future topic ${f.id} must start with "future/".`);
+    if (byId.has(f.id.replace('future/', 'glossary/'))) problems.push(`${f.id} now has a glossary page: move its links to glossary/${f.id.slice(7)} and remove it from "future".`);
+  }
+
   // Links to drafts or removed pieces are skipped quietly; links to ids that never existed are errors.
   const allIds = new Set([...connections.reviewed]);
-  const links: GraphLink[] = [];
+  const links: GraphLink[] = []; // between real pages: shown in the panel and on the map
+  const futureLinks: GraphLink[] = []; // from a real page to a future topic: map only
   for (const l of connections.links as GraphLink[]) {
-    for (const id of [l.a, l.b]) if (!allIds.has(id) && !byId.has(id)) problems.push(`Link points to unknown piece ${id}.`);
+    for (const id of [l.a, l.b]) if (!allIds.has(id) && !byId.has(id) && !futureIds.has(id)) problems.push(`Link points to unknown piece ${id}.`);
+    if (futureIds.has(l.a)) problems.push(`Put the future topic second in the link ${l.a} - ${l.b}.`);
     if (byId.has(l.a) && byId.has(l.b)) links.push(l);
+    else if (byId.has(l.a) && futureIds.has(l.b)) futureLinks.push(l);
   }
   for (const n of nodes) {
     const count = links.filter((l) => l.a === n.id || l.b === n.id).length;
@@ -51,7 +68,7 @@ export async function getGraph() {
   }
   if (problems.length) throw new Error(`Knowledge graph (src/data/connections.json):\n- ${problems.join('\n- ')}`);
 
-  return { nodes, links, byId };
+  return { nodes, links, byId, future, futureLinks };
 }
 
 export function neighbours(id: string, links: GraphLink[]) {
@@ -76,7 +93,7 @@ export function wrap(label: string, width = 16) {
 
 // Deterministic force layout for the full map, worked out at build time so the page
 // draws instantly and the same content always gives the same picture.
-export function layout(nodes: GraphNode[], links: GraphLink[], w: number, h: number) {
+export function layout(nodes: { id: string; label: string }[], links: GraphLink[], w: number, h: number) {
   const pos = new Map<string, { x: number; y: number }>();
   nodes.forEach((n, i) => {
     const a = (i / nodes.length) * Math.PI * 2;
@@ -119,22 +136,25 @@ export function layout(nodes: GraphNode[], links: GraphLink[], w: number, h: num
     temp = Math.max(temp * 0.99, 0.5);
   }
   // Final pass: nudge apart any two labels that still overlap.
-  const box = (n: GraphNode) => {
+  // Each node takes up its shape plus the label hanging below it, so compare those whole areas.
+  const box = (n: { label: string }) => {
     const lines = wrap(n.label, 18);
-    return { w: Math.max(...lines.map((l) => l.length)) * 8.2 + 16, h: lines.length * 19 + 40 };
+    const h = 30 + lines.length * 19 + 14;
+    return { w: Math.max(...lines.map((l) => l.length)) * 8.2 + 24, h, dy: h / 2 - 16 };
   };
-  for (let round = 0; round < 300; round++) {
+  for (let round = 0; round < 400; round++) {
     let moved = false;
     for (const a of nodes)
       for (const b of nodes) {
         if (a.id >= b.id) continue;
         const pa = pos.get(a.id)!, pb = pos.get(b.id)!, ba = box(a), bb = box(b);
         const ox = (ba.w + bb.w) / 2 - Math.abs(pa.x - pb.x);
-        const oy = (ba.h + bb.h) / 2 - Math.abs(pa.y - pb.y);
+        const ya = pa.y + ba.dy, yb = pb.y + bb.dy;
+        const oy = (ba.h + bb.h) / 2 - Math.abs(ya - yb);
         if (ox > 0 && oy > 0) {
           moved = true;
           if (ox < oy) { const s = (pa.x < pb.x ? -1 : 1) * (ox / 2 + 1); pa.x += s; pb.x -= s; }
-          else { const s = (pa.y < pb.y ? -1 : 1) * (oy / 2 + 1); pa.y += s; pb.y -= s; }
+          else { const s = (ya < yb ? -1 : 1) * (oy / 2 + 1); pa.y += s; pb.y -= s; }
           for (const p of [pa, pb]) {
             p.x = Math.min(w - pad.x, Math.max(pad.x, p.x));
             p.y = Math.min(h - pad.bottom, Math.max(pad.top, p.y));
