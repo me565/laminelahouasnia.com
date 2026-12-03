@@ -2,84 +2,81 @@
 title: "Did the Market Change, or Did the AI Just Blink? The Crisis of Consistency in AI Desk Research."
 description: "Ask an AI the same sizing question five times and you can get five different markets. In research, consistency is trust."
 pubDate: "2025-12-01"
+rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/did-market-change-ai-just-blink-crisis-consistency-desk-lahouasnia-9atnc/"
 image:
   src: ../../assets/writing/crisis-of-consistency.png
   alt: "A puzzled woman pulls the lever of a slot machine. Its three windows show three different bar charts: one tall, one short, and one violet window with no bars at all."
 ---
 
-I'll be honest: I use AI desk research all the time.
+I use AI desk research all the time.
 
-When I need a quick summary of a topic for a casual chat, or I'm brainstorming ideas for a blog post, or if I'm checking reviews for a restaurant date with my wife where the worst-case scenario is a mediocre meal... I happily accept the AI's answer.
+When I need a quick summary of a topic for a casual chat, or I'm brainstorming ideas for a blog post, or I'm checking reviews for a restaurant where the worst case is a mediocre meal... I'm happy to accept the AI's answer.
 
-In those moments, I can live with "sub-par." I can live with variability. The cost of being wrong is low.
+In those moments I can live with sub-par, and I can live with variability. The cost of being wrong is low.
 
-But when I was an analyst, updating historical market sizes for a client's 5-year strategic forecast? That was a different world.
+Updating historical market sizes for a client's five-year forecast, back when I was an analyst, was something else entirely.
 
-I knew that our clients were building multi-million dollar decisions on those numbers. I knew they had zero tolerance for mistakes and even less tolerance for unjustified changes. If I changed a historical figure, I had to be on my A-game. I would triple-check everything and prepare a "reasons for change" brief before I even touched the database.
+I knew clients were basing decisions worth millions of dollars on those numbers. They had no tolerance for mistakes, and even less for changes we couldn't justify. If I changed a historical figure, I checked everything three times and wrote up the reasons for the change before I touched the database.
 
-This experience taught me that in market research, consistency is trust.
+That taught me that in market research, consistency is what earns trust.
 
-Today, many are considering handing this delicate task to AI, and we are often ignoring a critical flaw. We are so dazzled by the speed of the answer that we are blind to the volatility of the method.
+Now many people are thinking about handing this delicate job to AI, and they're often missing a serious flaw. The speed of the answer is so impressive that it's easy to overlook how unstable the method is.
 
-## The "Slot Machine" Effect
+## The Slot Machine Effect
 
-We usually treat computers as deterministic machines: Input A always leads to Output B. A calculator doesn't change its mind about 2+2.
+We usually think of computers as deterministic: input A always gives you output B. A calculator doesn't change its mind about 2 + 2.
 
-But Gen AI is probabilistic. It is a prediction engine, constantly rolling the dice to choose the next most likely word.
+Gen AI is probabilistic. It's a prediction engine, rolling the dice each time it picks the next most likely word.
 
-I call this the "Slot Machine Effect." You pull the lever (write a prompt), and you get a payout (an insight). If you pull the lever again with the exact same prompt, you might get a radically different payout.
+I call this the Slot Machine Effect. You pull the lever (write a prompt) and get a payout (an insight). Pull it again with exactly the same prompt and you might get a very different payout.
 
-We recently proved this with an internal stress test. We asked the same AI agents to size the exact same brands, with the exact same prompts, five times in a row. The results were sobering:
+We saw this clearly in a stress test of our own. We asked the same AI agents to size the same brands, with the same prompts, five times in a row. The results:
 
-- For one brand ('Meiking'), the estimates ranged from $295 million to $1.2 billion.
-- For another run, the AI confidently returned a market size of zero.
-- The overall coefficient of variation across the test was over 100%.
+- For one brand ("Meiking"), the estimates ranged from $295 million to $1.2 billion.
+- In another run, the AI confidently returned a market size of zero.
+- Across the whole test, the coefficient of variation was over 100%.
 
-If I had delivered those numbers as an analyst, I wouldn't just have faced an upset client; I would have been fired.
+If I'd delivered those numbers as an analyst, an upset client would have been the least of my worries. I'd have lost my job.
 
-## Why This Destroys "Trend" Analysis
+## What it does to trend analysis
 
-This variability is a silent killer for trend analysis.
+This variability quietly wrecks trend analysis.
 
-In our work at Euromonitor International, we define markets by their direction of travel. Is the category growing or shrinking?
+In market research, we define markets by their direction of travel. Is the category growing or shrinking?
 
-If your AI tool says a market is "growing rapidly" on Tuesday because it prioritised a bullish blog, but says it is "facing headwinds" on Wednesday because it prioritised a bearish report, you haven't measured the market. You've measured the AI's mood.
+If your AI tool says a market is "growing rapidly" on Tuesday because it leaned on a bullish blog, then says it's "facing headwinds" on Wednesday because it leaned on a bearish report, you haven't measured the market. You've measured the AI's mood.
 
-This gets worse with Model Drift. The companies behind these models are constantly tweaking them. A prompt that worked perfectly in February might yield a degraded result in March, not because your skills slipped, but because the model's weights shifted.
+Model drift makes it worse. The companies behind these models tweak them all the time. A prompt that worked well in February might give a weaker result in March, because the model changed underneath you rather than because your skills slipped.
 
-## The Missing Variable: Tribal Knowledge
+## Consistency needs context
 
-So, how do we fix this? Technical fixes like "temperature settings" are important, but they aren't enough.
+So how do we fix it? Technical settings like temperature help, but they aren't enough on their own.
 
-The root cause of the "Slot Machine Effect" is often a lack of context.
+The root cause of the Slot Machine Effect is often a lack of context. A generalist AI doesn't know how to size a niche market consistently. It doesn't know which sources to trust in Brazil compared with Japan. It doesn't know the rules, so it guesses.
 
-A generalist AI doesn't know how to size a niche market consistently. It doesn't know which sources to trust in Brazil vs. Japan. It doesn't know the rules. So, it guesses.
+To reduce the variability, tweaking prompts won't get you far. You have to build the specialist knowledge, the tribal knowledge a research firm has built up over decades, into the system itself.
 
-This is why I argue that consistency requires context.
+When the AI knows the rules of the market (for example, "always prioritise source A over source B for this category"), it guesses far less and calculates more reliably. The probabilistic engine gets anchored to a fixed method.
 
-To stop the variability, we have to do more than just tweak prompts. We have to encode our "tribal knowledge"—our 50 years of specialist logic—directly into the system.
+## Building a test harness
 
-When the AI knows the rules of the market (e.g., "always prioritise source A over source B for this category"), it stops guessing and starts calculating reliably. It anchors the probabilistic engine to a deterministic methodology.
+This is where the Insight Engineer comes in. A casual user takes the first answer. An Insight Engineer insists on being able to reproduce it.
 
-## The Insight Engineer's Job: Building a "Test Harness"
+If we want to use AI for serious research, it has to be run like a lab experiment. In practice that means three things.
 
-This brings us back to the role of the "Insight Engineer."
+First, freeze what you can. Use the API settings (such as temperature set to 0) to make the model as deterministic as possible.
 
-A casual AI user accepts the first answer. An Insight Engineer demands reproducibility.
+Second, keep a golden set: a benchmark of questions where you already know the right answer. Run it regularly to catch drift.
 
-If we want to use AI for serious research, we have to stop treating it like a chat and start treating it like a laboratory experiment. This means:
+Third, never rely on a single run. Our own testing pointed towards consolidating several runs: ask the same question multiple times, throw out the outliers (the zeros and the billions), and triangulate the stable middle.
 
-- Freezing the Variables: Using API settings (like setting 'Temperature' to 0) to force the model to be as deterministic as possible.
-- The "Golden Set" Validation: Creating a benchmark set of questions where we know the right answer. We run these repeatedly to check for drift.
-- Triangulation by Default: Never relying on a single run. As our internal report concluded, we must implement "deterministic consolidation strategies"—running the query multiple times, removing the outliers (like the zeros and the billions), and triangulating the stable centre.
+## From vibes to method
 
-## Moving from "Vibes" to Science
+The Plausibility Trap is about whether the data looks true. The consistency problem is about whether the method is stable.
 
-The "Plausibility Trap" is about whether the data looks true. The "Consistency Crisis" is about whether the method is stable.
+If you can't reproduce a result, what you have is an anecdote.
 
-If we cannot reproduce a result, it's not research; it's an anecdote.
+As we build these tools into our work, we need to be strict about consistency, and build systems that steady AI's shaky camera so we can see the market clearly.
 
-As we integrate these tools, we must be ruthless about consistency. We need to build systems that stabilise the "shaky camera" of AI so we can see the clear picture of the market.
-
-My question to my network: Have you noticed "drift" in your AI results? How are you ensuring that your AI-powered insights are reproducible next month, not just plausible today?
+I'd like to hear from others on this. Have you noticed drift in your AI results, and how are you making sure your AI-powered insights will still hold next month?

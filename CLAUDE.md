@@ -34,7 +34,7 @@ Older articles first published on LinkedIn are being rewritten on the site witho
 - The rewrite replaces the body in `src/content/writing/<slug>.md` and adds `rewritten: "YYYY-MM-DD"` to its front matter. Write it with the `lamine-voice` skill (website section): sentence-case headings, plain paragraphs, no em dashes, no employer names (genericise them; the original keeps them as published), and keep every argument, example and figure.
 - The original goes to `src/content/writing-original/<slug>.md` (front matter `published: "LinkedIn, 13 October 2025"`), word for word as published, with each cut habit wrapped in `<mark class="slop" tabindex="0" data-why="Pattern name">...</mark>`. Strip the marks and it must match the published text exactly. Reuse the existing pattern names (e.g. "Isn't X, it's Y", "Label-colon bullet", "Formula heading", "Inflated word", "Dash aside", "Stock opener", "Engagement-bait close") so the counts on each page are comparable.
 - A rewrite changes the knowledge-graph fingerprint, so re-check the piece's links as usual.
-- Done so far: Insight Engineers, Humans Are Terrible Fact-Checkers, Neither Artificial nor Intelligent (3 Dec 2026).
+- Done so far (3 Dec 2026): Insight Engineers, Humans Are Terrible Fact-Checkers, Neither Artificial nor Intelligent, The Plausibility Trap, Feel Right vs Be Right, Crisis of Consistency, The Symmetry Tax, 3 AI Predictions. Not yet: the two 2026 pieces (Economics of Agentic AI, The Reliability Gap), which were already much cleaner.
 
 If a new piece introduces a named idea, consider adding it to `LEXICON` in `src/lib/site.ts` (the "Ideas I've named" list on the home page).
 
