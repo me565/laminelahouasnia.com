@@ -37,7 +37,8 @@
     "glossary/evals": "72d9685f3cb9",
     "glossary/secret-cyborgs": "0711164bf0ab",
     "glossary/agentic-ai": "5f5059993221",
-    "glossary/guardrails": "0975776a5111"
+    "glossary/guardrails": "0975776a5111",
+    "glossary/data-as-a-moat": "e97d78c95247"
   },
   "links": [
     {
@@ -202,12 +203,12 @@
     },
     {
       "a": "writing/neither-artificial-nor-intelligent",
-      "b": "future/data-as-a-moat",
-      "why": "Why only the data owner can build it"
+      "b": "glossary/data-as-a-moat",
+      "why": "Specialist knowledge the open web lacks"
     },
     {
       "a": "glossary/model-collapse",
-      "b": "future/data-as-a-moat",
+      "b": "glossary/data-as-a-moat",
       "why": "Original data is worth more, not less"
     },
     {
@@ -409,6 +410,16 @@
       "a": "glossary/guardrails",
       "b": "future/least-privilege",
       "why": "Cut access back to what the job needs"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "glossary/data-as-a-moat",
+      "why": "What agents can and can't reach"
+    },
+    {
+      "a": "glossary/data-as-a-moat",
+      "b": "future/ai-forecasting",
+      "why": "Forecasts only you can make, proven over years"
     }
   ],
   "future": [
@@ -440,11 +451,6 @@
     {
       "id": "future/amaras-law",
       "label": "Amara's Law",
-      "source": "mentioned"
-    },
-    {
-      "id": "future/data-as-a-moat",
-      "label": "Data as a moat",
       "source": "mentioned"
     },
     {
@@ -535,6 +541,11 @@
     {
       "id": "future/defence-in-depth",
       "label": "Defence in depth",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/ai-forecasting",
+      "label": "AI forecasting",
       "source": "mentioned"
     }
   ]
