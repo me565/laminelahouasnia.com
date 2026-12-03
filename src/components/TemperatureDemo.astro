@@ -2,43 +2,86 @@
 // Interactive: how temperature reshapes an AI's odds for its next word.
 // The odds are illustrative but the maths is the real one (softmax with temperature),
 // computed in the page as the reader drags. No AI calls are made.
+//
+// It is framed as a generic chat app (no real product's names, logos or colours).
+// The frame follows the space it has, not the device: narrow, it is a phone chat app
+// with the control above the message box; wide, a desktop app with a sidebar and the
+// control in the top bar.
 const words = [
   ['creamy', 2.4], ['smooth', 1.7], ['delicious', 1.3], ['oaty', 0.7],
   ['dreamy', 0.3], ['plant-powered', 0.0], ['rebellious', -0.6], ['purple', -1.5],
 ] as const;
+const prompt = 'Finish the tagline: “Oat milk that’s ___”';
+const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256';
 ---
 
-<figure class="demo" data-words={JSON.stringify(words)}>
-  <figcaption class="title">Try it: what temperature does</figcaption>
-  <p class="prompt"><span>Prompt</span>Finish the tagline: “Oat milk that’s ___”</p>
+<figure class="demo" data-words={JSON.stringify(words)} aria-label="Interactive demo: what temperature does">
+  <div class="app">
+    <div class="chrome" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="chrome-title">Oat milk taglines</span>
+    </div>
 
-  <div class="control">
-    <label for="temp">Temperature</label>
-    <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" />
-    <output for="temp" class="value">0.7</output>
+    <aside class="side" aria-hidden="true">
+      <span class="new">+ New chat</span>
+      <span class="label">Recent</span>
+      <span class="chat on">Oat milk taglines</span>
+      <span class="chat">Survey summary</span>
+      <span class="chat">Competitor scan</span>
+      <span class="chat">Launch email draft</span>
+    </aside>
+
+    <div class="main">
+      <div class="phone-bar" aria-hidden="true">
+        <span class="back">‹</span>
+        <span class="who"><svg viewBox="50 130 400 260"><path d={mark} /><circle cx="410" cy="256" r="36" /></svg>Assistant</span>
+        <span class="menu">•••</span>
+      </div>
+
+      <div class="settings">
+        <label for="temp">Temperature</label>
+        <input id="temp" type="range" min="0" max="2" step="0.1" value="0.7" />
+        <output for="temp" class="value">0.7</output>
+      </div>
+
+      <div class="thread">
+        <p class="msg user">{prompt}</p>
+
+        <div class="reply">
+          <span class="avatar" aria-hidden="true"><svg viewBox="50 130 400 260"><path d={mark} /><circle cx="410" cy="256" r="36" /></svg></span>
+          <div class="reply-body">
+            <details class="odds" open>
+              <summary>Behind the scenes: next-word odds</summary>
+              <ul class="bars">
+                {words.map(([w]) => (
+                  <li data-word={w}>
+                    <span class="word">{w}</span>
+                    <span class="track"><span class="fill"></span></span>
+                    <span class="pct">0%</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <p class="runs-label">Three runs of the same prompt</p>
+            <ol class="runs" aria-live="polite">
+              <li><span class="run">1</span><span>Oat milk that’s <mark>creamy</mark>.</span></li>
+              <li><span class="run">2</span><span>Oat milk that’s <mark>creamy</mark>.</span></li>
+              <li><span class="run">3</span><span>Oat milk that’s <mark>creamy</mark>.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <span class="field" aria-hidden="true">{prompt}</span>
+        <button type="button" class="again" aria-label="Run again">
+          <span class="again-text">Run again</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+        </button>
+      </div>
+    </div>
   </div>
-
-  <p class="sub">The AI’s odds for the next word</p>
-  <ul class="bars">
-    {words.map(([w]) => (
-      <li data-word={w}>
-        <span class="word">{w}</span>
-        <span class="track"><span class="fill"></span></span>
-        <span class="pct">0%</span>
-      </li>
-    ))}
-  </ul>
-
-  <div class="runs-head">
-    <p class="sub">Three runs, same prompt</p>
-    <button type="button" class="again">Run again</button>
-  </div>
-  <ol class="runs" aria-live="polite">
-    <li>Oat milk that’s <mark>creamy</mark>.</li>
-    <li>Oat milk that’s <mark>creamy</mark>.</li>
-    <li>Oat milk that’s <mark>creamy</mark>.</li>
-  </ol>
-  <p class="note">Odds simplified for illustration. The maths that reshapes them is the real one.</p>
+  <figcaption class="note">Odds simplified for illustration. The maths that reshapes them is the real one.</figcaption>
 </figure>
 
 <script>
@@ -89,26 +132,117 @@ const words = [
 <style>
   .demo {
     margin: 0 0 2.5rem;
-    max-width: 46rem;
+    max-width: 58rem;
     font-family: var(--display);
+    container-type: inline-size;
+  }
+
+  /* ---------- Shared: the app shell ---------- */
+  .app {
     background: var(--paper-raised);
     border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 1.25rem 1.25rem 1rem;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
   }
-  .title, .sub, .prompt span {
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .chrome, .side { display: none; }
+  svg { display: block; }
+  .who svg, .avatar svg { fill: currentColor; }
+  .who svg path, .avatar svg path { fill: none; stroke: currentColor; stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Phone top bar */
+  .phone-bar {
+    display: grid;
+    grid-template-columns: 2rem 1fr 2rem;
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .back { font-size: 1.6rem; line-height: 1; }
+  .menu { text-align: right; letter-spacing: 0.1em; font-size: 0.8rem; }
+  .who { justify-self: center; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+  .who svg { width: 1.4rem; color: var(--accent); }
+
+  /* Conversation */
+  .thread { padding: 1rem 0.9rem 0.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .msg.user {
+    align-self: flex-end;
+    max-width: 85%;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 18px 18px 4px 18px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .reply { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.6rem; align-items: start; }
+  .avatar {
+    width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper); border: 1px solid var(--rule);
+    color: var(--accent);
+  }
+  .avatar svg { width: 1.2rem; }
+  .reply-body { min-width: 0; }
+
+  .odds {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 0.55rem 0.75rem 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+  .odds summary {
+    cursor: pointer;
     font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--ink-faint);
+    list-style-position: inside;
   }
-  .title { margin-bottom: 0.9rem; }
-  .prompt { margin: 0 0 1.1rem; font-size: 1.05rem; color: var(--ink); }
-  .prompt span { display: block; margin-bottom: 0.2rem; }
+  .bars { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.28rem; }
+  .bars li { display: grid; grid-template-columns: 6.6rem 1fr 2.4rem; align-items: center; gap: 0.55rem; font-size: 0.88rem; transition: opacity 0.2s; }
+  .bars li.faint { opacity: 0.45; }
+  .word { color: var(--ink); }
+  .track { height: 0.6rem; background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.15s ease; }
+  .pct { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
 
-  .control { display: grid; grid-template-columns: auto 1fr 2.5rem; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem; }
-  label { font-weight: 700; color: var(--accent); }
+  .runs-label { margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-faint); }
+  .runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .runs li {
+    display: flex; align-items: baseline; gap: 0.6rem;
+    font-family: var(--serif); font-size: 1rem; color: var(--ink);
+  }
+  .run {
+    flex: none;
+    font-family: var(--display); font-size: 0.7rem; font-weight: 700;
+    color: var(--ink-faint);
+    border: 1px solid var(--rule); border-radius: 999px;
+    width: 1.3rem; height: 1.3rem; display: grid; place-items: center;
+    transform: translateY(-0.1rem);
+  }
+  mark { background: none; color: var(--accent); font-weight: 700; }
+
+  /* Temperature control: in the phone layout it sits just above the message box */
+  .settings {
+    order: 2;
+    display: grid;
+    grid-template-columns: auto 1fr 2.2rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.6rem 0.9rem 0;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--paper);
+  }
+  .thread { order: 1; }
+  .composer { order: 3; }
+  label { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
   .value { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); text-align: right; }
   input[type='range'] {
     -webkit-appearance: none;
@@ -131,31 +265,91 @@ const words = [
     box-shadow: 0 0 0 1px var(--accent);
   }
 
-  .sub { margin: 0 0 0.5rem; }
-  .bars { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 0.3rem; }
-  .bars li { display: grid; grid-template-columns: 7.5rem 1fr 2.6rem; align-items: center; gap: 0.6rem; font-size: 0.95rem; transition: opacity 0.2s; }
-  .bars li.faint { opacity: 0.45; }
-  .word { color: var(--ink); }
-  .track { height: 0.7rem; background: var(--paper); border-radius: 3px; overflow: hidden; }
-  .fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.15s ease; }
-  .pct { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
-
-  .runs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  /* Message box */
+  .composer {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin: 0.5rem 0.9rem 0.9rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper-raised);
+  }
+  .field {
+    flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: var(--serif); font-size: 0.95rem; color: var(--ink-faint);
+  }
   .again {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    height: 2.2rem; padding: 0 0.6rem;
+    border: 0; border-radius: 999px;
+    background: var(--accent); color: var(--paper-raised);
     font: inherit; font-size: 0.85rem; font-weight: 600;
-    color: var(--accent); background: none;
-    border: 1px solid var(--accent); border-radius: 4px;
-    padding: 0.2rem 0.6rem; cursor: pointer;
+    cursor: pointer;
   }
-  .again:hover { background: var(--accent); color: var(--paper-raised); }
-  .runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-  .runs li { font-family: var(--serif); font-size: 1.05rem; background: var(--paper); border-radius: 4px; padding: 0.5rem 0.75rem; }
-  mark { background: none; color: var(--accent); font-weight: 700; }
-  .note { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+  .again:hover { background: var(--accent-hover); }
+  .again svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .again-text { display: none; }
 
-  @media (max-width: 480px) {
-    .demo { padding: 1rem 0.9rem 0.9rem; }
-    .bars li { grid-template-columns: 6.6rem 1fr 2.4rem; font-size: 0.88rem; }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  /* ---------- Wide: a desktop app window ---------- */
+  @container (min-width: 600px) {
+    .app {
+      display: grid;
+      grid-template-columns: 11.5rem 1fr;
+      grid-template-rows: auto 1fr;
+      border-radius: 12px;
+    }
+    .chrome {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 4rem 1fr 4rem;
+      align-items: center;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .dots { display: flex; gap: 0.4rem; }
+    .dots i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--rule); }
+    .chrome-title { text-align: center; font-size: 0.82rem; color: var(--ink-faint); }
+
+    .side {
+      display: flex; flex-direction: column; gap: 0.15rem;
+      padding: 0.9rem 0.7rem;
+      background: var(--paper);
+      border-right: 1px solid var(--rule);
+      font-size: 0.85rem; color: var(--ink-soft);
+    }
+    .new { border: 1px solid var(--rule); border-radius: 8px; padding: 0.4rem 0.6rem; margin-bottom: 0.9rem; color: var(--ink); background: var(--paper-raised); }
+    .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 0.3rem 0.6rem; }
+    .chat { padding: 0.35rem 0.6rem; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat.on { background: var(--paper-raised); color: var(--ink); font-weight: 600; }
+
+    .phone-bar { display: none; }
+
+    /* Control moves to the top bar, like a model setting */
+    .settings {
+      order: 0;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+      background: none;
+      padding: 0.6rem 1.25rem;
+      grid-template-columns: auto minmax(8rem, 16rem) 2.2rem;
+      justify-content: end;
+    }
+    .thread { padding: 1.25rem 1.5rem 0.5rem; gap: 1.1rem; }
+    .msg.user { max-width: 70%; }
+    .reply { grid-template-columns: 2.1rem 1fr; gap: 0.8rem; }
+    .avatar { width: 2.1rem; height: 2.1rem; }
+    .bars li { grid-template-columns: 7.5rem 1fr 2.6rem; font-size: 0.92rem; }
+    .composer { margin: 0.75rem 1.5rem 1.1rem; border-radius: 14px; padding: 0.5rem 0.5rem 0.5rem 1rem; }
+    .again { padding: 0 0.9rem; border-radius: 10px; }
+    .again-text { display: inline; }
   }
+
   @media (prefers-reduced-motion: reduce) { .fill, .bars li { transition: none; } }
 </style>
