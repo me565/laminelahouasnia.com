@@ -56,6 +56,8 @@ const jsonLd = JSON.stringify({
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: writing`} href={url('/rss.xml')} />
     <meta name="author" content={SITE.name} />
     <meta property="og:site_name" content={SITE.name} />
@@ -82,7 +84,7 @@ const jsonLd = JSON.stringify({
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="brand" href={url('/')} aria-current={current === 'home' ? 'page' : undefined}>Lamine Lahouasnia</a>
+        <a class="brand" href={url('/')} aria-current={current === 'home' ? 'page' : undefined}><svg class="mark" viewBox="50 130 400 260" aria-hidden="true" focusable="false"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>Lamine Lahouasnia</a>
         <nav aria-label="Main">
           <a href={url('/writing/')} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
           <a href={url('/glossary/')} aria-current={current === 'glossary' ? 'page' : undefined}>Glossary</a>
@@ -113,7 +115,7 @@ const jsonLd = JSON.stringify({
   }
   .bar {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding-block: 1.25rem;
@@ -125,6 +127,9 @@ const jsonLd = JSON.stringify({
     text-decoration: none;
     font-size: 1.05rem;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
   }
   nav { display: flex; gap: 1.5rem; }
   @media (max-width: 420px) {
@@ -150,6 +155,12 @@ const jsonLd = JSON.stringify({
     text-underline-offset: 0.35em;
   }
   .brand:hover { color: var(--ink); text-decoration: none; }
+  .mark {
+    width: 1.75em;
+    height: auto;
+    color: var(--accent);
+    flex: none;
+  }
 
   .site-footer {
     margin-top: clamp(4rem, 10vw, 7rem);
