@@ -4,12 +4,14 @@ import { z } from 'astro/zod';
 
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
     // Where the piece first appeared, if it was published elsewhere first.
     originalUrl: z.string().url().optional(),
+    // Lead illustration (file in src/assets/writing/, named after the article).
+    image: z.object({ src: image(), alt: z.string() }).optional(),
     draft: z.boolean().default(false),
   }),
 });

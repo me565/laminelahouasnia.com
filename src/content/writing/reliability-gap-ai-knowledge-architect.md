@@ -3,6 +3,9 @@ title: "The Reliability Gap Has Closed. Why We're Hiring an AI Knowledge Archite
 description: "Frontier models are now reliable enough to carry institutional processes. The advantage goes to organisations that codify their expertise into governed, reusable skills."
 pubDate: "2026-04-24"
 originalUrl: "https://www.linkedin.com/pulse/reliability-gap-has-closed-why-were-hiring-ai-lamine-lahouasnia-bfejc/"
+image:
+  src: ../../assets/writing/reliability-gap-ai-knowledge-architect.png
+  alt: "A woman in office clothes pushes a huge violet boulder made of bundled documents and binders up a long hill, with the top still far away."
 ---
 
 Earlier this year I wrote "My 3 AI Predictions for Market Research in 2026". The underlying thread running through all three was that the next phase of AI in our industry would be defined less by model capability and more by how organisations harness it. A few months on, I hold that view more strongly than when I wrote it.

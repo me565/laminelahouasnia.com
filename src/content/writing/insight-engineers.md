@@ -3,6 +3,9 @@ title: "Forget 'AI Fluency'. Market Research Needs 'Insight Engineers'."
 description: "Tool fluency is now table stakes. The real shift is strategic fluency, and the Insight Engineers who build with AI rather than just use it."
 pubDate: "2025-10-27"
 originalUrl: "https://www.linkedin.com/pulse/forget-ai-fluency-market-research-needs-insight-lamine-lahouasnia-cpkxc/"
+image:
+  src: ../../assets/writing/insight-engineers.png
+  alt: "A woman at a workbench fits a violet gear into a small machine she is building herself. On the shelf behind her sits a row of identical boxed tools, unopened."
 ---
 
 Let's be clear: the conversation in market research is no longer whether to use AI. That debate is over.

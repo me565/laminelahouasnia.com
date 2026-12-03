@@ -3,6 +3,9 @@ title: "Why 'Artificial Market Intelligence' is Neither Artificial nor Intellige
 description: "Why only a specialist research firm can build an AI replica of what it does: the moat is the tribal knowledge, not the model."
 pubDate: "2025-11-13"
 originalUrl: "https://www.linkedin.com/pulse/why-artificial-market-intelligence-neither-nor-lamine-lahouasnia-yax1c/"
+image:
+  src: ../../assets/writing/neither-artificial-nor-intelligent.png
+  alt: "A man stands at the wheel of a small boat on a calm sea, steering by a violet hand-drawn map laid out on the console in front of him."
 ---
 
 History is littered with incumbents who, believing their expertise was a strategic moat, failed to evolve until it was too late. Encyclopædia Britannica, for instance, had centuries of verified, specialist knowledge but was outmanoeuvred by a more accessible, digital-first model.

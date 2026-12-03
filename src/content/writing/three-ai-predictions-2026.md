@@ -3,6 +3,9 @@ title: "My 3 AI Predictions for Market Research in 2026"
 description: "2026 will be defined by the Action Layer: what AI can touch, not just what it knows. Three predictions for market research."
 pubDate: "2026-01-16"
 originalUrl: "https://www.linkedin.com/pulse/my-3-ai-predictions-market-research-2026-lamine-lahouasnia-nswqc/"
+image:
+  src: ../../assets/writing/three-ai-predictions-2026.png
+  alt: "A woman sits back with a clipboard, watching as a giant violet mouse pointer moves a document into a folder on the desk in front of her."
 ---
 
 There is a viral quote from 2024 that perfectly captures the current frustration:

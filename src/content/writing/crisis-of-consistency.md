@@ -3,6 +3,9 @@ title: "Did the Market Change, or Did the AI Just Blink? The Crisis of Consisten
 description: "Ask an AI the same sizing question five times and you can get five different markets. In research, consistency is trust."
 pubDate: "2025-12-01"
 originalUrl: "https://www.linkedin.com/pulse/did-market-change-ai-just-blink-crisis-consistency-desk-lahouasnia-9atnc/"
+image:
+  src: ../../assets/writing/crisis-of-consistency.png
+  alt: "A puzzled woman pulls the lever of a slot machine. Its three windows show three different bar charts: one tall, one short, and one violet window with no bars at all."
 ---
 
 I'll be honest: I use AI desk research all the time.

@@ -3,6 +3,9 @@ title: "I Asked AI a Market Research Question. The Answer Was Dangerously Wrong.
 description: "Hallucinations are mostly solved. The bigger risk now is the Plausibility Trap: answers that look well researched and aren’t."
 pubDate: "2025-10-03"
 originalUrl: "https://www.linkedin.com/pulse/i-asked-ai-market-research-question-answer-wrong-lamine-lahouasnia-pdjrc/"
+image:
+  src: ../../assets/writing/the-plausibility-trap.png
+  alt: "A neat, handsome little house sits on a mound of sand. From under one corner, a violet stream of sand has started to pour away."
 ---
 
 

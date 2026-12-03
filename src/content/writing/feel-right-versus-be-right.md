@@ -3,6 +3,9 @@ title: "AI is Trained to Make You Feel Right. A Market Researcher's Job is to He
 description: "AI is trained to agree with you. A researcher’s job is to challenge you. On sycophancy, and how to work against it."
 pubDate: "2025-11-03"
 originalUrl: "https://www.linkedin.com/pulse/ai-trained-make-you-feel-right-market-researchers-job-lahouasnia-vatfc/"
+image:
+  src: ../../assets/writing/feel-right-versus-be-right.png
+  alt: "A pleased man holds up a rough sketch of an upward arrow. Beside him, a printer turns out a polished copy of the same arrow with a violet seal of approval on it."
 ---
 
 Let's be honest: we are all susceptible to confirmation bias. I know I am. It feels good to have our hunches validated.

@@ -22,7 +22,8 @@ Lamine Lahouasnia's personal website: a home page, an About (bio) page and a blo
    draft: false                                          # true hides it from the site
    ---
    ```
-3. Use `##` for section headings. Run `npm run build` to check, then commit and push to `main`. It's live about a minute later.
+3. Optional lead image (Dec 2026, all articles have one): an illustration in the explainer-images house style, saved as `src/assets/writing/<slug>.png`, with front matter `image: { src: ../../assets/writing/<slug>.png, alt: "..." }`. It shows under the title, as a thumbnail in the Writing list, and as the share image.
+4. Use `##` for section headings. Run `npm run build` to check, then commit and push to `main`. It's live about a minute later.
 
 If a new piece introduces a named idea, consider adding it to `LEXICON` in `src/lib/site.ts` (the "Ideas I've named" list on the home page).
 
@@ -59,7 +60,7 @@ The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`
 ## Search, sharing and analytics
 
 - Every page carries schema.org structured data: a Person (Lamine, `personSchema` in `src/lib/site.ts`) and the WebSite; articles add a BlogPosting authored by him. Keep the Person's job title and `sameAs` links current.
-- Share images (1200x630) are drawn at build time by `src/lib/og.ts` and served from `/og/<slug>.png`; the home and About pages use `/og/profile.png`.
+- Share images (1200x630) are served from `/og/<slug>.png`. Articles and glossary entries with an illustration share the picture itself (cropped by sharp); others get a title card drawn by `src/lib/og.ts`. The home and About pages use `/og/profile.png`.
 - `public/robots.txt` allows all crawlers, AI training included (his decision, Nov 2026). `/llms.txt` is generated from the articles and the named-ideas list.
 - Analytics (GoatCounter) and Search Console / Bing verification switch on by filling `goatcounter`, `googleVerification` and `bingVerification` in `SITE` (`src/lib/site.ts`).
 

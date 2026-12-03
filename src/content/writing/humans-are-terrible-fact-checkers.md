@@ -3,6 +3,9 @@ title: "Humans Are Terrible Fact-Checkers. So Why Is 'Human-in-the-Loop' Our Go-
 description: "Human-in-the-loop is everyone’s favourite guardrail, and on its own it fails. Delegate the task, never the responsibility."
 pubDate: "2025-10-13"
 originalUrl: "https://www.linkedin.com/pulse/humans-terrible-fact-checkers-so-why-our-go-to-ai-lamine-lahouasnia-rp6fc/"
+image:
+  src: ../../assets/writing/humans-are-terrible-fact-checkers.png
+  alt: "A tired man on a stool peers through a magnifying glass at a long paper scroll of grey lines. Behind him, on the part he has already checked, one violet line has slipped past unnoticed."
 ---
 
 

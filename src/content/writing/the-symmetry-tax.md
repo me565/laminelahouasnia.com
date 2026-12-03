@@ -3,6 +3,9 @@ title: "The Symmetry Tax: How AI's 'Rule of Three' is Costing You Real Insight"
 description: "AI loves tidy lists of three. That habit deletes outliers and inflates minor points, and it costs you real insight."
 pubDate: "2025-11-24"
 originalUrl: "https://www.linkedin.com/pulse/symmetry-tax-how-ais-rule-three-costing-you-real-lamine-lahouasnia-rarzc/"
+image:
+  src: ../../assets/writing/the-symmetry-tax.png
+  alt: "A tray with three square compartments, each holding an identical white cube, sits on a table. Beside it, an irregular violet shape that fits none of the compartments tips over the table's edge."
 ---
 
 I'll be the first to admit it: I love the Rule of Three.

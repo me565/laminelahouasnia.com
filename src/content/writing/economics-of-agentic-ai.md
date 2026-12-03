@@ -3,6 +3,9 @@ title: "The Economics of Agentic AI: Research versus Retrieval"
 description: "Even flawless agents have an economics problem. Pay for research, not for agents clicking around to retrieve facts a data pipe could supply."
 pubDate: "2026-03-18"
 originalUrl: "https://www.linkedin.com/pulse/economics-agentic-ai-research-versus-retrieval-lamine-lahouasnia-myu7c/"
+image:
+  src: ../../assets/writing/economics-of-agentic-ai.png
+  alt: "A violet coin rolls through a tall, looping paper contraption just to drop one small card into a tray. Beside it, a short straight pipe delivers the same card directly."
 ---
 
 My recent posts have focused on the quality and reliability of AI in market research. I have looked at hallucinations, confirmation bias, and the reliability gap when using these tools to find facts.
