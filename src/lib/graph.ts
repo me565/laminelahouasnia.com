@@ -1,8 +1,18 @@
 // Knowledge graph: which pieces on the site connect, read from src/data/connections.json.
 // The build stops with a plain message if the file is out of step with the content,
-// so a new piece can't go live without its links being worked out.
+// so a new piece can't go live without its links being worked out, a rewritten piece can't
+// go live without its links being looked at again, and a deleted piece can't leave links behind.
+import { createHash } from 'node:crypto';
+import { getCollection } from 'astro:content';
 import connections from '../data/connections.json';
 import { getGlossary, getPosts, url } from './site';
+
+// Fingerprint of what a piece says: its title, its one-line summary and its text.
+// Images, dates and other front matter don't count, so they can change freely.
+export function fingerprint(...parts: (string | undefined)[]) {
+  const text = parts.map((s) => (s ?? '').replace(/\s+/g, ' ').trim()).join('\n');
+  return createHash('sha256').update(text).digest('hex').slice(0, 12);
+}
 
 export type GraphNode = { id: string; kind: 'glossary' | 'writing'; label: string; title: string; href: string };
 // A topic a piece discusses (or Lamine names) that has no page yet. Map only, not clickable.
@@ -34,11 +44,26 @@ export async function getGraph() {
   const byId = new Map(nodes.map((n) => [n.id, n]));
 
   const problems: string[] = [];
-  const reviewed = new Set(connections.reviewed);
+  const reviewed = connections.reviewed as Record<string, string>;
+  const prints = new Map<string, string>([
+    ...terms.map((t) => [`glossary/${t.id}`, fingerprint(t.data.term, t.data.summary, t.body)] as [string, string]),
+    ...posts.map((p) => [`writing/${p.id}`, fingerprint(p.data.title, p.data.description, p.body)] as [string, string]),
+  ]);
   for (const n of nodes) {
-    if (!reviewed.has(n.id)) problems.push(`${n.id} is published but its links haven't been worked out (add it to "reviewed", with its links).`);
+    const now = prints.get(n.id)!;
+    if (!(n.id in reviewed)) problems.push(`${n.id} is published but its links haven't been worked out. Work out its links and future topics, then add "${n.id}": "${now}" to "reviewed".`);
+    else if (reviewed[n.id] !== now) problems.push(`${n.id} has changed since its links were last reviewed. Re-check its links and future topics against the new text, then set its "reviewed" value to "${now}".`);
     if (n.kind === 'writing' && !labels[n.id]) problems.push(`${n.id} needs a short label in "labels".`);
   }
+  // Every file that exists, drafts included, so a deleted piece can be told apart from a draft.
+  const existing = new Set([
+    ...(await getCollection('glossary')).map((t) => `glossary/${t.id}`),
+    ...(await getCollection('writing')).map((p) => `writing/${p.id}`),
+  ]);
+  for (const id of Object.keys(reviewed))
+    if (!existing.has(id)) problems.push(`${id} has been deleted. Remove its links, its "reviewed" entry and any label (re-check the pieces it linked to).`);
+  for (const id of Object.keys(labels))
+    if (!existing.has(id)) problems.push(`Label for deleted piece ${id}: remove it.`);
 
   const future: FutureNode[] = (connections.future as { id: string; label: string; source: 'named' | 'mentioned' }[]).map((f) => ({
     ...f,
@@ -53,7 +78,7 @@ export async function getGraph() {
   }
 
   // Links to drafts or removed pieces are skipped quietly; links to ids that never existed are errors.
-  const allIds = new Set([...connections.reviewed]);
+  const allIds = new Set(Object.keys(reviewed));
   const links: GraphLink[] = []; // between real pages: shown in the panel and on the map
   const futureLinks: GraphLink[] = []; // from a real page to a future topic: map only
   for (const l of connections.links as GraphLink[]) {

@@ -1,5 +1,5 @@
 {
-  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. Every published piece must be listed in 'reviewed', even if it has no links yet. Articles need a short label for the graph. Future topics ('future/<slug>') are ideas a piece genuinely discusses, or Lamine names, that have no page yet. They show on the map only, as hollow dots.",
+  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. 'reviewed' holds each published piece's fingerprint from when its links were last worked out; the build stops when a piece is new, changed or deleted, and prints the value to set once its links are re-checked. Articles need a short label for the graph. Future topics ('future/<slug>') are ideas a piece genuinely discusses, or Lamine names, that have no page yet. They show on the map only, as hollow dots.",
   "labels": {
     "writing/crisis-of-consistency": "The Crisis of Consistency",
     "writing/economics-of-agentic-ai": "The Economics of Agentic AI",
@@ -12,26 +12,26 @@
     "writing/the-symmetry-tax": "The Symmetry Tax",
     "writing/three-ai-predictions-2026": "3 AI Predictions for 2026"
   },
-  "reviewed": [
-    "glossary/context-window",
-    "glossary/hallucination",
-    "glossary/model-collapse",
-    "glossary/prompt-injection",
-    "glossary/rag",
-    "glossary/temperature-and-top-p",
-    "glossary/velocity-sickness",
-    "glossary/vibe-check",
-    "writing/crisis-of-consistency",
-    "writing/economics-of-agentic-ai",
-    "writing/feel-right-versus-be-right",
-    "writing/humans-are-terrible-fact-checkers",
-    "writing/insight-engineers",
-    "writing/neither-artificial-nor-intelligent",
-    "writing/reliability-gap-ai-knowledge-architect",
-    "writing/the-plausibility-trap",
-    "writing/the-symmetry-tax",
-    "writing/three-ai-predictions-2026"
-  ],
+  "reviewed": {
+    "glossary/context-window": "8c8e631390dd",
+    "glossary/hallucination": "881689ea66b9",
+    "glossary/model-collapse": "fee3ff039419",
+    "glossary/prompt-injection": "1dbbff3b8f5f",
+    "glossary/rag": "5bde36e10cf5",
+    "glossary/temperature-and-top-p": "57e4c6c1fe53",
+    "glossary/velocity-sickness": "9e71c72a8b86",
+    "glossary/vibe-check": "0ab990af1b59",
+    "writing/crisis-of-consistency": "45241b61b679",
+    "writing/economics-of-agentic-ai": "4fd7d7231421",
+    "writing/feel-right-versus-be-right": "aad67b4cba1f",
+    "writing/humans-are-terrible-fact-checkers": "fb24b1f77cc2",
+    "writing/insight-engineers": "0ab28bbec36d",
+    "writing/neither-artificial-nor-intelligent": "daa0f4bb42cd",
+    "writing/reliability-gap-ai-knowledge-architect": "5072f28ad9cb",
+    "writing/the-plausibility-trap": "f76ec8a7666a",
+    "writing/the-symmetry-tax": "896269749bd4",
+    "writing/three-ai-predictions-2026": "97bd087a5924"
+  },
   "links": [
     {
       "a": "glossary/rag",
