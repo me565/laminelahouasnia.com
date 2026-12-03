@@ -150,3 +150,22 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
    so readers can see which part of the text drives which part of the demo. */
 .ctl { color: var(--accent); font-weight: 600; }
 .ctl-2 { color: var(--accent-2); font-weight: 600; }
+
+/* Article and glossary pages: on laptops and wider, the "Connected ideas" panel sits in the
+   empty space to the right of the text and stays in view while reading (Dec 2026).
+   Narrower screens keep it under the text. */
+@media (min-width: 1100px) {
+  .with-side {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(16rem, 22rem);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .with-side > * { grid-column: 1; }
+  .with-side > .side {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 1.5rem;
+  }
+}

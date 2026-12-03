@@ -1,6 +1,8 @@
 ---
 // "Connected ideas": the piece you're reading in the middle, its strongest links around it.
 // Drawn at build time from src/data/connections.json, so it works without scripts.
+// Two drawings: a wide one under the text, and a tall one for the right-hand column on
+// laptops and desktops (Lamine's call, Dec 2026). CSS shows the one that fits.
 import { getGraph, neighbours, wrap } from '../lib/graph';
 import { url } from '../lib/site';
 
@@ -10,13 +12,32 @@ const { links, byId } = await getGraph();
 const me = byId.get(id)!;
 const near = neighbours(id, links).map((n) => ({ ...byId.get(n.id)!, why: n.why }));
 
-const W = 640, H = 400, cx = W / 2, cy = 182;
-const placed = near.map((n, i) => {
-  // Spread around an ellipse, starting at the top; a single link sits to the right.
-  const a = near.length === 1 ? 0 : -Math.PI / 2 + (i / near.length) * Math.PI * 2 + (near.length === 2 ? Math.PI / 2 : 0);
-  return { ...n, x: cx + Math.cos(a) * 205, y: cy + Math.sin(a) * 118, lines: wrap(n.label, 17) };
-});
-const meWidth = Math.max(110, me.label.length * 12.5 + 48);
+function draw(o: { W: number; H: number; cy: number; rx: number; ry: number; wrapAt: number; meWrap: number; charW: number; rows?: boolean }) {
+  const cx = o.W / 2;
+  const placed = near.map((n, i) => {
+    const lines = wrap(n.label, o.wrapAt);
+    if (o.rows) {
+      // Tall drawing: a row above the centre and a row below, so long centre titles never hide a link.
+      const above = Math.ceil(near.length / 2);
+      const inTop = i < above, row = inTop ? above : near.length - above, k = inTop ? i : i - above;
+      const x = o.W * ((k + 1) / (row + 1));
+      const edge = row === 3 && k !== 1 ? 26 : 0; // outer ones of three sit a little closer, so labels don't touch
+      return { ...n, lines, x, y: o.cy + (inTop ? -1 : 1) * (o.ry - edge) };
+    }
+    // Wide drawing: spread around an ellipse, starting at the top; a single link sits to the right.
+    const start = near.length === 1 ? 0 : -Math.PI / 2 + (near.length === 2 ? Math.PI / 2 : 0);
+    const a = start + (i / near.length) * Math.PI * 2;
+    return { ...n, lines, x: cx + Math.cos(a) * o.rx, y: o.cy + Math.sin(a) * o.ry };
+  });
+  const meLines = wrap(me.label, o.meWrap);
+  const meW = Math.max(100, Math.max(...meLines.map((l) => l.length)) * o.charW + 44);
+  const meH = 22 + meLines.length * 22;
+  return { ...o, cx, placed, meLines, meW, meH };
+}
+const layouts = [
+  { cls: 'wide', ...draw({ W: 640, H: 400, cy: 182, rx: 205, ry: 118, wrapAt: 17, meWrap: 28, charW: 12.5 }) },
+  { cls: 'tall', ...draw({ W: 360, H: 470, cy: 235, rx: 0, ry: 145, wrapAt: 14, meWrap: 18, charW: 9.6, rows: true }) },
+];
 ---
 
 {near.length > 0 && (
@@ -25,31 +46,35 @@ const meWidth = Math.max(110, me.label.length * 12.5 + 48);
       <h2 id={`ci-${id}`}>Connected ideas</h2>
       <a class="all" href={url('/map/')}>See the full map</a>
     </div>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`ci-${id}`}>
-      <g class="edges">
-        {placed.map((n) => <line x1={cx} y1={cy} x2={n.x} y2={n.y} data-to={n.id} />)}
-      </g>
-      {placed.map((n) => (
-        <a href={n.href} class="node" data-id={n.id} data-why={n.why} aria-label={`${n.title}: ${n.why}`}>
-          <title>{n.why}</title>
-          {n.kind === 'glossary'
-            ? <circle class="dot" cx={n.x} cy={n.y} r="11" />
-            : <rect class="doc" x={n.x - 10} y={n.y - 10} width="20" height="20" rx="3" />}
-          {n.y < cy - 20
-            ? <text x={n.x} y={n.y - 24}>{/* above the centre: label sits over the dot, last line first */}
-                {[...n.lines].reverse().map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : "-1.2em"}>{line}</tspan>)}
-              </text>
-            : <text x={n.x} y={n.y + 36}>
-                {n.lines.map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : "1.2em"}>{line}</tspan>)}
-              </text>}
-        </a>
-      ))}
-      <g class="me">
-        <circle class="halo" cx={cx} cy={cy} r="52" />
-        <rect x={cx - meWidth / 2} y={cy - 22} width={meWidth} height="44" rx="22" />
-        <text x={cx} y={cy + 6}>{me.label}</text>
-      </g>
-    </svg>
+    {layouts.map((L) => (
+      <svg class={L.cls} viewBox={`0 0 ${L.W} ${L.H}`} role="img" aria-labelledby={`ci-${id}`}>
+        <g class="edges">
+          {L.placed.map((n) => <line x1={L.cx} y1={L.cy} x2={n.x} y2={n.y} data-to={n.id} />)}
+        </g>
+        {L.placed.map((n) => (
+          <a href={n.href} class="node" data-id={n.id} data-why={n.why} aria-label={`${n.title}: ${n.why}`}>
+            <title>{n.why}</title>
+            {n.kind === 'glossary'
+              ? <circle class="dot" cx={n.x} cy={n.y} r="11" />
+              : <rect class="doc" x={n.x - 10} y={n.y - 10} width="20" height="20" rx="3" />}
+            {n.y < L.cy - 20
+              ? <text x={n.x} y={n.y - 24}>
+                  {[...n.lines].reverse().map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : '-1.2em'}>{line}</tspan>)}
+                </text>
+              : <text x={n.x} y={n.y + 36}>
+                  {n.lines.map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : '1.2em'}>{line}</tspan>)}
+                </text>}
+          </a>
+        ))}
+        <g class="me">
+          <circle class="halo" cx={L.cx} cy={L.cy} r={L.meH / 2 + 30} />
+          <rect x={L.cx - L.meW / 2} y={L.cy - L.meH / 2} width={L.meW} height={L.meH} rx="22" />
+          <text x={L.cx} y={L.cy - ((L.meLines.length - 1) * 22) / 2 + 6}>
+            {L.meLines.map((line, i) => <tspan x={L.cx} dy={i === 0 ? 0 : 22}>{line}</tspan>)}
+          </text>
+        </g>
+      </svg>
+    ))}
     <p class="why" aria-live="polite">Hover an idea to see how it connects, or tap to read it.</p>
     <ul class="legend" aria-hidden="true">
       <li><span class="k-dot"></span>Glossary</li>
@@ -63,7 +88,7 @@ const meWidth = Math.max(110, me.label.length * 12.5 + 48);
     const why = box.querySelector<HTMLElement>('.why')!;
     const rest = why.textContent;
     for (const node of box.querySelectorAll<SVGAElement>('.node')) {
-      const line = box.querySelector(`line[data-to="${node.dataset.id}"]`);
+      const line = node.closest('svg')?.querySelector(`line[data-to="${node.dataset.id}"]`);
       const on = () => { line?.classList.add('lit'); why.textContent = node.dataset.why ?? rest; };
       const off = () => { line?.classList.remove('lit'); why.textContent = rest; };
       node.addEventListener('mouseenter', on);
@@ -88,6 +113,15 @@ const meWidth = Math.max(110, me.label.length * 12.5 + 48);
   h2 { font-size: 1.15rem; }
   .all { font-size: 0.95rem; }
   svg { display: block; width: 100%; height: auto; margin-top: 0.5rem; overflow: visible; }
+  svg.tall { display: none; }
+  /* In the right-hand column (see .with-side in global.css): tall drawing, no outer margin. */
+  @media (min-width: 1100px) {
+    :global(.side) .connected { margin-top: 0; }
+    :global(.side) svg.wide { display: none; }
+    :global(.side) svg.tall { display: block; }
+    :global(.side) .node text { font-size: 16px; }
+    :global(.side) .me text { font-size: 17px; }
+  }
   .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, stroke-width 0.2s; }
   .edges line.lit { stroke: var(--accent); stroke-width: 3; }
   .node { text-decoration: none; outline: none; }

@@ -47,15 +47,17 @@ const changed = entry.data.updated ?? entry.data.pubDate;
 
     {entry.data.visual && <GlossaryVisual visual={entry.data.visual} />}
 
-    <div class="prose">
-      <Content />
-    </div>
+    <div class="with-side">
+      <div class="prose">
+        <Content />
+      </div>
 
-    <ConnectedIdeas id={`glossary/${entry.id}`} />
+      <aside class="side"><ConnectedIdeas id={`glossary/${entry.id}`} /></aside>
 
-    <p class="stamp">
+      <p class="stamp">
       {entry.data.updated ? 'Updated' : 'Written'} <time datetime={changed.toISOString()}>{formatDate(changed)}</time>
-    </p>
+      </p>
+    </div>
   </article>
 </Base>
 

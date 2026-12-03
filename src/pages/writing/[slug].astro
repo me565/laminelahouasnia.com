@@ -63,6 +63,7 @@ const articleSchema = {
       </figure>
     )}
 
+    <div class="with-side">
     <div class="prose">
       <Content />
     </div>
@@ -74,7 +75,7 @@ const articleSchema = {
       </p>
     )}
 
-    <ConnectedIdeas id={`writing/${post.id}`} />
+    <aside class="side"><ConnectedIdeas id={`writing/${post.id}`} /></aside>
 
     <nav class="pager" aria-label="More writing">
       {older ? (
@@ -90,6 +91,7 @@ const articleSchema = {
         </a>
       )}
     </nav>
+    </div>
   </article>
 </Base>
 
