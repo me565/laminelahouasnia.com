@@ -33,7 +33,8 @@
     "writing/three-ai-predictions-2026": "3f93355cef32",
     "glossary/human-in-the-loop": "6d2dd52ef43a",
     "glossary/ai-slop": "219272e6d9f1",
-    "glossary/sycophancy": "94d864c32a0a"
+    "glossary/sycophancy": "94d864c32a0a",
+    "glossary/evals": "72d9685f3cb9"
   },
   "links": [
     {
@@ -140,16 +141,6 @@
       "a": "writing/insight-engineers",
       "b": "writing/reliability-gap-ai-knowledge-architect",
       "why": "The new roles AI calls for"
-    },
-    {
-      "a": "glossary/vibe-check",
-      "b": "future/evals",
-      "why": "The grown-up version of a vibe check"
-    },
-    {
-      "a": "writing/humans-are-terrible-fact-checkers",
-      "b": "future/evals",
-      "why": "Systematic checks instead of eyeballing"
     },
     {
       "a": "writing/feel-right-versus-be-right",
@@ -330,14 +321,39 @@
       "a": "writing/feel-right-versus-be-right",
       "b": "future/confirmation-bias",
       "why": "Confirmation bias as a service"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "glossary/vibe-check",
+      "why": "The grown-up version of a vibe check"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "glossary/ai-slop",
+      "why": "Catching slop before it's published"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "glossary/human-in-the-loop",
+      "why": "Systems check the routine, people bring taste"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "writing/crisis-of-consistency",
+      "why": "Consistency is one of the scores"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "future/llm-as-a-judge",
+      "why": "A second AI scores what code can't"
+    },
+    {
+      "a": "glossary/evals",
+      "b": "future/golden-sets",
+      "why": "The agreed examples each score is measured against"
     }
   ],
   "future": [
-    {
-      "id": "future/evals",
-      "label": "Evals",
-      "source": "mentioned"
-    },
     {
       "id": "future/rlhf",
       "label": "RLHF",
@@ -437,6 +453,16 @@
       "id": "future/wise-spouse-test",
       "label": "Wise spouse test",
       "source": "named"
+    },
+    {
+      "id": "future/llm-as-a-judge",
+      "label": "LLM as a judge",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/golden-sets",
+      "label": "Golden sets",
+      "source": "mentioned"
     }
   ]
 }
