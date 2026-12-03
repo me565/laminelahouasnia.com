@@ -10,7 +10,7 @@ const H = 630;
 const NIGHT = '#161816';
 const INK = '#e9ebe7';
 const SOFT = '#a4aaa6';
-const BLUE = '#b69bff'; // accent (violet), dark-mode shade
+const BLUE = '#b49ad9'; // accent (violet), dark-mode shade
 
 const fontDir = path.resolve('node_modules/@fontsource/fraunces/files');
 const fonts = [
