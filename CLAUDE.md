@@ -55,6 +55,8 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
 3. Body: plain paragraphs, no headings. Usual shape: what it is, his analogy, how it works, a real example, where it falls short, a one-line "In short" summary. About 250 to 400 words.
 4. **No employer specifics, ever.** Never name Euromonitor, Passport, Passport AI or any client, product, project, number or decision from his work, even if it's public. Talk about it conceptually instead: "One example I've come across..." or "In my experience...", described generically (e.g. "a business with years of published reports"). This is his rule for the whole Glossary (Dec 2026).
 
+**Interactive entries (Dec 2026).** An entry can be `.mdx` instead of `.md`, which lets it import components and place them inside the text, e.g. `temperature-and-top-p.mdx` with `TemperatureDemo` (a generic chat-app frame, phone or desktop by width) and `ShelfDemo` (a planogram). Shared maths lives in `src/lib/sampling.ts`. Each control has a colour, and words in the text that name it use the same colour: `<span class="ctl">` for violet (`--accent`), `<span class="ctl-2">` for teal (`--accent-2`, his pick, demos only). Chat frames never carry a real product's name, logo or colours.
+
 The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
 
 ## Header
