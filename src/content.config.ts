@@ -10,6 +10,9 @@ const writing = defineCollection({
     pubDate: z.coerce.date(),
     // Where the piece first appeared, if it was published elsewhere first.
     originalUrl: z.string().url().optional(),
+    // When the site text was rewritten to remove AI-writing habits (Dec 2026). The original,
+    // with the cut habits marked, lives at src/content/writing-original/<same slug>.md.
+    rewritten: z.coerce.date().optional(),
     // Lead illustration (file in src/assets/writing/, named after the article).
     image: z.object({ src: image(), alt: z.string() }).optional(),
     draft: z.boolean().default(false),
@@ -47,4 +50,11 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { writing, glossary };
+// The text of an article as first published (e.g. on LinkedIn), kept beside its rewrite.
+// Cut habits are wrapped in <mark class="slop" tabindex="0" data-why="Pattern name">...</mark>.
+const original = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writing-original' }),
+  schema: z.object({ published: z.string() }), // e.g. "LinkedIn, 27 October 2025"
+});
+
+export const collections = { writing, glossary, original };
