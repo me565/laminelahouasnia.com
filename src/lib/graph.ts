@@ -1,0 +1,147 @@
+// Knowledge graph: which pieces on the site connect, read from src/data/connections.json.
+// The build stops with a plain message if the file is out of step with the content,
+// so a new piece can't go live without its links being worked out.
+import connections from '../data/connections.json';
+import { getGlossary, getPosts, url } from './site';
+
+export type GraphNode = { id: string; kind: 'glossary' | 'writing'; label: string; title: string; href: string };
+export type GraphLink = { a: string; b: string; why: string };
+
+const MAX_LINKS = 5;
+
+export async function getGraph() {
+  const [terms, posts] = await Promise.all([getGlossary(), getPosts()]);
+  const labels = connections.labels as Record<string, string>;
+
+  const nodes: GraphNode[] = [
+    ...terms.map((t) => ({
+      id: `glossary/${t.id}`,
+      kind: 'glossary' as const,
+      label: t.data.term,
+      title: t.data.fullName ? `${t.data.term} (${t.data.fullName})` : t.data.term,
+      href: url(`/glossary/${t.id}/`),
+    })),
+    ...posts.map((p) => ({
+      id: `writing/${p.id}`,
+      kind: 'writing' as const,
+      label: labels[`writing/${p.id}`] ?? p.data.title,
+      title: p.data.title,
+      href: url(`/writing/${p.id}/`),
+    })),
+  ];
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+
+  const problems: string[] = [];
+  const reviewed = new Set(connections.reviewed);
+  for (const n of nodes) {
+    if (!reviewed.has(n.id)) problems.push(`${n.id} is published but its links haven't been worked out (add it to "reviewed", with its links).`);
+    if (n.kind === 'writing' && !labels[n.id]) problems.push(`${n.id} needs a short label in "labels".`);
+  }
+
+  // Links to drafts or removed pieces are skipped quietly; links to ids that never existed are errors.
+  const allIds = new Set([...connections.reviewed]);
+  const links: GraphLink[] = [];
+  for (const l of connections.links as GraphLink[]) {
+    for (const id of [l.a, l.b]) if (!allIds.has(id) && !byId.has(id)) problems.push(`Link points to unknown piece ${id}.`);
+    if (byId.has(l.a) && byId.has(l.b)) links.push(l);
+  }
+  for (const n of nodes) {
+    const count = links.filter((l) => l.a === n.id || l.b === n.id).length;
+    if (count > MAX_LINKS) problems.push(`${n.id} has ${count} links; keep its strongest ${MAX_LINKS}.`);
+  }
+  if (problems.length) throw new Error(`Knowledge graph (src/data/connections.json):\n- ${problems.join('\n- ')}`);
+
+  return { nodes, links, byId };
+}
+
+export function neighbours(id: string, links: GraphLink[]) {
+  return links
+    .filter((l) => l.a === id || l.b === id)
+    .map((l) => ({ id: l.a === id ? l.b : l.a, why: l.why }));
+}
+
+// Split a label into lines of about `width` characters, for SVG text.
+export function wrap(label: string, width = 16) {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of label.split(' ')) {
+    if (line && (line + ' ' + word).length > width) {
+      lines.push(line);
+      line = word;
+    } else line = line ? `${line} ${word}` : word;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// Deterministic force layout for the full map, worked out at build time so the page
+// draws instantly and the same content always gives the same picture.
+export function layout(nodes: GraphNode[], links: GraphLink[], w: number, h: number) {
+  const pos = new Map<string, { x: number; y: number }>();
+  nodes.forEach((n, i) => {
+    const a = (i / nodes.length) * Math.PI * 2;
+    pos.set(n.id, { x: w / 2 + Math.cos(a) * w * 0.3, y: h / 2 + Math.sin(a) * h * 0.3 });
+  });
+  const k = Math.sqrt((w * h) / nodes.length) * 0.55;
+  const pad = { x: 100, top: 40, bottom: 80 };
+  let temp = w / 10;
+  for (let step = 0; step < 800; step++) {
+    const disp = new Map(nodes.map((n) => [n.id, { x: 0, y: 0 }]));
+    for (const a of nodes)
+      for (const b of nodes) {
+        if (a === b) continue;
+        const pa = pos.get(a.id)!, pb = pos.get(b.id)!;
+        // Labels are wide, so horizontal closeness counts for more than vertical.
+        const dx = (pa.x - pb.x) / 1.6, dy = pa.y - pb.y;
+        const d = Math.max(Math.hypot(dx, dy), 0.01);
+        const f = (k * k) / d;
+        disp.get(a.id)!.x += (dx / d) * f;
+        disp.get(a.id)!.y += (dy / d) * f;
+      }
+    for (const l of links) {
+      const pa = pos.get(l.a)!, pb = pos.get(l.b)!;
+      const dx = pa.x - pb.x, dy = pa.y - pb.y;
+      const d = Math.max(Math.hypot(dx, dy), 0.01);
+      const f = (d * d) / k;
+      disp.get(l.a)!.x -= (dx / d) * f;
+      disp.get(l.a)!.y -= (dy / d) * f;
+      disp.get(l.b)!.x += (dx / d) * f;
+      disp.get(l.b)!.y += (dy / d) * f;
+    }
+    for (const n of nodes) {
+      const p = pos.get(n.id)!, d = disp.get(n.id)!;
+      d.x += (w / 2 - p.x) * 0.6; // pull to the middle keeps loose pieces off the edges
+      d.y += (h / 2 - p.y) * 0.9;
+      const len = Math.max(Math.hypot(d.x, d.y), 0.01);
+      p.x = Math.min(w - pad.x, Math.max(pad.x, p.x + (d.x / len) * Math.min(len, temp)));
+      p.y = Math.min(h - pad.bottom, Math.max(pad.top, p.y + (d.y / len) * Math.min(len, temp)));
+    }
+    temp = Math.max(temp * 0.99, 0.5);
+  }
+  // Final pass: nudge apart any two labels that still overlap.
+  const box = (n: GraphNode) => {
+    const lines = wrap(n.label, 18);
+    return { w: Math.max(...lines.map((l) => l.length)) * 8.2 + 16, h: lines.length * 19 + 40 };
+  };
+  for (let round = 0; round < 300; round++) {
+    let moved = false;
+    for (const a of nodes)
+      for (const b of nodes) {
+        if (a.id >= b.id) continue;
+        const pa = pos.get(a.id)!, pb = pos.get(b.id)!, ba = box(a), bb = box(b);
+        const ox = (ba.w + bb.w) / 2 - Math.abs(pa.x - pb.x);
+        const oy = (ba.h + bb.h) / 2 - Math.abs(pa.y - pb.y);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          if (ox < oy) { const s = (pa.x < pb.x ? -1 : 1) * (ox / 2 + 1); pa.x += s; pb.x -= s; }
+          else { const s = (pa.y < pb.y ? -1 : 1) * (oy / 2 + 1); pa.y += s; pb.y -= s; }
+          for (const p of [pa, pb]) {
+            p.x = Math.min(w - pad.x, Math.max(pad.x, p.x));
+            p.y = Math.min(h - pad.bottom, Math.max(pad.top, p.y));
+          }
+        }
+      }
+    if (!moved) break;
+  }
+  return pos;
+}

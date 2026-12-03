@@ -23,7 +23,9 @@ Lamine Lahouasnia's personal website: a home page, an About (bio) page and a blo
    ---
    ```
 3. Optional lead image (Dec 2026, all articles have one): an illustration in the explainer-images house style, saved as `src/assets/writing/<slug>.png`, with front matter `image: { src: ../../assets/writing/<slug>.png, alt: "..." }`. It shows under the title, as a thumbnail in the Writing list, and as the share image.
-4. Use `##` for section headings. Run `npm run build` to check, then commit and push to `main`. It's live about a minute later.
+4. Use `##` for section headings.
+5. Work out its links for the knowledge graph (see "Knowledge graph" below). The build fails until you do.
+6. Run `npm run build` to check, then commit and push to `main`. It's live about a minute later.
 
 If a new piece introduces a named idea, consider adding it to `LEXICON` in `src/lib/site.ts` (the "Ideas I've named" list on the home page).
 
@@ -40,7 +42,7 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
    summary: "One plain sentence for the list and search results."
    pubDate: "2026-12-02"
    updated: "2027-01-10"                         # optional, when rewritten
-   related: ["economics-of-agentic-ai"]          # optional, slugs from src/content/writing
+   related: []                                   # no longer shown; links now live in src/data/connections.json
    visual:                                       # optional, one per entry (see below)
      kind: flow
      title: "How RAG answers a question"
@@ -57,7 +59,24 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
 
 **Interactive entries (Dec 2026).** An entry can be `.mdx` instead of `.md`, which lets it import components and place them inside the text, e.g. `temperature-and-top-p.mdx` with `TemperatureDemo` (a generic chat-app frame, phone or desktop by width) and `ShelfDemo` (a planogram). Shared maths lives in `src/lib/sampling.ts`. Each control has a colour, and words in the text that name it use the same colour: `<span class="ctl">` for violet (`--accent`), `<span class="ctl-2">` for teal (`--accent-2`, his pick, demos only). Chat frames never carry a real product's name, logo or colours.
 
+Every new entry also needs its links worked out for the knowledge graph (see below) before it builds.
+
 The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
+
+## Knowledge graph
+
+Every article and glossary entry shows a "Connected ideas" panel at the bottom (`src/components/ConnectedIdeas.astro`), and `/map/` shows the whole site as one map (in the header menu). Both are drawn at build time from one file, `src/data/connections.json`. Lamine wants this fully hands-off (Dec 2026): working out the links is part of every publish, with no review step, so Claude does it every time without asking.
+
+Each time a piece is published, updated or unpublished:
+1. Read the new piece and compare it against every other published piece.
+2. Add a link only when one piece explains or depends on the other: one names or builds on the other's idea, both explain the same mechanism, or one is the follow-up or worked example of the other. Never link for a shared word or a broad shared topic ("both mention ChatGPT"). If unsure, leave it out.
+3. At most 5 links per piece, counting existing ones. If a new link would take a piece over 5, keep that piece's strongest 5 and drop the weakest.
+4. Write each link as `{ "a": "<id>", "b": "<id>", "why": "<one short phrase, under 60 characters, on how they connect>" }`. Ids are `glossary/<slug>` or `writing/<slug>`. The `why` shows when a reader hovers, so keep it plain and in his voice. No employer specifics.
+5. Add the piece's id to `reviewed`, even if it has no strong links yet. For an article, add a short label (2 to 5 words, usually its named idea) to `labels`.
+6. `npm run build` checks the file: it stops if a published piece is missing from `reviewed`, an article has no label, a link names an unknown piece, or a piece has more than 5 links. Drafts drop out of the graph on their own.
+7. Mention the new links in one line of the publish report, so he can see them after the fact.
+
+`related` in glossary front matter is no longer shown; the panel replaced the old "Where I've written about this" list.
 
 ## Header
 

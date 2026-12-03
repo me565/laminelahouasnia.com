@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ConnectedIdeas from '../../components/ConnectedIdeas.astro';
 import { formatDate, getPosts, url } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -72,6 +73,8 @@ const articleSchema = {
         join the discussion.
       </p>
     )}
+
+    <ConnectedIdeas id={`writing/${post.id}`} />
 
     <nav class="pager" aria-label="More writing">
       {older ? (

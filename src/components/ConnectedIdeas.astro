@@ -1,0 +1,118 @@
+---
+// "Connected ideas": the piece you're reading in the middle, its strongest links around it.
+// Drawn at build time from src/data/connections.json, so it works without scripts.
+import { getGraph, neighbours, wrap } from '../lib/graph';
+import { url } from '../lib/site';
+
+interface Props { id: string } // e.g. "glossary/rag" or "writing/the-plausibility-trap"
+const { id } = Astro.props;
+const { links, byId } = await getGraph();
+const me = byId.get(id)!;
+const near = neighbours(id, links).map((n) => ({ ...byId.get(n.id)!, why: n.why }));
+
+const W = 640, H = 400, cx = W / 2, cy = 182;
+const placed = near.map((n, i) => {
+  // Spread around an ellipse, starting at the top; a single link sits to the right.
+  const a = near.length === 1 ? 0 : -Math.PI / 2 + (i / near.length) * Math.PI * 2 + (near.length === 2 ? Math.PI / 2 : 0);
+  return { ...n, x: cx + Math.cos(a) * 205, y: cy + Math.sin(a) * 118, lines: wrap(n.label, 17) };
+});
+const meWidth = Math.max(110, me.label.length * 12.5 + 48);
+---
+
+{near.length > 0 && (
+  <section class="connected" aria-labelledby={`ci-${id}`}>
+    <div class="top">
+      <h2 id={`ci-${id}`}>Connected ideas</h2>
+      <a class="all" href={url('/map/')}>See the full map</a>
+    </div>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`ci-${id}`}>
+      <g class="edges">
+        {placed.map((n) => <line x1={cx} y1={cy} x2={n.x} y2={n.y} data-to={n.id} />)}
+      </g>
+      {placed.map((n) => (
+        <a href={n.href} class="node" data-id={n.id} data-why={n.why} aria-label={`${n.title}: ${n.why}`}>
+          <title>{n.why}</title>
+          {n.kind === 'glossary'
+            ? <circle class="dot" cx={n.x} cy={n.y} r="11" />
+            : <rect class="doc" x={n.x - 10} y={n.y - 10} width="20" height="20" rx="3" />}
+          {n.y < cy - 20
+            ? <text x={n.x} y={n.y - 24}>{/* above the centre: label sits over the dot, last line first */}
+                {[...n.lines].reverse().map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : "-1.2em"}>{line}</tspan>)}
+              </text>
+            : <text x={n.x} y={n.y + 36}>
+                {n.lines.map((line, i) => <tspan x={n.x} dy={i === 0 ? 0 : "1.2em"}>{line}</tspan>)}
+              </text>}
+        </a>
+      ))}
+      <g class="me">
+        <circle class="halo" cx={cx} cy={cy} r="52" />
+        <rect x={cx - meWidth / 2} y={cy - 22} width={meWidth} height="44" rx="22" />
+        <text x={cx} y={cy + 6}>{me.label}</text>
+      </g>
+    </svg>
+    <p class="why" aria-live="polite">Hover an idea to see how it connects, or tap to read it.</p>
+    <ul class="legend" aria-hidden="true">
+      <li><span class="k-dot"></span>Glossary</li>
+      <li><span class="k-doc"></span>Article</li>
+    </ul>
+  </section>
+)}
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.connected')) {
+    const why = box.querySelector<HTMLElement>('.why')!;
+    const rest = why.textContent;
+    for (const node of box.querySelectorAll<SVGAElement>('.node')) {
+      const line = box.querySelector(`line[data-to="${node.dataset.id}"]`);
+      const on = () => { line?.classList.add('lit'); why.textContent = node.dataset.why ?? rest; };
+      const off = () => { line?.classList.remove('lit'); why.textContent = rest; };
+      node.addEventListener('mouseenter', on);
+      node.addEventListener('focus', on);
+      node.addEventListener('mouseleave', off);
+      node.addEventListener('blur', off);
+    }
+  }
+</script>
+
+<style>
+  .connected {
+    max-width: 46rem;
+    margin-top: 3.5rem;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: var(--display);
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  h2 { font-size: 1.15rem; }
+  .all { font-size: 0.95rem; }
+  svg { display: block; width: 100%; height: auto; margin-top: 0.5rem; overflow: visible; }
+  .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, stroke-width 0.2s; }
+  .edges line.lit { stroke: var(--accent); stroke-width: 3; }
+  .node { text-decoration: none; outline: none; }
+  .node text { font-family: var(--display); font-size: 16px; fill: var(--ink); text-anchor: middle; transition: fill 0.2s; }
+  .dot { fill: var(--accent); transition: r 0.2s; }
+  .doc { fill: var(--paper-raised); stroke: var(--accent); stroke-width: 2.5; }
+  .dot, .doc { transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }
+  .node:hover text, .node:focus-visible text { fill: var(--accent); }
+  .node:hover .dot, .node:hover .doc, .node:focus-visible .dot, .node:focus-visible .doc { transform: scale(1.35); }
+  .node:focus-visible text { text-decoration: underline; }
+  .me rect { fill: var(--accent); }
+  .me .halo { fill: var(--accent); opacity: 0.12; }
+  .me text { font-family: var(--display); font-weight: 600; font-size: 18px; fill: var(--paper); text-anchor: middle; }
+  .why { margin: 0.25rem 0 0.5rem; min-height: 1.5em; font-size: 0.95rem; color: var(--ink-soft); text-align: center; }
+  .legend { display: flex; justify-content: center; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.85rem; color: var(--ink-faint); }
+  .legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .k-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .k-doc { width: 10px; height: 10px; border-radius: 2px; border: 2px solid var(--accent); }
+  @media (max-width: 560px) {
+    .connected { padding: 1rem 0.75rem 0.75rem; }
+    .node text { font-size: 27px; }
+    
+    .me text { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
