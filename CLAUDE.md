@@ -7,7 +7,7 @@ Lamine Lahouasnia's personal website: a home page, an About (bio) page and a blo
 - Always write "Gen AI" (never "Generative AI" or "GenAI"). His title is "Director of Gen AI".
 - British English spelling.
 - Family details (names, children, schools, where he lives) never go on the site. Heritage, triathlon and volunteering get a light mention only. The games studio can be featured.
-- Keep the design system in `src/styles/global.css` (tokens on `:root`, dark mode via `prefers-color-scheme`). Don't add new colours or fonts without asking. The one accent is electric violet (`--accent`, #7b2cff light / #b69bff dark), chosen Dec 2026 to replace ultramarine and to stay clear of Anthropic's orange; AI illustrations use the same violet as their single highlight. Fonts (his pick, Dec 2026, replacing Schibsted Grotesk and Source Serif 4): Fraunces for headings, menus and share cards (`--display`), Literata for body text (`--serif`). Headings at weight 600, gentle tracking.
+- Keep the design system in `src/styles/global.css` (tokens on `:root`; dark mode via `[data-theme='dark']`, set by the header toggle and remembered per visitor, falling back to `prefers-color-scheme`). Don't add new colours or fonts without asking. The one accent is electric violet (`--accent`, #7b2cff light / #b69bff dark), chosen Dec 2026 to replace ultramarine and to stay clear of Anthropic's orange; AI illustrations use the same violet as their single highlight. Fonts (his pick, Dec 2026, replacing Schibsted Grotesk and Source Serif 4): Fraunces for headings, menus and share cards (`--display`), Literata for body text (`--serif`). Headings at weight 600, gentle tracking.
 
 ## Publishing an article
 
@@ -56,6 +56,11 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
 4. **No employer specifics, ever.** Never name Euromonitor, Passport, Passport AI or any client, product, project, number or decision from his work, even if it's public. Talk about it conceptually instead: "One example I've come across..." or "In my experience...", described generically (e.g. "a business with years of published reports"). This is his rule for the whole Glossary (Dec 2026).
 
 The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
+
+## Header
+
+- Logo mark (Dec 2026, his pick): noise that settles into one clean line ending in a dot. Inline SVG in `Base.astro`, drawn in `--accent` so it follows light/dark. Favicon `public/favicon.svg` (violet mark on `--night`), plus `favicon-32.png` and `apple-touch-icon.png` rendered from it; re-render both if the favicon changes.
+- Search box (header icon, `/` or Ctrl/Cmd+K) reads `/search.json`, built from every published article and glossary entry by `src/pages/search.json.ts`. New content is picked up on build.
 
 ## Search, sharing and analytics
 
