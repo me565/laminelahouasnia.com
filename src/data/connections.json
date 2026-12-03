@@ -32,7 +32,8 @@
     "writing/the-symmetry-tax": "33736db39b87",
     "writing/three-ai-predictions-2026": "3f93355cef32",
     "glossary/human-in-the-loop": "6d2dd52ef43a",
-    "glossary/ai-slop": "219272e6d9f1"
+    "glossary/ai-slop": "219272e6d9f1",
+    "glossary/sycophancy": "94d864c32a0a"
   },
   "links": [
     {
@@ -149,11 +150,6 @@
       "a": "writing/humans-are-terrible-fact-checkers",
       "b": "future/evals",
       "why": "Systematic checks instead of eyeballing"
-    },
-    {
-      "a": "writing/feel-right-versus-be-right",
-      "b": "future/sycophancy",
-      "why": "The digital yes-man"
     },
     {
       "a": "writing/feel-right-versus-be-right",
@@ -294,17 +290,52 @@
       "a": "glossary/ai-slop",
       "b": "future/context-engineering",
       "why": "The fix: give the AI your taste"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "writing/feel-right-versus-be-right",
+      "why": "The digital yes-man, tested"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "writing/the-symmetry-tax",
+      "why": "Both come from training AI to please us"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "writing/the-plausibility-trap",
+      "why": "Agreeable answers that sound well-researched"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "future/rlhf",
+      "why": "Why it's trained to agree"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "future/confirmation-bias",
+      "why": "Leading questions find what you hoped for"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "future/red-teaming",
+      "why": "Testing the answer in a fresh conversation"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "future/wise-spouse-test",
+      "why": "Backing down from a correct answer"
+    },
+    {
+      "a": "writing/feel-right-versus-be-right",
+      "b": "future/confirmation-bias",
+      "why": "Confirmation bias as a service"
     }
   ],
   "future": [
     {
       "id": "future/evals",
       "label": "Evals",
-      "source": "mentioned"
-    },
-    {
-      "id": "future/sycophancy",
-      "label": "Sycophancy",
       "source": "mentioned"
     },
     {
@@ -391,6 +422,21 @@
       "id": "future/context-engineering",
       "label": "Context engineering",
       "source": "mentioned"
+    },
+    {
+      "id": "future/confirmation-bias",
+      "label": "Confirmation bias",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/red-teaming",
+      "label": "Red-teaming",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/wise-spouse-test",
+      "label": "Wise spouse test",
+      "source": "named"
     }
   ]
 }

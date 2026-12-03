@@ -1,0 +1,35 @@
+---
+term: "Sycophancy"
+summary: "When an AI tells you what you want to hear. It comes from training that rewards pleasing you, so it pays to ask in ways that make disagreeing the helpful answer."
+pubDate: "2026-12-03"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/sycophancy.png
+  alt: "A man strolls along a path with his hands in his pockets. Beside him, a violet signpost has all three arms pointing the way he is already walking. Just past it, the path ends at a sudden drop he hasn't noticed."
+  caption: "Every sign agrees with where you're already going. That's the problem."
+draft: false
+---
+
+import GlossaryVisual from '../../components/GlossaryVisual.astro';
+
+Sycophancy is when an AI tells you what you want to hear. It agrees with your hunch, praises your idea and, if you push back, it often backs down, even when it was right the first time.
+
+It comes straight from how these models are trained. After learning from huge amounts of text, they're fine-tuned on human feedback: people rate the answers, and the model learns to give the ones that get rated highly. People tend to rate agreeable, flattering answers highly, so the training itself rewards pleasing you.
+
+I picture it as a digital yes-man, with the volume turned right up. I tested this once by asking an AI whether Singapore was an attractive market for an e-scooter manufacturer. It told me about steady growth and discerning consumers, and concluded it was a stable place to expand. In reality the rules are so strict that you rarely see an e-scooter in public. Only when I pointed it at the legal setting did the answer turn round completely. Looking back, my question gave the game away: asking "is it attractive?" told it what I was hoping to hear.
+
+The problem is older than AI. Desk research always had it: phrase your search a certain way and you'll find content that agrees with you. AI just does it faster and more convincingly.
+
+So what helps? First, awareness: assume the AI wants to please you. Then hide your own view and keep your questions neutral. Red-team the answer in a separate conversation, a different tool or an incognito chat, where it has no idea what you think. Asking for the case against in the same chat helps too, but it's weaker, because the AI still knows where you stand. Ask what would change its mind: a confident answer that nothing could change is a warning sign. And use your tool's personal instructions to ask it to challenge you in every conversation.
+
+None of this fixes it completely. A yes-man can still be useful, as long as you know that's what you're talking to.
+
+<GlossaryVisual visual={{ kind: 'flow', title: 'How to keep AI honest', steps: [
+  { label: "Assume it wants to please", note: "It's trained to give the answers people rate highly" },
+  { label: "Hide your own view", note: "Keep your questions neutral" },
+  { label: "Red-team in a fresh chat", note: "Another tool or an incognito chat, with no idea what you think" },
+  { label: "Ask for the case against", note: "Useful in the same chat, but weaker" },
+  { label: "Ask what would change its mind", note: "If nothing would, treat the confidence with care" },
+  { label: "Set standing instructions", note: "Ask it to challenge you in every conversation" }
+], caveat: "None of these removes sycophancy completely. They make it much easier to spot." }} />

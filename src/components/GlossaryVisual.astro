@@ -8,7 +8,7 @@ const { visual } = Astro.props;
 ---
 
 {visual.kind === 'flow' && (
-  <figure class="flow" aria-label={visual.title}>
+  <figure class:list={["flow", { many: visual.steps.length > 4 }]} aria-label={visual.title}>
     <figcaption class="title">{visual.title}</figcaption>
     <ol>
       {visual.steps.map((step, i) => (
@@ -36,6 +36,7 @@ const { visual } = Astro.props;
   figure { margin: 0 0 2.5rem; max-width: 46rem; font-family: var(--display); }
 
   .flow {
+    container-type: inline-size;
     background: var(--paper-raised);
     border: 1px solid var(--rule);
     border-radius: 6px;
@@ -92,8 +93,15 @@ const { visual } = Astro.props;
   }
   .flag { display: block; font-weight: 650; color: var(--ink); margin-bottom: 0.15rem; }
 
+  /* Five or six steps in a narrow space (e.g. beside the Connected ideas panel): two rows of three. */
+  @container (max-width: 700px) {
+    .many ol { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.6rem; }
+    .many li:nth-child(3n)::after { content: none; }
+  }
+
   @media (max-width: 680px) {
-    ol { grid-auto-flow: row; gap: 1.1rem; }
+    ol, .many ol { grid-auto-flow: row; grid-template-columns: none; gap: 1.1rem; }
+    .many li:nth-child(3n):not(:last-child)::after { content: '↓'; }
     li { padding-left: 2.6rem; }
     .num { position: absolute; left: 0; top: -0.1rem; margin: 0; }
     li:not(:last-child)::after { content: '↓'; right: auto; left: 0.55rem; top: auto; bottom: -1.15rem; }
