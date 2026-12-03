@@ -36,7 +36,8 @@
     "glossary/sycophancy": "94d864c32a0a",
     "glossary/evals": "72d9685f3cb9",
     "glossary/secret-cyborgs": "0711164bf0ab",
-    "glossary/agentic-ai": "5f5059993221"
+    "glossary/agentic-ai": "5f5059993221",
+    "glossary/guardrails": "0975776a5111"
   },
   "links": [
     {
@@ -170,11 +171,6 @@
       "why": "Agents raise the stakes"
     },
     {
-      "a": "writing/reliability-gap-ai-knowledge-architect",
-      "b": "glossary/agentic-ai",
-      "why": "Agents now reliable enough to build on"
-    },
-    {
       "a": "glossary/model-collapse",
       "b": "future/synthetic-data",
       "why": "Training AI on AI-written text"
@@ -215,24 +211,14 @@
       "why": "Original data is worth more, not less"
     },
     {
-      "a": "writing/humans-are-terrible-fact-checkers",
-      "b": "future/guardrails",
-      "why": "The guardrail most people pick"
-    },
-    {
       "a": "glossary/prompt-injection",
-      "b": "future/guardrails",
-      "why": "Limiting what an agent can do"
+      "b": "glossary/guardrails",
+      "why": "The input threat guardrails must plan for"
     },
     {
       "a": "glossary/human-in-the-loop",
       "b": "writing/humans-are-terrible-fact-checkers",
       "why": "Why a person can't be the only check"
-    },
-    {
-      "a": "glossary/human-in-the-loop",
-      "b": "glossary/prompt-injection",
-      "why": "A person approves anything risky"
     },
     {
       "a": "glossary/human-in-the-loop",
@@ -261,8 +247,8 @@
     },
     {
       "a": "glossary/human-in-the-loop",
-      "b": "future/guardrails",
-      "why": "The safeguard most people reach for"
+      "b": "glossary/guardrails",
+      "why": "Too many approvals and people stop looking"
     },
     {
       "a": "glossary/ai-slop",
@@ -386,7 +372,7 @@
     },
     {
       "a": "glossary/agentic-ai",
-      "b": "future/guardrails",
+      "b": "glossary/guardrails",
       "why": "Powerful tools need limits"
     },
     {
@@ -403,6 +389,26 @@
       "a": "glossary/agentic-ai",
       "b": "future/least-privilege",
       "why": "Give it only the access it needs"
+    },
+    {
+      "a": "glossary/guardrails",
+      "b": "glossary/velocity-sickness",
+      "why": "The faster the work, the more barriers matter"
+    },
+    {
+      "a": "glossary/guardrails",
+      "b": "future/approval-fatigue",
+      "why": "Approving so often it means nothing"
+    },
+    {
+      "a": "glossary/guardrails",
+      "b": "future/defence-in-depth",
+      "why": "Layers of checks, the last one on output"
+    },
+    {
+      "a": "glossary/guardrails",
+      "b": "future/least-privilege",
+      "why": "Cut access back to what the job needs"
     }
   ],
   "future": [
@@ -444,11 +450,6 @@
     {
       "id": "future/fine-tuning",
       "label": "Fine-tuning",
-      "source": "named"
-    },
-    {
-      "id": "future/guardrails",
-      "label": "Guardrails",
       "source": "named"
     },
     {
@@ -524,6 +525,16 @@
     {
       "id": "future/least-privilege",
       "label": "Least privilege",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/approval-fatigue",
+      "label": "Approval fatigue",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/defence-in-depth",
+      "label": "Defence in depth",
       "source": "mentioned"
     }
   ]
