@@ -45,7 +45,8 @@
     "glossary/plausibility-trap": "708c09fb8d7d",
     "glossary/slot-machine-effect": "faa559e78d18",
     "glossary/symmetry-tax": "a78284b5fdf3",
-    "glossary/loop-engineering": "215a4c2a74b8"
+    "glossary/loop-engineering": "215a4c2a74b8",
+    "glossary/memory": "e002634ee65b"
   },
   "links": [
     {
@@ -512,6 +513,26 @@
       "a": "glossary/loop-engineering",
       "b": "future/goodharts-law",
       "why": "Why a loop games its own score"
+    },
+    {
+      "a": "glossary/memory",
+      "b": "glossary/context-window",
+      "why": "Notes load on demand to save room in the window"
+    },
+    {
+      "a": "glossary/memory",
+      "b": "writing/reliability-gap-ai-knowledge-architect",
+      "why": "Not rebuilding context every time"
+    },
+    {
+      "a": "glossary/memory",
+      "b": "future/progressive-disclosure",
+      "why": "An index first, the full note only when needed"
+    },
+    {
+      "a": "glossary/memory",
+      "b": "future/context-engineering",
+      "why": "Choosing what the AI carries into each chat"
     }
   ],
   "future": [
@@ -649,6 +670,11 @@
       "id": "future/goodharts-law",
       "label": "Goodhart's law",
       "source": "mentioned"
+    },
+    {
+      "id": "future/progressive-disclosure",
+      "label": "Progressive disclosure",
+      "source": "named"
     }
   ]
 }
