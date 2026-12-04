@@ -44,7 +44,8 @@
     "glossary/action-layer": "6d176ca24d69",
     "glossary/plausibility-trap": "708c09fb8d7d",
     "glossary/slot-machine-effect": "faa559e78d18",
-    "glossary/symmetry-tax": "a78284b5fdf3"
+    "glossary/symmetry-tax": "a78284b5fdf3",
+    "glossary/loop-engineering": "215a4c2a74b8"
   },
   "links": [
     {
@@ -324,11 +325,6 @@
     },
     {
       "a": "glossary/evals",
-      "b": "writing/crisis-of-consistency",
-      "why": "Consistency is one of the scores"
-    },
-    {
-      "a": "glossary/evals",
       "b": "future/llm-as-a-judge",
       "why": "A second AI scores what code can't"
     },
@@ -406,11 +402,6 @@
       "a": "glossary/guardrails",
       "b": "future/least-privilege",
       "why": "Cut access back to what the job needs"
-    },
-    {
-      "a": "writing/economics-of-agentic-ai",
-      "b": "glossary/data-as-a-moat",
-      "why": "What agents can and can't reach"
     },
     {
       "a": "glossary/data-as-a-moat",
@@ -496,6 +487,31 @@
       "a": "glossary/authorised-intruders",
       "b": "writing/economics-of-agentic-ai",
       "why": "Why a data feed beats an agent clicking around"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "glossary/evals",
+      "why": "Evals are the scores that drive the loop"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "writing/economics-of-agentic-ai",
+      "why": "A loop with no stop keeps burning tokens"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/human-on-the-loop",
+      "why": "Sampling the loop instead of approving each round"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/llm-as-a-judge",
+      "why": "The judge that scores each round"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/goodharts-law",
+      "why": "Why a loop games its own score"
     }
   ],
   "future": [
@@ -627,6 +643,11 @@
     {
       "id": "future/text-to-sql",
       "label": "Text-to-SQL",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/goodharts-law",
+      "label": "Goodhart's law",
       "source": "mentioned"
     }
   ]
