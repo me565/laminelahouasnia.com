@@ -118,6 +118,7 @@ Every page needs at least two ways in: links from two or more other pages (heade
 
 ## Search, sharing and analytics
 
+- Footer privacy line (his pick, 4 Dec 2026): "Visits are counted anonymously. No cookies, no tracking." Keep it true: if analytics or any embed ever sets cookies or collects personal data, update the line first. No terms, cookie banner or privacy page needed while that holds. Contact stays LinkedIn only (his call: no public email, to avoid spam).
 - Every page carries schema.org structured data: a Person (Lamine, `personSchema` in `src/lib/site.ts`) and the WebSite; articles add a BlogPosting authored by him. Keep the Person's job title and `sameAs` links current.
 - Share images (1200x630) are served from `/og/<slug>.png`. Articles and glossary entries with an illustration share the picture itself (cropped by sharp); others get a title card drawn by `src/lib/og.ts`. The home and About pages use `/og/profile.png`.
 - `public/robots.txt` allows all crawlers, AI training included (his decision, Nov 2026). `/llms.txt` is generated from the articles and the named-ideas list.

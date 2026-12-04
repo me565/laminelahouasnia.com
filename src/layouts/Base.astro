@@ -133,7 +133,7 @@ const jsonLd = JSON.stringify({
 
     <footer class="site-footer">
       <div class="wrap foot">
-        <p>© {year} Lamine Lahouasnia. Views are my own.</p>
+        <p>© {year} Lamine Lahouasnia. Views are my own.<br />Visits are counted anonymously. No cookies, no tracking.</p>
         <p class="links">
           <a href={url('/influences/')}>Who I learn from</a>
           <a href={url('/quotes/')}>Who really said it</a>
@@ -443,6 +443,6 @@ const jsonLd = JSON.stringify({
     padding-block: 1.75rem 2.5rem;
   }
   .foot p { margin: 0; }
-  .links { display: flex; gap: 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
   .links a { color: var(--ink-soft); }
 </style>
