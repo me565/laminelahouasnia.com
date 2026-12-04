@@ -3,6 +3,7 @@
 // Laid out at build time; scripts add dragging and highlighting.
 import Base from '../layouts/Base.astro';
 import { getGraph, layout, wrap } from '../lib/graph';
+import { getGlossary, GLOSSARY_GROUPS } from '../lib/site';
 
 const { nodes, links, future, futureLinks } = await getGraph();
 // Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
@@ -15,8 +16,10 @@ const mentions = (id: string) => futureLinks.filter((l) => l.b === id && !l.a.st
 // Other not-yet-written topics this one is linked to.
 const related = (id: string) => futureLinks.filter((l) => l.a.startsWith('future/') && (l.a === id || l.b === id)).map((l) => future.find((f) => f.id === (l.a === id ? l.b : l.a))!);
 const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id).length || a.label.localeCompare(b.label));
+// Glossary section per entry, for the "Show only" setting.
+const sectionOf = Object.fromEntries((await getGlossary()).map((t) => [`glossary/${t.id}`, t.data.group]));
 const data = JSON.stringify({
-  nodes: everyNode.map((n) => ({ id: n.id, ...pos.get(n.id)! })),
+  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, section: sectionOf[n.id] ?? null, ...pos.get(n.id)! })),
   links: everyLink.map((l) => ({ a: l.a, b: l.b, why: l.why })),
   future: future.map((f) => f.id),
 });
@@ -32,7 +35,7 @@ const data = JSON.stringify({
       <h1>Concept map</h1>
       <p class="standfirst">
         Everything I've written here, and how it connects, plus the ideas I haven't written about yet. Hover or tap an
-        idea to see its links, drag a shape to rearrange, and click a name to read it. Pinch or use the buttons to zoom, and drag the background to move around.
+        idea to see its links, drag a shape to rearrange, and click a name to read it. Pinch or use the buttons to zoom, drag the background to move around, and use the settings button to spread it out or show less.
       </p>
     </header>
 
@@ -77,7 +80,31 @@ const data = JSON.stringify({
         })}
         </g>
       </svg>
+      <div class="settings" id="map-settings" hidden>
+        <p class="settings-title">Map settings</p>
+        <label class="row check"><input type="checkbox" id="set-future" checked /> Show ideas not written yet</label>
+        <label class="row">Show only
+          <select id="set-only">
+            <option value="all">Everything</option>
+            <option value="glossary">Glossary entries</option>
+            <option value="writing">Articles</option>
+            <optgroup label="Glossary section">
+              {GLOSSARY_GROUPS.map((g) => <option value={`section:${g.id}`}>{g.name}</option>)}
+            </optgroup>
+          </select>
+        </label>
+        <label class="row">Spacing
+          <input type="range" id="set-spacing" min="0.6" max="2.2" step="0.1" value="1" />
+        </label>
+        <label class="row">Label size
+          <input type="range" id="set-labels" min="10" max="22" step="1" value="15" />
+        </label>
+        <button type="button" class="reset" id="set-reset">Reset</button>
+      </div>
       <div class="zoom" role="group" aria-label="Zoom the map">
+        <button type="button" id="settings-toggle" aria-controls="map-settings" aria-expanded="false" aria-label="Map settings" title="Map settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
         <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
         <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
         <button type="button" data-zoom="fit" aria-label="Show the whole map">Fit</button>
@@ -140,6 +167,98 @@ const data = JSON.stringify({
   const pos = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const lines = [...svg.querySelectorAll('.edges line')];
   const groups = [...svg.querySelectorAll('.node')];
+  const info = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const gOf = Object.fromEntries(groups.map((g) => [g.dataset.id, g]));
+  const orig = Object.fromEntries(nodes.map((n) => [n.id, { x: n.x, y: n.y }])); // the build-time layout, for Reset
+
+  // Settings (Obsidian-style): which ideas show, how far apart they sit, how big the labels are.
+  // Remembered per visitor; the page works the same without storage.
+  const DEFAULTS = { future: true, only: 'all', spacing: 1, labels: 15 };
+  let settings = { ...DEFAULTS };
+  try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('map-settings') || '{}') }; } catch {}
+  const save = () => { try { localStorage.setItem('map-settings', JSON.stringify(settings)); } catch {} };
+
+  let visible = new Set(nodes.map((n) => n.id));
+  function matches(n) {
+    if (n.kind === 'future') return false;
+    const o = settings.only;
+    if (o === 'all') return true;
+    if (o === 'glossary' || o === 'writing') return n.kind === o;
+    return n.kind === 'glossary' && n.section === o.slice(8);
+  }
+  function applyFilter() {
+    const was = visible;
+    const pages = new Set(nodes.filter(matches).map((n) => n.id));
+    visible = new Set(pages);
+    if (settings.future) {
+      // Everything: every future idea. Narrower views: only the ideas linked to what's showing.
+      for (const n of nodes) if (n.kind === 'future' && (settings.only === 'all' || links.some((l) => (l.a === n.id && pages.has(l.b)) || (l.b === n.id && pages.has(l.a))))) visible.add(n.id);
+    }
+    // Ideas coming back into view start beside what they link to, rather than where they were left.
+    for (const id of visible) {
+      if (was.has(id)) continue;
+      const near = links.filter((l) => l.a === id || l.b === id).map((l) => (l.a === id ? l.b : l.a)).filter((o) => was.has(o) && visible.has(o));
+      const c = near.length ? near.reduce((m, o) => ({ x: m.x + pos[o].x / near.length, y: m.y + pos[o].y / near.length }), { x: 0, y: 0 }) : { x: W / 2, y: H / 2 };
+      pos[id].x = c.x + (Math.random() - 0.5) * 40; pos[id].y = c.y + (Math.random() - 0.5) * 40;
+    }
+    for (const g of groups) g.style.display = visible.has(g.dataset.id) ? '' : 'none';
+    for (const ln of lines) ln.style.display = visible.has(ln.dataset.a) && visible.has(ln.dataset.b) ? '' : 'none';
+  }
+
+  // A small force layout, the same physics the site uses at build time: shapes push each other apart,
+  // links pull them together, and a gentle pull keeps everything near the middle. Spacing scales the push.
+  const K0 = Math.sqrt((W * H) / nodes.length) * 0.55;
+  let alpha = 0, running = false, pinned = null;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick() {
+    const ids = [...visible];
+    const k = K0 * settings.spacing;
+    const disp = Object.fromEntries(ids.map((id) => [id, { x: 0, y: 0 }]));
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++) {
+        const pa = pos[ids[i]], pb = pos[ids[j]];
+        const dx = (pa.x - pb.x) / 1.6, dy = pa.y - pb.y;
+        const d = Math.max(Math.hypot(dx, dy), 0.01);
+        const f = (k * k) / d;
+        disp[ids[i]].x += (dx / d) * f; disp[ids[i]].y += (dy / d) * f;
+        disp[ids[j]].x -= (dx / d) * f; disp[ids[j]].y -= (dy / d) * f;
+      }
+    for (const l of links) {
+      if (!visible.has(l.a) || !visible.has(l.b)) continue;
+      const pa = pos[l.a], pb = pos[l.b];
+      const dx = pa.x - pb.x, dy = pa.y - pb.y;
+      const d = Math.max(Math.hypot(dx, dy), 0.01);
+      const f = (d * d) / k;
+      disp[l.a].x -= (dx / d) * f; disp[l.a].y -= (dy / d) * f;
+      disp[l.b].x += (dx / d) * f; disp[l.b].y += (dy / d) * f;
+    }
+    const temp = Math.max((W / 10) * alpha, 0.5);
+    for (const id of ids) {
+      if (id === pinned) continue;
+      const p = pos[id], d = disp[id];
+      d.x += (W / 2 - p.x) * 0.6;
+      d.y += (H / 2 - p.y) * 0.9;
+      const len = Math.max(Math.hypot(d.x, d.y), 0.01);
+      p.x += (d.x / len) * Math.min(len, temp);
+      p.y += (d.y / len) * Math.min(len, temp);
+    }
+  }
+  let after = null; // what to do once the layout settles (refit the view), even if a run is already going
+  function settle(heat, then) {
+    alpha = Math.max(alpha, heat);
+    if (then) after = then;
+    const done = () => { const f = after; after = null; f?.(); };
+    if (still) { while (alpha > 0.02) { tick(); alpha *= 0.97; } draw(); done(); return; }
+    if (running) return;
+    running = true;
+    const step = () => {
+      tick(); draw();
+      if (!pinned) alpha *= 0.96;
+      if (alpha > 0.02 || pinned) requestAnimationFrame(step);
+      else { running = false; done(); }
+    };
+    requestAnimationFrame(step);
+  }
 
   function focus(id) {
     const near = new Set([id]);
@@ -170,20 +289,28 @@ const data = JSON.stringify({
   // moved by translate(tx ty) scale(k). One finger or the mouse on the background pans; two fingers pinch.
   let k = 1, tx = 0, ty = 0, cw = 0, ch = 0, fitK = 1;
   const apply = () => world.setAttribute('transform', `translate(${tx} ${ty}) scale(${k})`);
-  const clampK = (v) => Math.min(4, Math.max(fitK * 0.8, v));
-  function fit() { k = fitK; tx = (cw - W * k) / 2; ty = (ch - H * k) / 2; apply(); }
+  const clampK = (v) => Math.min(4, Math.max(fitK * 0.5, v));
+  function bounds() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const id of visible) { const p = pos[id]; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    if (!isFinite(x0)) return { x0: 0, y0: 0, x1: W, y1: H };
+    return { x0: x0 - 90, y0: y0 - 40, x1: x1 + 90, y1: y1 + 70 }; // room for labels under and beside each shape
+  }
+  function fit() {
+    const b = bounds();
+    fitK = Math.min(cw / (b.x1 - b.x0), ch / (b.y1 - b.y0));
+    k = fitK; tx = (cw - (b.x1 - b.x0) * k) / 2 - b.x0 * k; ty = (ch - (b.y1 - b.y0) * k) / 2 - b.y0 * k; apply();
+  }
   function zoomAt(nk, cx, cy) { nk = clampK(nk); tx = cx - (cx - tx) * (nk / k); ty = cy - (cy - ty) * (nk / k); k = nk; apply(); }
+  // On phones the whole map is too small to read, so views start closer in, centred.
+  function view() { fit(); if (cw < 700) zoomAt(Math.max(fitK, 0.7), cw / 2, ch / 2); }
   function size(first) {
     const r = svg.getBoundingClientRect();
     const [ow, oh] = [cw, ch];
     cw = r.width; ch = r.height;
     svg.setAttribute('viewBox', `0 0 ${cw} ${ch}`);
-    fitK = Math.min(cw / W, ch / H);
-    if (first) {
-      fit();
-      // On phones the whole map is too small to read, so start closer in, centred.
-      if (cw < 700) zoomAt(Math.max(fitK, 0.7), cw / 2, ch / 2);
-    } else { tx += (cw - ow) / 2; ty += (ch - oh) / 2; apply(); }
+    if (first) view();
+    else { tx += (cw - ow) / 2; ty += (ch - oh) / 2; apply(); }
   }
   size(true);
   new ResizeObserver(() => size(false)).observe(svg);
@@ -252,15 +379,47 @@ const data = JSON.stringify({
     shape.addEventListener('pointermove', (e) => {
       if (drag !== g.dataset.id) return;
       const q = toSvg(e); moved = true;
-      pos[drag].x = Math.min(990, Math.max(10, q.x)); pos[drag].y = Math.min(890, Math.max(10, q.y));
-      draw();
+      pos[drag].x = q.x; pos[drag].y = q.y;
+      // Like Obsidian, the neighbours follow while you drag, then everything settles.
+      if (!still) { pinned = drag; settle(0.3); } else draw();
     });
-    shape.addEventListener('pointerup', () => { drag = null; });
+    shape.addEventListener('pointerup', () => { drag = null; pinned = null; });
+    shape.addEventListener('pointercancel', () => { drag = null; pinned = null; });
     g.addEventListener('mouseenter', () => { if (!drag) focus(g.dataset.id); });
     g.addEventListener('mouseleave', () => { if (!drag) focus(null); });
     const target = g.querySelector('a') ?? g;
     target.addEventListener('focus', () => focus(g.dataset.id));
     target.addEventListener('blur', () => focus(null));
+  }
+
+  const panel = document.getElementById('map-settings');
+  const toggle = document.getElementById('settings-toggle');
+  const el = { future: document.getElementById('set-future'), only: document.getElementById('set-only'), spacing: document.getElementById('set-spacing'), labels: document.getElementById('set-labels') };
+  function show() {
+    el.future.checked = settings.future; el.only.value = settings.only;
+    el.spacing.value = settings.spacing; el.labels.value = settings.labels;
+    svg.style.setProperty('--label-size', `${settings.labels}px`);
+  }
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  el.future.addEventListener('change', () => { settings.future = el.future.checked; save(); applyFilter(); settle(0.6, view); });
+  el.only.addEventListener('change', () => { settings.only = el.only.value; save(); applyFilter(); settle(0.8, view); });
+  el.spacing.addEventListener('input', () => { settings.spacing = Number(el.spacing.value); save(); settle(0.7); });
+  el.spacing.addEventListener('change', () => settle(0.3, view));
+  el.labels.addEventListener('input', () => { settings.labels = Number(el.labels.value); save(); show(); });
+  document.getElementById('set-reset').addEventListener('click', () => {
+    settings = { ...DEFAULTS }; save(); show();
+    alpha = 0; for (const id in orig) Object.assign(pos[id], orig[id]);
+    visible = new Set(nodes.map((n) => n.id)); applyFilter(); draw(); view();
+  });
+
+  // Start from the build-time layout; a visitor's saved settings are applied straight away.
+  show();
+  applyFilter();
+  if (settings.future !== DEFAULTS.future || settings.only !== DEFAULTS.only || settings.spacing !== DEFAULTS.spacing) {
+    alpha = 1; while (alpha > 0.02) { tick(); alpha *= 0.97; } draw(); view();
   }
 </script>
 
@@ -297,6 +456,23 @@ const data = JSON.stringify({
     background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer;
   }
   .zoom button[data-zoom='fit'] { font-size: 0.8rem; }
+  .zoom button[aria-expanded='true'] { border-color: var(--accent); color: var(--accent); }
+  .zoom button svg { display: block; margin: auto; width: 18px; height: 18px; aspect-ratio: auto; max-height: none; }
+  .settings {
+    position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2;
+    width: min(16rem, calc(100% - 4.5rem));
+    padding: 0.75rem 0.9rem; display: grid; gap: 0.7rem;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+    font-family: var(--display); font-size: 0.9rem; color: var(--ink);
+  }
+  .settings[hidden] { display: none; }
+  .settings-title { margin: 0; font-weight: 600; }
+  .settings .row { display: grid; gap: 0.3rem; }
+  .settings .check { display: flex; align-items: center; gap: 0.5rem; }
+  .settings input[type='range'] { width: 100%; accent-color: var(--accent); }
+  .settings input[type='checkbox'] { accent-color: var(--accent); width: 1rem; height: 1rem; }
+  .settings select { font: inherit; padding: 0.3rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-raised); color: var(--ink); }
+  .settings .reset { justify-self: start; font: inherit; background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .zoom button:hover, .zoom button:focus-visible { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 700px) {
     .frame { padding: 0.5rem; }
@@ -311,7 +487,7 @@ const data = JSON.stringify({
   .future:focus-visible .ghost { stroke: var(--accent); }
   .edges line.to-future { stroke-dasharray: 5 5; }
   .node { transition: opacity 0.2s; }
-  .node text { font-family: var(--display); font-size: 15px; fill: var(--ink); text-anchor: middle; }
+  .node text { font-family: var(--display); font-size: var(--label-size, 15px); fill: var(--ink); text-anchor: middle; }
   .node a { text-decoration: none; }
   .node a:hover text, .node a:focus-visible text { fill: var(--accent); text-decoration: underline; }
   .focused .node:not(.near) { opacity: 0.25; }

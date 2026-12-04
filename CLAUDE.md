@@ -106,6 +106,8 @@ Each time a piece is published, updated or unpublished:
 
 On screens 1100px and wider the panel sits in a column to the right of the text and stays in view while reading (his call, Dec 2026); narrower screens show it under the text. Anything that normally breaks out wider than the text (e.g. `figure.demo`) is held to the text column there, so the panel never covers it (his pick: the chat demo shows its phone-style frame beside the panel). A new wide component needs the same rule in `global.css`.
 
+**Map settings (his pick, Dec 2026, Obsidian-style).** A sliders button above the zoom buttons opens a small panel: show or hide ideas not written yet, "Show only" (everything, glossary entries, articles, or one glossary section, with only the future topics linked directly to what's showing), spacing, and label size, plus Reset. The page loads with the build-time layout; after that a small force layout runs in the browser (same physics as `layout()` in `src/lib/graph.ts`), so changing settings or dragging a shape moves its neighbours, then refits the view. Settings are remembered per visitor in browser storage, wrapped in try/catch. Reset restores the build-time layout. Reduced-motion visitors get the settled result without animation. Arrows, animation and colour groups were left out on purpose (noise for readers).
+
 `related` in glossary front matter is no longer shown; the panel replaced the old "Where I've written about this" list.
 
 ## No orphan pages
