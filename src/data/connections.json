@@ -645,7 +645,7 @@
       "why": "Loaded only when a task needs them"
     },
     {
-      "a": "future/prompts",
+      "a": "future/prompt-engineering",
       "b": "future/skills",
       "why": "A skill is built from prompts"
     },
@@ -666,22 +666,22 @@
     },
     {
       "a": "glossary/prompt-injection",
-      "b": "future/prompts",
+      "b": "future/prompt-engineering",
       "why": "Hidden instructions posing as a prompt"
     },
     {
       "a": "writing/crisis-of-consistency",
-      "b": "future/prompts",
+      "b": "future/prompt-engineering",
       "why": "A prompt that worked in February may not now"
     },
     {
       "a": "glossary/vibe-check",
-      "b": "future/prompts",
+      "b": "future/prompt-engineering",
       "why": "Testing a prompt by eye"
     },
     {
       "a": "future/context-engineering",
-      "b": "future/prompts",
+      "b": "future/prompt-engineering",
       "why": "Beyond the prompt to everything the AI sees"
     },
     {
@@ -753,6 +753,126 @@
       "a": "future/synthetic-data",
       "b": "future/digital-twins",
       "why": "A model of one customer or market"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/recursive-self-improvement",
+      "why": "Loops improve the work; RSI improves the AI"
+    },
+    {
+      "a": "future/recursive-self-improvement",
+      "b": "future/agi",
+      "why": "The usual argument for how AGI arrives"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/graph-engineering",
+      "why": "Many loops wired together"
+    },
+    {
+      "a": "future/ai-workflows",
+      "b": "future/graph-engineering",
+      "why": "A network of checks around the workflow"
+    },
+    {
+      "a": "future/harness-engineering",
+      "b": "future/graph-engineering",
+      "why": "The next level out"
+    },
+    {
+      "a": "future/context-engineering",
+      "b": "future/harness-engineering",
+      "why": "From what it sees to what wraps it"
+    },
+    {
+      "a": "future/frontier-models",
+      "b": "future/agi",
+      "why": "How close the leading models are"
+    },
+    {
+      "a": "future/multimodal",
+      "b": "future/world-models",
+      "why": "From seeing pictures to how the world works"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/tool-calling",
+      "why": "How the AI asks an app to act"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/tool-calling",
+      "why": "How an agent uses its tools"
+    },
+    {
+      "a": "future/mcp",
+      "b": "future/tool-calling",
+      "why": "A standard way to offer tools"
+    },
+    {
+      "a": "future/tool-calling",
+      "b": "future/harness-engineering",
+      "why": "The harness hands the model its tools"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/agentic-commerce",
+      "why": "AI putting the trainers in the basket"
+    },
+    {
+      "a": "future/ai-path-to-purchase",
+      "b": "future/agentic-commerce",
+      "why": "The last step: AI completes the purchase"
+    },
+    {
+      "a": "future/geo",
+      "b": "future/agentic-commerce",
+      "why": "Being chosen when an AI does the buying"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/tokenomics",
+      "why": "What agentic work really costs"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/tokenomics",
+      "why": "Every lap costs tokens"
+    },
+    {
+      "a": "future/tokens",
+      "b": "future/tokenomics",
+      "why": "The unit everything is priced in"
+    },
+    {
+      "a": "future/ai-native",
+      "b": "future/ai-washing",
+      "why": "Built on AI versus claiming it"
+    },
+    {
+      "a": "glossary/data-as-a-moat",
+      "b": "future/data-readiness",
+      "why": "Cleaning and standardising data"
+    },
+    {
+      "a": "future/reasoning-models",
+      "b": "future/data-readiness",
+      "why": "Newer models cope with messier data"
+    },
+    {
+      "a": "writing/insight-engineers",
+      "b": "future/ai-literacy-and-fluency",
+      "why": "Moving past basic AI fluency"
+    },
+    {
+      "a": "glossary/insight-engineers",
+      "b": "future/ai-literacy-and-fluency",
+      "why": "Proficiency versus real fluency"
+    },
+    {
+      "a": "glossary/secret-cyborgs",
+      "b": "future/centaurs-and-cyborgs",
+      "why": "Mollick's two ways of working with AI"
     }
   ],
   "future": [
@@ -932,8 +1052,8 @@
       "source": "named"
     },
     {
-      "id": "future/prompts",
-      "label": "Prompts",
+      "id": "future/prompt-engineering",
+      "label": "Prompt engineering",
       "source": "named"
     },
     {
@@ -989,6 +1109,71 @@
     {
       "id": "future/digital-twins",
       "label": "Digital twins",
+      "source": "named"
+    },
+    {
+      "id": "future/recursive-self-improvement",
+      "label": "Recursive self-improvement",
+      "source": "named"
+    },
+    {
+      "id": "future/graph-engineering",
+      "label": "Graph engineering",
+      "source": "named"
+    },
+    {
+      "id": "future/agi",
+      "label": "AGI",
+      "source": "named"
+    },
+    {
+      "id": "future/world-models",
+      "label": "World models",
+      "source": "named"
+    },
+    {
+      "id": "future/tool-calling",
+      "label": "Tool calling",
+      "source": "named"
+    },
+    {
+      "id": "future/harness-engineering",
+      "label": "Harness engineering",
+      "source": "named"
+    },
+    {
+      "id": "future/agentic-commerce",
+      "label": "Agentic commerce",
+      "source": "named"
+    },
+    {
+      "id": "future/tokenomics",
+      "label": "Tokenomics",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-washing",
+      "label": "AI washing",
+      "source": "named"
+    },
+    {
+      "id": "future/data-readiness",
+      "label": "Data readiness",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-literacy-and-fluency",
+      "label": "AI literacy versus fluency",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-native",
+      "label": "AI-native",
+      "source": "named"
+    },
+    {
+      "id": "future/centaurs-and-cyborgs",
+      "label": "Centaurs and cyborgs",
       "source": "named"
     }
   ]
