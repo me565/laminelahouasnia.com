@@ -24,6 +24,7 @@ const termSchema = {
   description: entry.data.summary,
   url: pageUrl,
   inDefinedTermSet: new URL(url('/glossary/'), site).href + '#set',
+  image: new URL(url(`/og/glossary-${entry.id}.png`), site).href,
 };
 const changed = entry.data.updated ?? entry.data.pubDate;
 ---
