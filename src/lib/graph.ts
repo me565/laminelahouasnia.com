@@ -55,6 +55,13 @@ export async function getGraph() {
     else if (reviewed[n.id] !== now) problems.push(`${n.id} has changed since its links were last reviewed. Re-check its links and future topics against the new text, then set its "reviewed" value to "${now}".`);
     if (n.kind === 'writing' && !labels[n.id]) problems.push(`${n.id} needs a short label in "labels".`);
   }
+  // No two dots may share a name (his rule, Dec 2026): an article and its glossary page read as a duplicate.
+  const seen = new Map<string, string>();
+  for (const n of nodes) {
+    const key = n.label.trim().toLowerCase();
+    if (seen.has(key)) problems.push(`"${n.label}" is used by both ${seen.get(key)} and ${n.id}. Give the article a different label in "labels", taken from its own title.`);
+    else seen.set(key, n.id);
+  }
   // Every file that exists, drafts included, so a deleted piece can be told apart from a draft.
   const existing = new Set([
     ...(await getCollection('glossary')).map((t) => `glossary/${t.id}`),
