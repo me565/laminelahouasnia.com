@@ -664,7 +664,7 @@
     {
       "id": "future/text-to-sql",
       "label": "Text-to-SQL",
-      "source": "mentioned"
+      "source": "named"
     },
     {
       "id": "future/goodharts-law",
