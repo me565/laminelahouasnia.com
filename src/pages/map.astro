@@ -90,8 +90,8 @@ const data = JSON.stringify({
       </ul>
     </div>
 
-    <section class="list" aria-labelledby="list-title">
-      <h2 id="list-title">The same map, as a list</h2>
+    <details class="list as-list">
+      <summary>Show the map as a list</summary>
       <ul>
         {nodes.map((n) => {
           const near = links.filter((l) => l.a === n.id || l.b === n.id);
@@ -106,7 +106,7 @@ const data = JSON.stringify({
           );
         })}
       </ul>
-    </section>
+    </details>
 
     <section class="list" aria-labelledby="next-title">
       <h2 id="next-title">Not written yet</h2>
@@ -261,6 +261,16 @@ const data = JSON.stringify({
 </script>
 
 <style>
+  .as-list summary {
+    cursor: pointer;
+    font-family: var(--display);
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    width: fit-content;
+  }
+  .as-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .as-list[open] summary { margin-bottom: 1rem; }
   .page { padding-top: clamp(2rem, 6vw, 4rem); }
   .head { max-width: 46rem; margin-bottom: 2rem; }
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1; }
