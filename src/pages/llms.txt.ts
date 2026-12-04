@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Ideas he has named',
     '',
-    ...LEXICON.map((i) => `- [${i.term}](${abs(`/writing/${i.slug}/`)}): ${i.meaning}`),
+    ...LEXICON.map((i) => `- [${i.term}](${abs(`/glossary/${i.slug}/`)}): ${i.meaning}`),
     '',
     '## Glossary',
     '',

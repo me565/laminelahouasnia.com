@@ -50,12 +50,15 @@ export const GLOSSARY_GROUPS = [
   { id: 'where-it-goes-wrong', name: 'Where it goes wrong', intro: 'The ways AI fails, and why they’re so easy to miss.' },
   { id: 'building-trust', name: 'Building trust', intro: 'How to check AI’s work so people can rely on the answer.' },
   { id: 'ai-at-work', name: 'AI at work', intro: 'What changes for people and businesses once everyone has AI.' },
+  { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' },
 ] as const;
 export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
 
 export async function getGlossary() {
   const terms = await getCollection('glossary', ({ data }) => !data.draft);
-  return terms.sort((a, b) => a.data.term.localeCompare(b.data.term, 'en-GB', { sensitivity: 'base' }));
+  // A leading "The" is ignored, so The Plausibility Trap sorts under P.
+  const key = (t: string) => t.replace(/^the\s+/i, '');
+  return terms.sort((a, b) => key(a.data.term).localeCompare(key(b.data.term), 'en-GB', { sensitivity: 'base' }));
 }
 
 export function formatDate(date: Date) {
@@ -64,11 +67,9 @@ export function formatDate(date: Date) {
 
 /** Ideas named in the articles, with the piece that introduced each one. */
 export const LEXICON = [
-  { term: 'The Plausibility Trap', slug: 'the-plausibility-trap', meaning: 'An AI answer that looks well researched enough to bet on, and falls apart at the first question about method.' },
-  { term: 'The Slot Machine Effect', slug: 'crisis-of-consistency', meaning: 'Pull the same prompt twice and get a different market. Without reproducibility, it is anecdote, not research.' },
-  { term: 'The Symmetry Tax', slug: 'the-symmetry-tax', meaning: 'AI squeezing messy reality into tidy lists of three, deleting the outliers where insight usually hides.' },
-  { term: 'Insight Engineers', slug: 'insight-engineers', meaning: 'Researchers who build with AI, not just use it: domain expertise plus strategic fluency.' },
-  { term: 'The Action Layer', slug: 'three-ai-predictions-2026', meaning: 'The shift from what AI knows to what it can touch: browsers, files and the work itself.' },
-  { term: 'Research versus retrieval', slug: 'economics-of-agentic-ai', meaning: 'Pay agents to research. Use a data pipe for the facts, instead of paying them to click around for it.' },
-  { term: 'Institutional skills', slug: 'reliability-gap-ai-knowledge-architect', meaning: 'Codifying a firm’s methods once, so every colleague’s AI works the way the firm does.' },
+  { term: 'The Plausibility Trap', slug: 'plausibility-trap', meaning: 'An AI answer with a polished, well-researched look and nothing solid underneath.' },
+  { term: 'The Slot Machine Effect', slug: 'slot-machine-effect', meaning: 'Pull the same prompt twice and get a different market: a probabilistic tool used where you need a fixed answer.' },
+  { term: 'The Symmetry Tax', slug: 'symmetry-tax', meaning: 'AI squeezing messy reality into tidy lists of three, deleting the outliers where insight usually hides.' },
+  { term: 'Insight Engineers', slug: 'insight-engineers', meaning: 'Domain experts fluent enough in AI to build, test and sign off their own tools, with no hand-off.' },
+  { term: 'Authorised intruders', slug: 'authorised-intruders', meaning: 'AI agents that log into paywalled sites with your credentials, as if you were at the screen.' },
 ];

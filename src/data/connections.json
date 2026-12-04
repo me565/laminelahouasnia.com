@@ -38,7 +38,13 @@
     "glossary/secret-cyborgs": "0711164bf0ab",
     "glossary/agentic-ai": "5f5059993221",
     "glossary/guardrails": "0975776a5111",
-    "glossary/data-as-a-moat": "e97d78c95247"
+    "glossary/data-as-a-moat": "e97d78c95247",
+    "glossary/authorised-intruders": "938188a35561",
+    "glossary/insight-engineers": "93e5a62cbc09",
+    "glossary/action-layer": "398b148b5ae5",
+    "glossary/plausibility-trap": "708c09fb8d7d",
+    "glossary/slot-machine-effect": "faa559e78d18",
+    "glossary/symmetry-tax": "a78284b5fdf3"
   },
   "links": [
     {
@@ -63,7 +69,7 @@
     },
     {
       "a": "glossary/hallucination",
-      "b": "writing/the-plausibility-trap",
+      "b": "glossary/plausibility-trap",
       "why": "The subtler, more dangerous cousin of hallucination"
     },
     {
@@ -73,12 +79,12 @@
     },
     {
       "a": "glossary/temperature-and-top-p",
-      "b": "writing/crisis-of-consistency",
+      "b": "glossary/slot-machine-effect",
       "why": "The settings behind the Slot Machine Effect"
     },
     {
       "a": "glossary/vibe-check",
-      "b": "writing/crisis-of-consistency",
+      "b": "glossary/slot-machine-effect",
       "why": "The same prompt gives different answers"
     },
     {
@@ -97,13 +103,8 @@
       "why": "Too much output for people to review well"
     },
     {
-      "a": "glossary/prompt-injection",
-      "b": "writing/three-ai-predictions-2026",
-      "why": "AI that can act raises the stakes"
-    },
-    {
       "a": "glossary/model-collapse",
-      "b": "writing/the-symmetry-tax",
+      "b": "glossary/symmetry-tax",
       "why": "Both lose the outliers first"
     },
     {
@@ -162,7 +163,7 @@
       "why": "What agents cost to run"
     },
     {
-      "a": "writing/three-ai-predictions-2026",
+      "a": "glossary/action-layer",
       "b": "glossary/agentic-ai",
       "why": "The Action Layer is agentic AI at work"
     },
@@ -185,11 +186,6 @@
       "a": "writing/economics-of-agentic-ai",
       "b": "future/tokens",
       "why": "Every step burns tokens"
-    },
-    {
-      "a": "writing/the-plausibility-trap",
-      "b": "future/deep-research",
-      "why": "Polished answers that are still wrong"
     },
     {
       "a": "writing/humans-are-terrible-fact-checkers",
@@ -258,7 +254,7 @@
     },
     {
       "a": "glossary/ai-slop",
-      "b": "writing/the-symmetry-tax",
+      "b": "glossary/symmetry-tax",
       "why": "Tidy lists of three are a slop giveaway"
     },
     {
@@ -343,7 +339,7 @@
     },
     {
       "a": "glossary/secret-cyborgs",
-      "b": "writing/insight-engineers",
+      "b": "glossary/insight-engineers",
       "why": "The people quietly getting the most from AI"
     },
     {
@@ -420,6 +416,86 @@
       "a": "glossary/data-as-a-moat",
       "b": "future/ai-forecasting",
       "why": "Forecasts only you can make, proven over years"
+    },
+    {
+      "a": "glossary/plausibility-trap",
+      "b": "writing/the-plausibility-trap",
+      "why": "The article where I named it"
+    },
+    {
+      "a": "glossary/slot-machine-effect",
+      "b": "writing/crisis-of-consistency",
+      "why": "The article where I named it"
+    },
+    {
+      "a": "glossary/slot-machine-effect",
+      "b": "future/golden-sets",
+      "why": "Known answers, rerun to catch drift"
+    },
+    {
+      "a": "glossary/symmetry-tax",
+      "b": "writing/the-symmetry-tax",
+      "why": "The article where I named it"
+    },
+    {
+      "a": "glossary/symmetry-tax",
+      "b": "future/rlhf",
+      "why": "Trained to please, so it loves neat lists"
+    },
+    {
+      "a": "glossary/insight-engineers",
+      "b": "writing/insight-engineers",
+      "why": "The article where I named them"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "writing/three-ai-predictions-2026",
+      "why": "My prediction that it would arrive in 2026"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "glossary/slot-machine-effect",
+      "why": "Inconsistent answers scale once agents act"
+    },
+    {
+      "a": "glossary/authorised-intruders",
+      "b": "writing/three-ai-predictions-2026",
+      "why": "The prediction where I named them"
+    },
+    {
+      "a": "glossary/authorised-intruders",
+      "b": "glossary/action-layer",
+      "why": "What agents do once they can log in"
+    },
+    {
+      "a": "glossary/authorised-intruders",
+      "b": "glossary/prompt-injection",
+      "why": "Agents holding your logins are a target"
+    },
+    {
+      "a": "glossary/authorised-intruders",
+      "b": "future/mcp",
+      "why": "The invited alternative"
+    },
+    {
+      "a": "glossary/plausibility-trap",
+      "b": "glossary/evals",
+      "why": "Safeguards that catch it without line-by-line checks"
+    },
+    {
+      "a": "glossary/slot-machine-effect",
+      "b": "future/text-to-sql",
+      "why": "A fixed tool for facts instead of a dice roll"
+    },
+    {
+      "a": "glossary/insight-engineers",
+      "b": "glossary/vibe-check",
+      "why": "How they test their own tools"
+    },
+    {
+      "a": "glossary/authorised-intruders",
+      "b": "writing/economics-of-agentic-ai",
+      "why": "Why a data feed beats an agent clicking around"
     }
   ],
   "future": [
@@ -546,6 +622,11 @@
     {
       "id": "future/ai-forecasting",
       "label": "AI forecasting",
+      "source": "mentioned"
+    },
+    {
+      "id": "future/text-to-sql",
+      "label": "Text-to-SQL",
       "source": "mentioned"
     }
   ]
