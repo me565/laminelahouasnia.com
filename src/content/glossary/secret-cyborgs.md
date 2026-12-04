@@ -1,6 +1,7 @@
 ---
 term: "Secret cyborgs"
 summary: "People who use AI to work faster and better, and keep quiet about it. Their gains are real, but businesses rarely see them, because they're hard to measure and nobody has much reason to report them."
+group: ai-at-work
 pubDate: "2026-12-03"
 related: []
 visual:

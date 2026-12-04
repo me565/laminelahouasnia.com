@@ -1,6 +1,7 @@
 ---
 term: "Velocity sickness"
 summary: "The daze that sets in when AI produces far more than people can read and review. Humans become the bottleneck, and what matters slips through."
+group: ai-at-work
 pubDate: "2026-12-02"
 related: ["humans-are-terrible-fact-checkers"]
 visual:

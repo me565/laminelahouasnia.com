@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import { getGlossary, url, formatDate } from '../../lib/site';
+import { getGlossary, url, formatDate, GLOSSARY_GROUPS } from '../../lib/site';
 
 const terms = await getGlossary();
+const groups = GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id) })).filter((g) => g.terms.length);
 const site = Astro.site!;
 const pageUrl = new URL(url('/glossary/'), site).href;
 const termSetSchema = {
@@ -30,32 +31,44 @@ const termSetSchema = {
       how it works and where it falls short.
     </p>
 
-    <ul class="cards">
-      {terms.map((t) => {
-        const pic = t.data.visual?.kind === 'image' ? t.data.visual.src : undefined;
-        return (
-          <li class="card">
-            <div class="pic">
-              {pic ? (
-                <Image src={pic} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />
-              ) : (
-                <div class="fallback" aria-hidden="true">
-                  <svg viewBox="50 130 400 260"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>
+    <nav class="jump" aria-label="Glossary groups">
+      {groups.map((g) => (
+        <a href={`#${g.id}`}>{g.name} <span class="count">{g.terms.length}</span></a>
+      ))}
+    </nav>
+
+    {groups.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <h2 id={`${g.id}-h`}>{g.name}</h2>
+        <p class="intro">{g.intro}</p>
+        <ul class="cards">
+          {g.terms.map((t) => {
+            const pic = t.data.visual?.kind === 'image' ? t.data.visual.src : undefined;
+            return (
+              <li class="card">
+                <div class="pic">
+                  {pic ? (
+                    <Image src={pic} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />
+                  ) : (
+                    <div class="fallback" aria-hidden="true">
+                      <svg viewBox="50 130 400 260"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-            <div class="text">
-              <a href={url(`/glossary/${t.id}/`)}>
-                <span class="term">{t.data.term}</span>
-                {t.data.fullName && <span class="full">{t.data.fullName}</span>}
-              </a>
-              <p>{t.data.summary}</p>
-              <time datetime={(t.data.updated ?? t.data.pubDate).toISOString()}>{formatDate(t.data.updated ?? t.data.pubDate)}</time>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+                <div class="text">
+                  <a href={url(`/glossary/${t.id}/`)}>
+                    <span class="term">{t.data.term}</span>
+                    {t.data.fullName && <span class="full">{t.data.fullName}</span>}
+                  </a>
+                  <p>{t.data.summary}</p>
+                  <time datetime={(t.data.updated ?? t.data.pubDate).toISOString()}>{formatDate(t.data.updated ?? t.data.pubDate)}</time>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>
 
@@ -66,9 +79,29 @@ const termSetSchema = {
 
   /* Equal cards: every picture is cropped to 16:9, cards in a row stretch to the
      same height and the date sits on the bottom edge, so the grid lines up. */
+  /* Jump links to each group (his pick, 4 Dec 2026: sections plus jump links). */
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; font-family: var(--display); }
+  .jump a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .jump a:hover { border-color: var(--accent); color: var(--ink); }
+  .count { font-size: 0.8rem; color: var(--ink-faint); }
+
+  .group { margin-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1.5rem; }
+  .group h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.35rem; }
+  .intro { margin: 0; max-width: var(--measure); color: var(--ink-soft); }
+
   .cards {
     list-style: none;
-    margin: 2.5rem 0 0;
+    margin: 1.5rem 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -2,6 +2,7 @@
 term: "Evals"
 fullName: "Evaluations"
 summary: "A fixed set of scored checks that every AI output is tested against, every time. They catch the problems you can define, so people can spend their time on the ones you can't."
+group: building-trust
 pubDate: "2026-12-03"
 related: []
 visual:

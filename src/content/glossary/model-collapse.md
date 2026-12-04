@@ -1,6 +1,7 @@
 ---
 term: "Model collapse"
 summary: "What happens when AI learns from AI: each generation copies the last, the unusual details vanish first, and everything drifts towards a bland average."
+group: where-it-goes-wrong
 pubDate: "2026-12-02"
 related: []
 visual:

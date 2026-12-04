@@ -43,6 +43,16 @@ export async function getPosts() {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+// Glossary groups (his picks, 4 Dec 2026). Order here is the order on the Glossary page.
+// Every entry names one in its front matter as `group: <id>`.
+export const GLOSSARY_GROUPS = [
+  { id: 'how-ai-works', name: 'How AI works', intro: 'The machinery underneath: what an AI can see, how it picks its words and how it gets things done.' },
+  { id: 'where-it-goes-wrong', name: 'Where it goes wrong', intro: 'The ways AI fails, and why they’re so easy to miss.' },
+  { id: 'building-trust', name: 'Building trust', intro: 'How to check AI’s work so people can rely on the answer.' },
+  { id: 'ai-at-work', name: 'AI at work', intro: 'What changes for people and businesses once everyone has AI.' },
+] as const;
+export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
+
 export async function getGlossary() {
   const terms = await getCollection('glossary', ({ data }) => !data.draft);
   return terms.sort((a, b) => a.data.term.localeCompare(b.data.term, 'en-GB', { sensitivity: 'base' }));

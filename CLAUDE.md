@@ -60,6 +60,7 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
    term: "RAG"                                   # as shown in the list
    fullName: "Retrieval-augmented generation"    # optional
    summary: "One plain sentence for the list and search results."
+   group: how-ai-works                           # required; one of the groups below
    pubDate: "2026-12-02"
    updated: "2027-01-10"                         # optional, when rewritten
    related: []                                   # no longer shown; links now live in src/data/connections.json
@@ -82,7 +83,9 @@ The Glossary (`/glossary/`) explains AI concepts in Lamine's own words, for busi
 
 Every new entry also needs its links worked out for the knowledge graph (see below) before it builds.
 
-The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
+**Groups (his picks, 4 Dec 2026).** The Glossary page shows the entries in four sections, with jump links at the top: How AI works (`how-ai-works`: the machinery), Where it goes wrong (`where-it-goes-wrong`: failure modes), Building trust (`building-trust`: checking and controlling AI) and AI at work (`ai-at-work`: effects on people and businesses). Names, order and the one-line intros live in `GLOSSARY_GROUPS` in `src/lib/site.ts`; the allowed ids are also in the schema in `src/content.config.ts`, so keep both in step. Every new entry must pick one (the build fails without it); if one doesn't fit any group, ask him rather than forcing it. When a group grows past about eight entries, suggest a split.
+
+Within each group the list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`), `/llms.txt` and the sitemap pick new entries up on build.
 
 ## Knowledge graph
 

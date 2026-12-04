@@ -2,6 +2,7 @@
 term: "RAG"
 fullName: "Retrieval-augmented generation"
 summary: "A way of letting AI consult a library it was never trained on, so its answers point back to a real source. Great for words, not for numbers."
+group: how-ai-works
 pubDate: "2026-12-02"
 updated: "2026-12-03"
 related: ["humans-are-terrible-fact-checkers", "economics-of-agentic-ai"]
