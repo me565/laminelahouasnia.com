@@ -6,9 +6,9 @@ pubDate: "2026-12-04"
 related: []
 visual:
   kind: image
-  src: ../../assets/writing/insight-engineers.png
-  alt: "A woman at a workbench fits a violet gear into a small machine she is building herself. On the shelf behind her sits a row of identical boxed tools, unopened."
-  caption: "Building the machine, while the off-the-shelf tools stay on the shelf."
+  src: ../../assets/glossary/insight-engineers.png
+  alt: "A woman walks confidently along a violet plank laid between two tables: one stacked with research reports and a chart, the other with a laptop and gears."
+  caption: "She knows the research and can build the tools, so she crosses the gap herself."
 ---
 
 Insight Engineers are people who really understand the world of business and market insights, and are AI-literate enough to build with it. They act as a bridge between that domain and technology. Think of the one-person product builders you're starting to see in tech, who can take an idea from start to finish on their own. Insight Engineers are the same thing, applied to market research and the wider knowledge economy.

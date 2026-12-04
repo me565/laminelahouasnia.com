@@ -6,9 +6,9 @@ pubDate: "2026-12-04"
 related: []
 visual:
   kind: image
-  src: ../../assets/writing/the-plausibility-trap.png
-  alt: "A neat, handsome little house sits on a mound of sand. From under one corner, a violet stream of sand has started to pour away."
-  caption: "A nicer house, built on the same sand."
+  src: ../../assets/glossary/plausibility-trap.png
+  alt: "A presentation easel shows a confident rising bar chart. It stands on a mound of sand, and under one leg the sand is sliding away in violet grains, so the easel has started to lean."
+  caption: "The chart looks great. The ground under it is already giving way."
 ---
 
 AI is incredibly good at sounding credible. The Plausibility Trap is what happens when that polish does the convincing. An answer has a professional, well-researched veneer on top, so it feels safe to act on, but underneath it's a house built on sand. Nothing solid is backing up the claims. The AI may have hallucinated, pulled the wrong data, mixed up definitions or stitched together sources that don't agree, and none of that shows on the surface.

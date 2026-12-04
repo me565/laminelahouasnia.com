@@ -6,9 +6,9 @@ pubDate: "2026-12-04"
 related: []
 visual:
   kind: image
-  src: ../../assets/writing/three-ai-predictions-2026.png
-  alt: "A woman sits back with a clipboard, watching as a giant violet mouse pointer moves a document into a folder on the desk in front of her."
-  caption: "The agent does the clicking. She checks the logic."
+  src: ../../assets/glossary/action-layer.png
+  alt: "A violet mechanical grabber reaches out of a laptop screen showing an online shop, and drops a trainer into a shopping basket on the table."
+  caption: "Prediction decides what to do next. The tools are the hands that do it."
 ---
 
 The action layer is the shift that really took hold at the end of 2025 and into 2026: AI that predicts the next action, as well as the next word. It's a widely used term in agent design rather than one of my own, but it's the clearest way I know to explain why agents suddenly became useful.

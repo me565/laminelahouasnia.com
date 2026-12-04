@@ -5,18 +5,10 @@ group: ideas-ive-named
 pubDate: "2026-12-04"
 related: []
 visual:
-  kind: flow
-  title: "How an authorised intruder gets in"
-  steps:
-    - label: "You give an agent your browser"
-      note: "With your saved logins and subscriptions"
-    - label: "It logs in as you"
-      note: "Paywalled sites and portals see a normal user"
-    - label: "It collects what you can see"
-      note: "Reports, data and articles, often overnight"
-    - label: "You get the briefing"
-      note: "Before you've woken up"
-  caveat: "Most publishers' terms assume a person is reading, so this puts you at odds with them."
+  kind: image
+  src: ../../assets/glossary/authorised-intruders.png
+  alt: "A townhouse with its front door firmly shut. A violet ladder leans against the wall up to an open upstairs window."
+  caption: "You let it in, but not through any door the owner built."
 ---
 
 Authorised intruders are AI agents that you let into places the site itself never approved. You authorise them, by handing over your browser or your login, but to the platform they're intruders.

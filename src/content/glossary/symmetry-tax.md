@@ -6,9 +6,9 @@ pubDate: "2026-12-04"
 related: []
 visual:
   kind: image
-  src: ../../assets/writing/the-symmetry-tax.png
-  alt: "A tray with three square compartments, each holding an identical white cube, sits on a table. Beside it, an irregular violet shape that fits none of the compartments tips over the table's edge."
-  caption: "Whatever doesn't fit the three neat slots falls off the table."
+  src: ../../assets/glossary/symmetry-tax.png
+  alt: "A three-legged stool with two solid wooden legs. The third leg is a crumpled tube of violet paper, buckling under the seat."
+  caption: "Two strong points, and a third made up to complete the set."
 ---
 
 AI has been trained to produce answers in a certain shape. Through reinforcement learning from human feedback, models were rewarded for outputs that people liked, and people have always liked information that lands on a neat beat. The most familiar version is three bullet points. I love the Rule of Three myself, for telling a story. But it's a poor way to make sure you've captured everything that matters about a topic.
