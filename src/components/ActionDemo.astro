@@ -1,0 +1,248 @@
+---
+// Interactive: the action layer as a brain (predicting the next step) plus hands (tools).
+// Readers flip between next-word and next-action prediction for the same Nike example,
+// then switch tools on and off. A step whose tool is off greys out: the AI knows what to
+// do next but can't do it. Odds and steps are illustrative. No AI calls are made.
+//
+// Framed as a generic chat app (no real product's names, logos or colours), like
+// TemperatureDemo: violet (--accent) is the prediction, teal (--accent-2) the tools.
+const words = [
+  ['sportswear', 44], ['trainers', 27], ['the swoosh', 15], ['“Just Do It”', 9], ['football kits', 5],
+] as const;
+const tools = [
+  { id: 'browser', name: 'Web browser' },
+  { id: 'email', name: 'Email' },
+  { id: 'calendar', name: 'Calendar' },
+] as const;
+const steps = [
+  { text: 'Search shops in Singapore that sell Nike running shoes', tool: 'browser' },
+  { text: 'Compare prices across the shops it finds', tool: 'browser' },
+  { text: 'Check your inbox for a discount code', tool: 'email' },
+  { text: 'Find a day you’re home for the delivery', tool: 'calendar' },
+  { text: 'Put the cheapest pair in the basket and pick that day', tool: 'browser' },
+] as const;
+const toolName = Object.fromEntries(tools.map((t) => [t.id, t.name]));
+const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256';
+---
+
+<figure class="demo act" aria-label="Interactive demo: the action layer, prediction plus tools">
+  <div class="app">
+    <div class="bar">
+      <span class="who"><svg viewBox="50 130 400 260" aria-hidden="true"><path d={mark} /><circle cx="410" cy="256" r="36" /></svg>Assistant</span>
+      <div class="mode" role="group" aria-label="What the AI predicts">
+        <button type="button" data-mode="word" aria-pressed="false">Next word</button>
+        <button type="button" data-mode="action" aria-pressed="true">Next action</button>
+      </div>
+    </div>
+
+    <div class="tools" role="group" aria-label="Tools the AI can use">
+      <span class="tools-label">Tools</span>
+      {tools.map((t) => (
+        <label class="tool">
+          <input type="checkbox" value={t.id} checked />
+          <span>{t.name}</span>
+        </label>
+      ))}
+    </div>
+
+    <div class="thread">
+      <p class="msg user" data-for="word" hidden>Finish this: “Nike is famous for ___”</p>
+      <p class="msg user" data-for="action">I want a new pair of Nike running shoes.</p>
+
+      <div class="reply">
+        <span class="avatar" aria-hidden="true"><svg viewBox="50 130 400 260"><path d={mark} /><circle cx="410" cy="256" r="36" /></svg></span>
+
+        <div class="body" data-for="word" hidden>
+          <p class="head">Next-word odds</p>
+          <ul class="bars">
+            {words.map(([w, p]) => (
+              <li>
+                <span class="word">{w}</span>
+                <span class="track"><span class="fill" style={`width:${p * 2}%`}></span></span>
+                <span class="pct">{p}%</span>
+              </li>
+            ))}
+          </ul>
+          <p class="aside">Predicting words needs no tools. It only ever produces text.</p>
+        </div>
+
+        <div class="body" data-for="action">
+          <p class="head">Next actions it predicts</p>
+          <ol class="steps">
+            {steps.map((s, i) => (
+              <li data-tool={s.tool}>
+                <span class="n">{i + 1}</span>
+                <span class="what">{s.text}</span>
+                <span class="needs">{toolName[s.tool]}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="note">Odds and steps simplified for illustration.</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('figure.act').forEach((fig) => {
+    const modeBtns = [...fig.querySelectorAll<HTMLButtonElement>('.mode button')];
+    const boxes = [...fig.querySelectorAll<HTMLInputElement>('.tools input')];
+    const steps = [...fig.querySelectorAll<HTMLElement>('.steps li')];
+    const status = fig.querySelector<HTMLElement>('.status')!;
+    let mode = 'action';
+
+    const draw = () => {
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      fig.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = el.dataset.for !== mode; });
+      fig.classList.toggle('words', mode === 'word');
+      boxes.forEach((b) => { b.disabled = mode === 'word'; });
+
+      const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
+      let can = 0;
+      steps.forEach((li) => {
+        const ok = on.has(li.dataset.tool!);
+        li.classList.toggle('blocked', !ok);
+        li.querySelector('.needs')!.setAttribute('title', ok ? '' : 'Tool switched off');
+        if (ok) can++;
+      });
+      status.textContent =
+        can === steps.length ? 'It can do every step: shoes in the basket.'
+        : can === 0 ? 'It knows every step, and can do none of them. All brain, no hands.'
+        : `It can do ${can} of ${steps.length} steps. The greyed ones it knows how to plan, but has no tool for.`;
+      status.classList.toggle('short', can < steps.length);
+    };
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode!; draw(); }));
+    boxes.forEach((b) => b.addEventListener('change', draw));
+    draw();
+  });
+</script>
+
+<style>
+  .act {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  svg { display: block; }
+  .who svg, .avatar svg { fill: currentColor; }
+  .who svg path, .avatar svg path { fill: none; stroke: currentColor; stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .who { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+  .who svg { width: 1.4rem; color: var(--accent); }
+
+  .mode { display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; padding: 2px; }
+  .mode button {
+    border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); padding: 0.35rem 0.8rem; border-radius: 999px;
+  }
+  .mode button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tools {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    transition: opacity 0.2s;
+  }
+  .words .tools { opacity: 0.4; }
+  .tools-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-2); margin-right: 0.2rem; }
+  .tool { position: relative; cursor: pointer; }
+  .tool input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .tool input:disabled { cursor: default; }
+  .tool span {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.3rem 0.7rem; border-radius: 999px;
+    border: 1px solid var(--accent-2);
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--accent-2); background: none;
+  }
+  .tool span::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1.5px solid currentColor; }
+  .tool input:checked + span { background: var(--accent-2); color: var(--paper-raised); }
+  .tool input:checked + span::before { background: currentColor; }
+  .tool input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  .thread { padding: 1rem 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .msg.user {
+    align-self: flex-end; max-width: 85%; margin: 0;
+    padding: 0.6rem 0.9rem;
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 18px 18px 4px 18px;
+    font-family: var(--serif); font-size: 1rem; line-height: 1.45; color: var(--ink);
+  }
+  .reply { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.6rem; align-items: start; }
+  .avatar {
+    width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper); border: 1px solid var(--rule); color: var(--accent);
+  }
+  .avatar svg { width: 1.2rem; }
+  .body { min-width: 0; }
+  .head { margin: 0.2rem 0 0.55rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  .bars li { display: grid; grid-template-columns: 7.2rem 1fr 2.4rem; align-items: center; gap: 0.55rem; font-size: 0.9rem; }
+  .word { color: var(--ink); }
+  .track { height: 0.6rem; background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .pct { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+  .aside { margin: 0.7rem 0 0; font-family: var(--serif); font-size: 0.92rem; color: var(--ink-soft); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .steps li {
+    display: grid; grid-template-columns: 1.4rem 1fr; column-gap: 0.6rem; row-gap: 0.15rem; align-items: baseline;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--paper-raised);
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .n {
+    grid-row: span 2;
+    font-size: 0.72rem; font-weight: 700; color: var(--accent);
+    border: 1px solid currentColor; border-radius: 999px;
+    width: 1.3rem; height: 1.3rem; display: grid; place-items: center;
+  }
+  .what { font-family: var(--serif); font-size: 0.97rem; color: var(--ink); line-height: 1.4; }
+  .needs { font-size: 0.76rem; font-weight: 600; color: var(--accent-2); }
+  .needs::before { content: 'Uses: '; font-weight: 400; color: var(--ink-faint); }
+  .steps li.blocked { border-left-color: var(--rule); background: var(--paper); }
+  .steps li.blocked .what { color: var(--ink-faint); }
+  .steps li.blocked .n { color: var(--ink-faint); }
+  .steps li.blocked .needs { color: var(--ink-faint); text-decoration: line-through; }
+  .steps li.blocked .needs::after { content: ' (off)'; text-decoration: none; display: inline-block; margin-left: 0.25rem; }
+
+  .status { margin: 0.75rem 0 0; font-family: var(--serif); font-size: 0.95rem; color: var(--ink); }
+  .status.short { color: var(--ink-soft); }
+
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (min-width: 560px) {
+    .bar, .tools { padding-inline: 1.25rem; }
+    .thread { padding: 1.25rem 1.5rem 1.4rem; }
+    .msg.user { max-width: 70%; }
+    .steps li { grid-template-columns: 1.4rem 1fr auto; }
+    .n { grid-row: auto; }
+    .needs { justify-self: end; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .tools, .steps li { transition: none; } }
+</style>
