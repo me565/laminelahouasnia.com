@@ -30,12 +30,14 @@ const data = JSON.stringify({
       <h1>Concept map</h1>
       <p class="standfirst">
         Everything I've written here, and how it connects, plus the ideas I haven't written about yet. Hover or tap an
-        idea to see its links, drag to rearrange, and click a name to read it.
+        idea to see its links, drag a shape to rearrange, and click a name to read it. Pinch or use the buttons to zoom, and drag the background to move around.
       </p>
     </header>
 
     <div class="frame">
+      <div class="stage">
       <svg id="map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of how the articles and glossary entries connect">
+        <g id="world">
         <g class="edges">
           {everyLink.map((l) => {
             const a = pos.get(l.a)!, b = pos.get(l.b)!;
@@ -71,7 +73,14 @@ const data = JSON.stringify({
             </g>
           );
         })}
+        </g>
       </svg>
+      <div class="zoom" role="group" aria-label="Zoom the map">
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-zoom="fit" aria-label="Show the whole map">Fit</button>
+      </div>
+      </div>
       <p class="why" id="map-why" aria-live="polite">Hover or tap an idea to see what it connects to.</p>
       <ul class="legend" aria-hidden="true">
         <li><span class="k-dot"></span>Glossary</li>
@@ -119,9 +128,10 @@ const data = JSON.stringify({
   </div>
 </Base>
 
-<script define:vars={{ data }}>
+<script define:vars={{ data, W, H }}>
   const { nodes, links, future } = JSON.parse(data);
   const svg = document.getElementById('map');
+  const world = document.getElementById('world');
   const why = document.getElementById('map-why');
   const rest = why.textContent;
   const pos = Object.fromEntries(nodes.map((n) => [n.id, n]));
@@ -152,8 +162,86 @@ const data = JSON.stringify({
     }
   }
 
+  // Pan and zoom: the SVG's viewBox matches its size on screen, and the whole map sits in one group
+  // moved by translate(tx ty) scale(k). One finger or the mouse on the background pans; two fingers pinch.
+  let k = 1, tx = 0, ty = 0, cw = 0, ch = 0, fitK = 1;
+  const apply = () => world.setAttribute('transform', `translate(${tx} ${ty}) scale(${k})`);
+  const clampK = (v) => Math.min(4, Math.max(fitK * 0.8, v));
+  function fit() { k = fitK; tx = (cw - W * k) / 2; ty = (ch - H * k) / 2; apply(); }
+  function zoomAt(nk, cx, cy) { nk = clampK(nk); tx = cx - (cx - tx) * (nk / k); ty = cy - (cy - ty) * (nk / k); k = nk; apply(); }
+  function size(first) {
+    const r = svg.getBoundingClientRect();
+    const [ow, oh] = [cw, ch];
+    cw = r.width; ch = r.height;
+    svg.setAttribute('viewBox', `0 0 ${cw} ${ch}`);
+    fitK = Math.min(cw / W, ch / H);
+    if (first) {
+      fit();
+      // On phones the whole map is too small to read, so start closer in, centred.
+      if (cw < 700) zoomAt(Math.max(fitK, 0.7), cw / 2, ch / 2);
+    } else { tx += (cw - ow) / 2; ty += (ch - oh) / 2; apply(); }
+  }
+  size(true);
+  new ResizeObserver(() => size(false)).observe(svg);
+  const local = (e) => { const r = svg.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const pointers = new Map();
+  let pan = null, pinch = null, panned = false;
+  svg.addEventListener('pointerdown', (e) => {
+    // Shapes are dragged; anything else (background or a name) can start a pan or pinch.
+    if (e.target.closest('.dot, .doc, .ghost')) return;
+    pointers.set(e.pointerId, local(e));
+    panned = false;
+    if (pointers.size === 1) pan = { ...local(e), tx, ty };
+    if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), k };
+      pan = null;
+    }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, local(e));
+    if (pinch && pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      zoomAt(pinch.k * (d / pinch.d), (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+      panned = true;
+      for (const id of pointers.keys()) if (!svg.hasPointerCapture(id)) svg.setPointerCapture(id);
+    } else if (pan) {
+      const p = local(e);
+      if (!panned && Math.abs(p.x - pan.x) + Math.abs(p.y - pan.y) <= 4) return;
+      // Capture only once it's really a pan, so a plain tap on a name still opens it.
+      if (!panned) { panned = true; svg.setPointerCapture(e.pointerId); }
+      tx = pan.tx + p.x - pan.x; ty = pan.ty + p.y - pan.y; apply();
+    }
+  });
+  const lift = (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 1) { const p = [...pointers.values()][0]; pan = { ...p, tx, ty }; }
+    if (pointers.size === 0) { if (!panned && e.target === svg) focus(null); pan = null; if (e.pointerType !== 'mouse') setTimeout(() => { panned = false; }, 50); }
+  };
+  svg.addEventListener('pointerup', lift);
+  // A pan that ends over a name shouldn't open it.
+  svg.addEventListener('click', (e) => { if (panned) { e.preventDefault(); e.stopPropagation(); panned = false; } }, true);
+  svg.addEventListener('pointercancel', lift);
+  // Trackpad pinch and Ctrl or Cmd plus the wheel zoom; a plain wheel still scrolls the page.
+  svg.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const p = local(e);
+    zoomAt(k * Math.exp(-e.deltaY * 0.01), p.x, p.y);
+  }, { passive: false });
+  for (const b of document.querySelectorAll('.zoom button')) {
+    b.addEventListener('click', () => {
+      if (b.dataset.zoom === 'fit') return fit();
+      zoomAt(k * (b.dataset.zoom === 'in' ? 1.4 : 1 / 1.4), cw / 2, ch / 2);
+    });
+  }
+
   let drag = null, moved = false;
-  const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(world.getScreenCTM().inverse()); };
   for (const g of groups) {
     const shape = g.querySelector('.dot, .doc, .ghost');
     shape.addEventListener('pointerdown', (e) => { drag = g.dataset.id; moved = false; shape.setPointerCapture(e.pointerId); focus(drag); });
@@ -170,7 +258,6 @@ const data = JSON.stringify({
     target.addEventListener('focus', () => focus(g.dataset.id));
     target.addEventListener('blur', () => focus(null));
   }
-  svg.addEventListener('pointerdown', (e) => { if (e.target === svg) focus(null); });
 </script>
 
 <style>
@@ -184,9 +271,22 @@ const data = JSON.stringify({
     border-radius: 6px;
     padding: 1rem;
     font-family: var(--display);
-    overflow-x: auto;
   }
-  svg { display: block; width: 100%; min-width: 640px; height: auto; touch-action: pan-y; }
+  .stage { position: relative; overflow: hidden; border-radius: 4px; }
+  svg { display: block; width: 100%; aspect-ratio: 10 / 9; max-height: 80vh; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  svg:active { cursor: grabbing; }
+  .zoom { position: absolute; top: 0.5rem; right: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .zoom button {
+    min-width: 2.5rem; height: 2.5rem; padding: 0 0.5rem;
+    font: 600 1.1rem/1 var(--display); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer;
+  }
+  .zoom button[data-zoom='fit'] { font-size: 0.8rem; }
+  .zoom button:hover, .zoom button:focus-visible { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 700px) {
+    .frame { padding: 0.5rem; }
+    svg { aspect-ratio: auto; height: 65vh; }
+  }
   .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, opacity 0.2s; }
   .dot { fill: var(--accent); cursor: grab; }
   .doc { fill: var(--paper-raised); stroke: var(--accent); stroke-width: 2.5; cursor: grab; }
