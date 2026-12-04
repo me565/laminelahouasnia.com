@@ -98,11 +98,11 @@ const jsonLd = JSON.stringify({
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="brand" href={url('/')} aria-current={current === 'home' ? 'page' : undefined}><svg class="mark" viewBox="50 130 400 260" aria-hidden="true" focusable="false"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>Lamine Lahouasnia</a>
+        <a class="brand" href={url('/')} aria-current={current === 'home' ? 'page' : undefined}><svg class="mark" viewBox="50 130 400 260" aria-hidden="true" focusable="false"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg><span class="brand-text">Lamine Lahouasnia<span class="tagline">Gen AI in market research</span></span></a>
         <nav aria-label="Main">
           <a href={url('/writing/')} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
           <a href={url('/glossary/')} aria-current={current === 'glossary' ? 'page' : undefined}>Glossary</a>
-          <a href={url('/map/')} aria-current={current === 'map' ? 'page' : undefined}>Map</a>
+          <a href={url('/map/')} aria-current={current === 'map' ? 'page' : undefined}>Concept map</a>
           <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
         <div class="tools">
@@ -144,6 +144,32 @@ const jsonLd = JSON.stringify({
     </footer>
   </body>
 <script>
+  // Header: hides while reading down the page, comes back on any scroll up (his pick, Dec 2026).
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  let lastY = window.scrollY;
+  let ticking = false;
+  const setOffset = (shown: boolean) =>
+    document.documentElement.style.setProperty('--header-offset', shown ? `${header.offsetHeight}px` : '0px');
+  const onScroll = () => {
+    const y = Math.max(window.scrollY, 0);
+    const delta = y - lastY;
+    if (y < header.offsetHeight) {
+      header.classList.remove('is-hidden');
+    } else if (delta > 4) {
+      header.classList.add('is-hidden');
+    } else if (delta < -4) {
+      header.classList.remove('is-hidden');
+    }
+    if (Math.abs(delta) > 4 || y < header.offsetHeight) lastY = y;
+    setOffset(!header.classList.contains('is-hidden'));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  header.addEventListener('focusin', () => { header.classList.remove('is-hidden'); setOffset(true); });
+  setOffset(true);
+
   // Theme toggle
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle')!;
@@ -242,6 +268,22 @@ const jsonLd = JSON.stringify({
 <style>
   .site-header {
     font-family: var(--display);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    transition: transform 0.25s ease;
+  }
+  .site-header.is-hidden { transform: translateY(-100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header { transition: none; }
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .tagline {
+    font-weight: 400;
+    font-size: 0.78em;
+    letter-spacing: 0;
+    color: var(--ink-faint);
   }
   .bar {
     display: flex;
@@ -269,9 +311,9 @@ const jsonLd = JSON.stringify({
   }
   @media (max-width: 480px) {
     .bar { gap: 0.4rem 0.6rem; flex-wrap: wrap; }
-    .brand { flex-basis: 100%; }
-    nav { margin-left: 0; }
-    .tools { margin-left: auto; }
+    /* Name and icons share the top row; the menu gets its own row below. */
+    .tools { margin-left: auto; order: 2; }
+    nav { margin-left: 0; order: 3; flex-basis: 100%; }
   }
   @media (max-width: 380px) {
     .brand { font-size: 0.9rem; }

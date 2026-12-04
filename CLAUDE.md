@@ -86,7 +86,7 @@ The list is sorted A to Z automatically. Share images (`/og/glossary-<slug>.png`
 
 ## Knowledge graph
 
-Every article and glossary entry shows a "Connected ideas" panel at the bottom (`src/components/ConnectedIdeas.astro`), and `/map/` shows the whole site as one map (in the header menu). Both are drawn at build time from one file, `src/data/connections.json`. Lamine wants this fully hands-off (Dec 2026): working out the links is part of every publish, with no review step, so Claude does it every time without asking.
+Every article and glossary entry shows a "Connected ideas" panel at the bottom (`src/components/ConnectedIdeas.astro`), and `/map/` shows the whole site as one map ("Concept map" in the header menu). Both are drawn at build time from one file, `src/data/connections.json`. Lamine wants this fully hands-off (Dec 2026): working out the links is part of every publish, with no review step, so Claude does it every time without asking.
 
 What's automatic and what isn't: the drawing is fully automatic (every build redraws the panel and map from the published pages, so it can't drift from the site's design). Working out links is Claude's job at each publish, and the build guarantees it happens: a new, rewritten or deleted piece can't go live until `connections.json` has caught up.
 
@@ -111,6 +111,8 @@ Every page needs at least two ways in: links from two or more other pages (heade
 
 ## Header
 
+- Nav (his picks, 4 Dec 2026): Writing, Glossary, Concept map (was "Map"; the page title matches), About. A tagline, "Gen AI in market research", sits under his name so the labels can stay short. Side pages that aren't about AI (Who I learn from, Who really said it) stay in the footer under their current names; Who I learn from is also linked from About.
+- The header hides while reading down a page and slides back on any scroll up (`.is-hidden`, script in `Base.astro`). It sets `--header-offset` so the sticky Connected ideas panel clears it. On phones, the name and the search/theme icons share the top row and the menu sits below.
 - Logo mark (Dec 2026, his pick): noise that settles into one clean line ending in a dot. Inline SVG in `Base.astro`, drawn in `--accent` so it follows light/dark. Favicon `public/favicon.svg` (violet mark on `--night`), plus `favicon-32.png` and `apple-touch-icon.png` rendered from it; re-render both if the favicon changes.
 - Search box (header icon, `/` or Ctrl/Cmd+K) reads `/search.json`, built from every published article and glossary entry by `src/pages/search.json.ts`. New content is picked up on build.
 
