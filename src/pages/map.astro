@@ -11,7 +11,9 @@ const everyLink = [...links, ...futureLinks];
 const W = 1000, H = 900;
 const pos = layout(everyNode, everyLink, W, H);
 const degree = (id: string) => everyLink.filter((l) => l.a === id || l.b === id).length;
-const mentions = (id: string) => futureLinks.filter((l) => l.b === id).map((l) => nodes.find((n) => n.id === l.a)!);
+const mentions = (id: string) => futureLinks.filter((l) => l.b === id && !l.a.startsWith('future/')).map((l) => nodes.find((n) => n.id === l.a)!);
+// Other not-yet-written topics this one is linked to.
+const related = (id: string) => futureLinks.filter((l) => l.a.startsWith('future/') && (l.a === id || l.b === id)).map((l) => future.find((f) => f.id === (l.a === id ? l.b : l.a))!);
 const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id).length || a.label.localeCompare(b.label));
 const data = JSON.stringify({
   nodes: everyNode.map((n) => ({ id: n.id, ...pos.get(n.id)! })),
@@ -120,6 +122,7 @@ const data = JSON.stringify({
               {from.length > 0 ? <>, discussed in{' '}
                 {from.map((n, i) => <>{i > 0 && (i === from.length - 1 ? ' and ' : ', ')}<a href={n.href}>{n.label}</a></>)}
               </> : <>, on my list to write about</>}
+              {related(f.id).length > 0 && <>; linked to {related(f.id).map((r, i) => <>{i > 0 && (i === related(f.id).length - 1 ? ' and ' : ', ')}{r.label}</>)}</>}
             </li>
           );
         })}
@@ -148,7 +151,8 @@ const data = JSON.stringify({
     if (!id) { why.textContent = rest; return; }
     const count = near.size - 1;
     if (future.includes(id)) {
-      why.textContent = count ? `Not written yet. Discussed in ${count} ${count === 1 ? 'piece' : 'pieces'} so far.` : 'Not written yet. On my list to write about.';
+      const pages = [...near].filter((n) => n !== id && !future.includes(n)).length;
+      why.textContent = pages ? `Not written yet. Discussed in ${pages} ${pages === 1 ? 'piece' : 'pieces'} so far.` : 'Not written yet. On my list to write about.';
       return;
     }
     why.textContent = count ? `Connects to ${count} other ${count === 1 ? 'idea' : 'ideas'}. Click its name to read it.` : rest;

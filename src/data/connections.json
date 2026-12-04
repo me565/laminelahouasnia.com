@@ -533,6 +533,226 @@
       "a": "glossary/memory",
       "b": "future/context-engineering",
       "why": "Choosing what the AI carries into each chat"
+    },
+    {
+      "a": "writing/crisis-of-consistency",
+      "b": "future/model-drift",
+      "why": "Same question, different answer after an update"
+    },
+    {
+      "a": "glossary/slot-machine-effect",
+      "b": "future/model-drift",
+      "why": "Rerun known questions to catch drift"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/model-drift",
+      "why": "Sampling the output to catch drift"
+    },
+    {
+      "a": "future/golden-sets",
+      "b": "future/model-drift",
+      "why": "A fixed benchmark is how you spot drift"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "future/knowledge-cutoff",
+      "why": "Reaching past what the model was trained on"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "future/embeddings",
+      "why": "How it finds passages with a similar meaning"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/embeddings",
+      "why": "Vector search behind retrieval"
+    },
+    {
+      "a": "writing/neither-artificial-nor-intelligent",
+      "b": "future/reasoning-models",
+      "why": "Models that imitate reasoning"
+    },
+    {
+      "a": "writing/the-plausibility-trap",
+      "b": "future/reasoning-models",
+      "why": "Better reasoning made the errors subtler"
+    },
+    {
+      "a": "writing/three-ai-predictions-2026",
+      "b": "future/reasoning-models",
+      "why": "From the brain to the hand"
+    },
+    {
+      "a": "future/deep-research",
+      "b": "future/reasoning-models",
+      "why": "Both made wrong answers harder to spot"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "future/grounding",
+      "why": "Tying answers to a real source"
+    },
+    {
+      "a": "glossary/hallucination",
+      "b": "future/grounding",
+      "why": "The main defence against made-up answers"
+    },
+    {
+      "a": "glossary/plausibility-trap",
+      "b": "future/grounding",
+      "why": "Grounding helps, but the trap remains"
+    },
+    {
+      "a": "writing/insight-engineers",
+      "b": "future/grounding",
+      "why": "Answers from your own sources are safer"
+    },
+    {
+      "a": "future/text-to-sql",
+      "b": "future/grounding",
+      "why": "Grounding numbers in the database itself"
+    },
+    {
+      "a": "glossary/rag",
+      "b": "future/text-to-sql",
+      "why": "Words from search, numbers from a query"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/text-to-sql",
+      "why": "Plain English straight to a database query"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "future/skills",
+      "why": "Codifying expertise as reusable skills"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/skills",
+      "why": "Part of the tooling that lets AI act"
+    },
+    {
+      "a": "glossary/vibe-check",
+      "b": "future/skills",
+      "why": "How a new skill usually gets tested"
+    },
+    {
+      "a": "future/progressive-disclosure",
+      "b": "future/skills",
+      "why": "Loaded only when a task needs them"
+    },
+    {
+      "a": "future/prompts",
+      "b": "future/skills",
+      "why": "A skill is built from prompts"
+    },
+    {
+      "a": "future/plugins",
+      "b": "future/skills",
+      "why": "Plugins bundle skills and tools"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/plugins",
+      "why": "The tools that give AI hands"
+    },
+    {
+      "a": "future/mcp",
+      "b": "future/plugins",
+      "why": "How plugins connect AI to other apps"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "future/prompts",
+      "why": "Hidden instructions posing as a prompt"
+    },
+    {
+      "a": "writing/crisis-of-consistency",
+      "b": "future/prompts",
+      "why": "A prompt that worked in February may not now"
+    },
+    {
+      "a": "glossary/vibe-check",
+      "b": "future/prompts",
+      "why": "Testing a prompt by eye"
+    },
+    {
+      "a": "future/context-engineering",
+      "b": "future/prompts",
+      "why": "Beyond the prompt to everything the AI sees"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "future/frontier-models",
+      "why": "Frontier outputs are more grounded now"
+    },
+    {
+      "a": "future/open-and-closed-models",
+      "b": "future/frontier-models",
+      "why": "Who holds the leading models, and how open"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/ai-workflows",
+      "why": "Fixed steps versus the AI choosing"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/ai-workflows",
+      "why": "Who decides the next action"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/ai-workflows",
+      "why": "When a planned route beats an agent"
+    },
+    {
+      "a": "writing/economics-of-agentic-ai",
+      "b": "future/multimodal",
+      "why": "A vision model reading a dashboard"
+    },
+    {
+      "a": "future/agentic-engineering",
+      "b": "future/vibe-coding",
+      "why": "The disciplined version of the same thing"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/agentic-engineering",
+      "why": "Designing loops for coding agents"
+    },
+    {
+      "a": "writing/reliability-gap-ai-knowledge-architect",
+      "b": "future/ai-governance",
+      "why": "Governed skills instead of clamping down"
+    },
+    {
+      "a": "future/shadow-ai",
+      "b": "future/ai-governance",
+      "why": "What happens when governance only says no"
+    },
+    {
+      "a": "future/tokens",
+      "b": "future/jagged-frontier",
+      "why": "Why exact word counts were hard"
+    },
+    {
+      "a": "future/ai-path-to-purchase",
+      "b": "future/geo",
+      "why": "GEO is one part of the wider path"
+    },
+    {
+      "a": "glossary/action-layer",
+      "b": "future/ai-path-to-purchase",
+      "why": "AI putting the product in the basket"
+    },
+    {
+      "a": "future/synthetic-data",
+      "b": "future/digital-twins",
+      "why": "A model of one customer or market"
     }
   ],
   "future": [
@@ -544,7 +764,7 @@
     {
       "id": "future/synthetic-data",
       "label": "Synthetic data",
-      "source": "mentioned"
+      "source": "named"
     },
     {
       "id": "future/tokens",
@@ -674,6 +894,101 @@
     {
       "id": "future/progressive-disclosure",
       "label": "Progressive disclosure",
+      "source": "named"
+    },
+    {
+      "id": "future/model-drift",
+      "label": "Model drift",
+      "source": "named"
+    },
+    {
+      "id": "future/knowledge-cutoff",
+      "label": "Knowledge cutoff",
+      "source": "named"
+    },
+    {
+      "id": "future/embeddings",
+      "label": "Embeddings",
+      "source": "named"
+    },
+    {
+      "id": "future/reasoning-models",
+      "label": "Reasoning models",
+      "source": "named"
+    },
+    {
+      "id": "future/grounding",
+      "label": "Grounding",
+      "source": "named"
+    },
+    {
+      "id": "future/skills",
+      "label": "Skills",
+      "source": "named"
+    },
+    {
+      "id": "future/plugins",
+      "label": "Plugins",
+      "source": "named"
+    },
+    {
+      "id": "future/prompts",
+      "label": "Prompts",
+      "source": "named"
+    },
+    {
+      "id": "future/open-and-closed-models",
+      "label": "Open versus closed models",
+      "source": "named"
+    },
+    {
+      "id": "future/frontier-models",
+      "label": "Frontier models",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-workflows",
+      "label": "AI workflows",
+      "source": "named"
+    },
+    {
+      "id": "future/multimodal",
+      "label": "Multimodal AI",
+      "source": "named"
+    },
+    {
+      "id": "future/vibe-coding",
+      "label": "Vibe coding",
+      "source": "named"
+    },
+    {
+      "id": "future/agentic-engineering",
+      "label": "Agentic engineering",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-governance",
+      "label": "AI governance",
+      "source": "named"
+    },
+    {
+      "id": "future/jagged-frontier",
+      "label": "The jagged frontier",
+      "source": "named"
+    },
+    {
+      "id": "future/geo",
+      "label": "Generative engine optimisation",
+      "source": "named"
+    },
+    {
+      "id": "future/ai-path-to-purchase",
+      "label": "AI path to purchase",
+      "source": "named"
+    },
+    {
+      "id": "future/digital-twins",
+      "label": "Digital twins",
       "source": "named"
     }
   ]

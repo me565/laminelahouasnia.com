@@ -87,12 +87,13 @@ export async function getGraph() {
   // Links to drafts or removed pieces are skipped quietly; links to ids that never existed are errors.
   const allIds = new Set(Object.keys(reviewed));
   const links: GraphLink[] = []; // between real pages: shown in the panel and on the map
-  const futureLinks: GraphLink[] = []; // from a real page to a future topic: map only
+  const futureLinks: GraphLink[] = []; // from a real page or another future topic to a future topic: map only
   for (const l of connections.links as GraphLink[]) {
     for (const id of [l.a, l.b]) if (!allIds.has(id) && !byId.has(id) && !futureIds.has(id)) problems.push(`Link points to unknown piece ${id}.`);
-    if (futureIds.has(l.a)) problems.push(`Put the future topic second in the link ${l.a} - ${l.b}.`);
+    if (futureIds.has(l.a) && byId.has(l.b)) problems.push(`Put the future topic second in the link ${l.a} - ${l.b}.`);
     if (byId.has(l.a) && byId.has(l.b)) links.push(l);
-    else if (byId.has(l.a) && futureIds.has(l.b)) futureLinks.push(l);
+    // A page to a future topic, or two future topics to each other: map only.
+    else if ((byId.has(l.a) || futureIds.has(l.a)) && futureIds.has(l.b)) futureLinks.push(l);
   }
   for (const n of nodes) {
     const count = links.filter((l) => l.a === n.id || l.b === n.id).length;
