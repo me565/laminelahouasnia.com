@@ -1,0 +1,262 @@
+---
+// Interactive: a skill as a recipe (his analogy, 5 Dec 2026). An order comes in; the kitchen finds the
+// recipe, which lists the ingredients (files and templates), where to get them (connectors), the
+// equipment and settings (tools and settings) and the method (the instructions). Then the dish is
+// cooked ten times, from memory (a prompt) or from the recipe (a skill). From the recipe every step
+// is followed, but only once the recipe has been found: an order that names the dish always finds
+// it; a customer describing it is matched on the menu description and now and then missed
+// (not deterministic). A hook, the head chef checking every plate at the pass, runs every time.
+// Violet (--accent) is the recipe and the work; teal (--accent-2) how the order comes in and the hook.
+// Odds are illustrative.
+const dishes = [
+  {
+    id: 'brulee',
+    name: 'Crème brûlée',
+    menu: 'Set vanilla custard with a burnt sugar top',
+    asked: 'The vanilla pudding with the crackly sugar on top?',
+    ingredients: 'Double cream, vanilla pods, egg yolks, caster sugar',
+    where: 'Eggs and sugar from the pantry. Cream and vanilla from the supplier.',
+    kit: 'Ramekins, roasting tin, blowtorch. Oven at 150°C for 35 minutes, then chilled for 4 hours.',
+    steps: ['Infuse the cream with vanilla', 'Whisk the yolks and sugar', 'Bake in a water bath', 'Chill until set', 'Torch the sugar top'],
+    short: ['Infuse', 'Whisk', 'Bake', 'Chill', 'Torch'],
+  },
+  {
+    id: 'risotto',
+    name: 'Mushroom risotto',
+    menu: 'Creamy arborio rice with mushrooms and parmesan',
+    asked: 'Something creamy with rice and mushrooms?',
+    ingredients: 'Arborio rice, mushrooms, onion, white wine, stock, butter, parmesan',
+    where: 'Rice and wine from the pantry. Mushrooms and parmesan from the supplier.',
+    kit: 'Wide pan, ladle, stock pot. Medium heat for about 18 minutes, then rested for 2.',
+    steps: ['Soften the onion', 'Toast the rice', 'Add hot stock a ladle at a time', 'Stir in the mushrooms', 'Finish with butter and parmesan'],
+    short: ['Onion', 'Toast', 'Stock', 'Mushrooms', 'Finish'],
+  },
+  {
+    id: 'padthai',
+    name: 'Pad thai',
+    menu: 'Stir-fried rice noodles with prawns, egg and peanuts',
+    asked: 'The noodles with prawns and crushed peanuts?',
+    ingredients: 'Rice noodles, prawns, eggs, tamarind, fish sauce, palm sugar, peanuts, lime',
+    where: 'Noodles and sauces from the pantry. Prawns and limes from the supplier.',
+    kit: 'Wok and tongs. Very high heat, about 5 minutes in the wok.',
+    steps: ['Soak the noodles', 'Mix the sauce', 'Fry the prawns and egg', 'Toss in noodles and sauce', 'Top with peanuts and lime'],
+    short: ['Soak', 'Sauce', 'Fry', 'Toss', 'Top'],
+  },
+];
+---
+
+<figure class="demo skl" aria-label="Interactive demo: a skill as a recipe" data-dishes={JSON.stringify(dishes)}>
+  <div class="app">
+    <div class="bar">
+      <label class="order"><span>Order in</span>
+        <select aria-label="Which dish was ordered">
+          {dishes.map((d) => <option value={d.id}>{d.name}</option>)}
+        </select>
+      </label>
+      <div class="how" role="group" aria-label="How the order comes in">
+        <button type="button" data-how="name" aria-pressed="false">Names the dish</button>
+        <button type="button" data-how="describe" aria-pressed="true">Describes it</button>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <p class="msg user"></p>
+      <p class="matched"></p>
+    </div>
+
+    <div class="recipe" aria-live="polite">
+      <p class="r-title"><span class="r-name"></span><span class="r-tag">The skill</span></p>
+      <dl>
+        <div><dt>Ingredients <span class="maps">files and templates</span></dt><dd class="r-ing"></dd></div>
+        <div><dt>Where to get them <span class="maps">connectors</span></dt><dd class="r-where"></dd></div>
+        <div><dt>Equipment and settings <span class="maps">tools and settings</span></dt><dd class="r-kit"></dd></div>
+        <div><dt>Method <span class="maps">the instructions</span></dt><dd><ol class="r-steps"></ol></dd></div>
+      </dl>
+    </div>
+
+    <div class="cook">
+      <div class="cook-head">
+        <div class="mode" role="group" aria-label="How the dish is cooked">
+          <button type="button" data-mode="memory" aria-pressed="false">From memory</button>
+          <button type="button" data-mode="recipe" aria-pressed="true">From the recipe</button>
+        </div>
+        <label class="hook"><input type="checkbox" /><span>Head chef checks every plate</span></label>
+      </div>
+      <div class="runs-head">
+        <span class="head">Cooked ten times</span>
+        <button type="button" class="again">Cook again</button>
+      </div>
+      <p class="legend"></p>
+      <ol class="runs"></ol>
+      <p class="status"></p>
+    </div>
+  </div>
+  <figcaption class="note">Cooking from memory is a prompt; from the recipe is a skill; the head chef at the pass is a hook. Odds simplified for illustration.</figcaption>
+</figure>
+
+<script>
+  type Dish = { id: string; name: string; menu: string; asked: string; ingredients: string; where: string; kit: string; steps: string[]; short: string[] };
+  document.querySelectorAll<HTMLElement>('figure.skl').forEach((fig) => {
+    const DISHES: Dish[] = JSON.parse(fig.dataset.dishes!);
+    const $ = <T extends HTMLElement>(s: string) => fig.querySelector<T>(s)!;
+    const select = $<HTMLSelectElement>('select');
+    const hookBox = $<HTMLInputElement>('.hook input');
+    let how = 'describe', mode = 'recipe';
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+    const press = (sel: string, attr: string, val: string) =>
+      fig.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+
+    function cook() {
+      const d = DISHES.find((x) => x.id === select.value)!;
+      press('.how button', 'how', how);
+      press('.mode button', 'mode', mode);
+      fig.classList.toggle('memory', mode === 'memory');
+
+      $('.msg.user').textContent = how === 'name' ? `One ${d.name.toLowerCase()}, please.` : d.asked;
+      $('.matched').textContent = how === 'name'
+        ? 'Named on the order, so the kitchen goes straight to the recipe.'
+        : `Matched against the menu: “${d.menu}”.`;
+      $('.r-name').textContent = d.name;
+      $('.r-ing').textContent = d.ingredients;
+      $('.r-where').textContent = d.where;
+      $('.r-kit').textContent = d.kit;
+      $('.r-steps').innerHTML = d.steps.map((s) => `<li>${esc(s)}</li>`).join('');
+
+      const labels = [...d.short, 'Checked'];
+      const CHECK = labels.length - 1;
+      $('.legend').innerHTML = labels.map((s, i) => `<span><span class="k">${i + 1}</span>${esc(s)}</span>`).join('');
+
+      const hook = hookBox.checked;
+      let full = 0, missed = 0, checks = 0;
+      const rows: string[] = [];
+      for (let i = 0; i < 10; i++) {
+        // From the recipe only helps once the recipe has been found. Named orders always find it.
+        const found = mode === 'recipe' && (how === 'name' || Math.random() < 0.85);
+        if (mode === 'recipe' && !found) missed++;
+        const done = labels.map((_, s) => (s === CHECK && hook) || Math.random() < (found ? 0.98 : 0.6));
+        if (done[CHECK]) checks++;
+        const all = done.every(Boolean);
+        if (all) full++;
+        const note = mode === 'recipe' && !found ? 'Recipe not found' : all ? 'Spot on' : `${done.filter(Boolean).length} of ${labels.length} steps`;
+        rows.push(`<li class="${all ? 'ok' : ''}"><span class="n">${i + 1}</span><span class="dots">${done
+          .map((x, s) => `<span class="dot${x ? ' on' : ''}${s === CHECK && hook ? ' hooked' : ''}" title="${esc(labels[s])}${x ? '' : ' (skipped)'}"></span>`)
+          .join('')}</span><span class="verdict">${note}</span></li>`);
+      }
+      $('.runs').innerHTML = rows.join('');
+
+      let msg = `${full} of 10 plates came out spot on.`;
+      if (mode === 'memory') msg += ' From memory, a step gets missed somewhere almost every time.';
+      else if (missed) msg += ` The recipe wasn't found ${missed === 1 ? 'once' : missed === 2 ? 'twice' : `${missed} times`}, so those plates were cooked from memory. An order that names the dish always finds it.`;
+      else msg += how === 'name' ? ' Named on the order, the recipe is found every time.' : ' Every description was matched this time. Cook again and that can change.';
+      msg += hook ? ' The head chef checked all 10 at the pass.' : checks === 10 ? ' All 10 happened to be checked before going out, but nothing made sure of it.' : ` Only ${checks} were checked before going out.`;
+      $('.status').textContent = msg;
+    }
+
+    select.addEventListener('change', cook);
+    fig.querySelectorAll<HTMLButtonElement>('.how button').forEach((b) => b.addEventListener('click', () => { how = b.dataset.how!; cook(); }));
+    fig.querySelectorAll<HTMLButtonElement>('.mode button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode!; cook(); }));
+    hookBox.addEventListener('change', cook);
+    $('.again').addEventListener('click', cook);
+    cook();
+  });
+</script>
+
+<style>
+  .skl {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper);
+  }
+  .order { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.85rem; color: var(--accent); }
+  .order select {
+    font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--ink);
+    padding: 0.35rem 0.6rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--paper-raised);
+  }
+  .how { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+  .how button, .mode button, .again {
+    border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 600; border-radius: 999px;
+  }
+  .how button { color: var(--accent-2); border: 1px solid var(--accent-2); padding: 0.25rem 0.65rem; }
+  .how button[aria-pressed='true'] { background: var(--accent-2); color: var(--paper-raised); }
+  button:focus-visible, select:focus-visible, .hook input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .ticket { padding: 0.9rem 0.9rem 0.2rem; }
+  .msg.user {
+    margin: 0 0 0.35rem auto; width: fit-content; max-width: 85%; padding: 0.6rem 0.9rem;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 18px 18px 4px 18px;
+    font-family: var(--serif); font-size: 1rem; line-height: 1.45; color: var(--ink);
+  }
+  .matched { margin: 0; text-align: right; font-size: 0.78rem; color: var(--accent-2); }
+
+  .recipe {
+    margin: 0.7rem 0.9rem 0.2rem; padding: 0.8rem 0.95rem; border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent); border-radius: 10px; background: var(--paper); transition: opacity 0.2s;
+  }
+  .memory .recipe { opacity: 0.35; }
+  .r-title { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; }
+  .r-name { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .r-tag { font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+  .recipe dl { margin: 0; display: grid; gap: 0.5rem; }
+  .recipe dt { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+  .maps { font-weight: 400; color: var(--ink-faint); margin-left: 0.3rem; }
+  .maps::before { content: 'in a skill: '; }
+  .recipe dd { margin: 0.1rem 0 0; font-family: var(--serif); font-size: 0.93rem; color: var(--ink); line-height: 1.45; }
+  .r-steps { margin: 0; padding-left: 1.2rem; }
+
+  .cook { padding: 0.9rem 0.9rem 1.1rem; }
+  .cook-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .mode { display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; padding: 2px; }
+  .mode button { color: var(--accent); padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+  .mode button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .hook { position: relative; cursor: pointer; }
+  .hook input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .hook span {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border-radius: 999px;
+    border: 1px solid var(--accent-2); font-size: 0.8rem; font-weight: 600; color: var(--accent-2);
+  }
+  .hook span::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1.5px solid currentColor; }
+  .hook input:checked + span { background: var(--accent-2); color: var(--paper-raised); }
+  .hook input:checked + span::before { background: currentColor; }
+
+  .runs-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .head { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+  .again { color: var(--accent); border: 1px solid var(--accent); padding: 0.25rem 0.7rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; margin: 0.5rem 0 0.6rem; font-size: 0.76rem; color: var(--ink-soft); }
+  .legend :global(.k) { font-weight: 700; color: var(--accent); margin-right: 0.25rem; }
+
+  .runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+  .runs :global(li) {
+    display: grid; grid-template-columns: 1.4rem auto 1fr; align-items: center; gap: 0.6rem;
+    padding: 0.3rem 0.55rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper);
+  }
+  .runs :global(li.ok) { background: var(--paper-raised); border-left: 3px solid var(--accent); }
+  .runs :global(.n) { font-size: 0.75rem; font-weight: 700; color: var(--ink-faint); text-align: right; }
+  .runs :global(.dots) { display: inline-flex; gap: 0.35rem; }
+  .runs :global(.dot) { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 1.5px dashed var(--ink-faint); }
+  .runs :global(.dot.on) { border: 1.5px solid var(--accent); background: var(--accent); }
+  .runs :global(.dot.hooked) { box-shadow: 0 0 0 2px var(--paper-raised), 0 0 0 3.5px var(--accent-2); }
+  .runs :global(.verdict) { font-family: var(--serif); font-size: 0.88rem; color: var(--ink-soft); }
+  .runs :global(li.ok .verdict) { color: var(--ink); }
+
+  .status { margin: 0.8rem 0 0; font-family: var(--serif); font-size: 0.95rem; color: var(--ink); line-height: 1.45; }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (min-width: 560px) {
+    .bar, .ticket, .cook { padding-inline: 1.25rem; }
+    .recipe { margin-inline: 1.25rem; }
+    .recipe dl { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; }
+    .runs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .recipe { transition: none; } }
+</style>

@@ -59,7 +59,8 @@
     "glossary/symmetry-tax": "a78284b5fdf3",
     "glossary/loop-engineering": "215a4c2a74b8",
     "glossary/memory": "e002634ee65b",
-    "glossary/progressive-disclosure": "8243e7420a6d"
+    "glossary/progressive-disclosure": "8243e7420a6d",
+    "glossary/skills": "e6ef27d42463"
   },
   "links": [
     {
@@ -354,11 +355,6 @@
     },
     {
       "a": "glossary/secret-cyborgs",
-      "b": "writing/reliability-gap-ai-knowledge-architect",
-      "why": "Why organisations struggle to capture AI's value"
-    },
-    {
-      "a": "glossary/secret-cyborgs",
       "b": "future/shadow-ai",
       "why": "AI work done on personal subscriptions"
     },
@@ -639,32 +635,27 @@
     },
     {
       "a": "writing/reliability-gap-ai-knowledge-architect",
-      "b": "future/skills",
+      "b": "glossary/skills",
       "why": "Codifying expertise as reusable skills"
     },
     {
       "a": "glossary/action-layer",
-      "b": "future/skills",
+      "b": "glossary/skills",
       "why": "Part of the tooling that lets AI act"
     },
     {
-      "a": "glossary/vibe-check",
-      "b": "future/skills",
-      "why": "How a new skill usually gets tested"
-    },
-    {
       "a": "glossary/progressive-disclosure",
-      "b": "future/skills",
+      "b": "glossary/skills",
       "why": "Loaded only when a task needs them"
     },
     {
-      "a": "future/prompt-engineering",
-      "b": "future/skills",
+      "a": "glossary/skills",
+      "b": "future/prompt-engineering",
       "why": "A skill is built from prompts"
     },
     {
-      "a": "future/plugins",
-      "b": "future/skills",
+      "a": "glossary/skills",
+      "b": "future/plugins",
       "why": "Plugins bundle skills and tools"
     },
     {
@@ -911,6 +902,21 @@
       "a": "glossary/progressive-disclosure",
       "b": "future/context-engineering",
       "why": "Deciding what goes into the context, and when"
+    },
+    {
+      "a": "glossary/skills",
+      "b": "glossary/slot-machine-effect",
+      "why": "Why a skill runs most of the time, not every time"
+    },
+    {
+      "a": "glossary/skills",
+      "b": "future/hooks",
+      "why": "For the steps that must run every single time"
+    },
+    {
+      "a": "glossary/skills",
+      "b": "future/mcp",
+      "why": "Skills reach tools through connectors"
     }
   ],
   "future": [
@@ -1107,12 +1113,6 @@
       "area": "how-ai-works"
     },
     {
-      "id": "future/skills",
-      "label": "Skills",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
       "id": "future/plugins",
       "label": "Plugins",
       "source": "named",
@@ -1273,6 +1273,12 @@
       "label": "Multiplayer AI",
       "source": "named",
       "area": "ai-at-work"
+    },
+    {
+      "id": "future/hooks",
+      "label": "Hooks",
+      "source": "mentioned",
+      "area": "how-ai-works"
     }
   ]
 }

@@ -1,0 +1,43 @@
+---
+term: "Skills"
+fullName: "AI skills"
+summary: "A written-down way of working that an AI follows from start to finish, the same way each time. Far more than a prompt, and it can kick in by itself when a task needs it."
+group: how-ai-works
+pubDate: "2026-12-05"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/skills.png
+  alt: "A violet recipe card above a row of the things it lists: a jug of cream, two eggs, a bowl of sugar, a vanilla pod and a kitchen blowtorch, followed by four identical crème brûlées."
+  caption: "The recipe says what goes in, what to use and in what order, so the fourth crème brûlée comes out like the first."
+draft: false
+---
+
+import GlossaryVisual from '../../components/GlossaryVisual.astro';
+import SkillDemo from '../../components/SkillDemo.astro';
+
+A skill is a written-down way of working that an AI can follow from start to finish. Simply put, it takes the AI from A to B in a prescribed manner, the same way every time, and completes a whole piece of work rather than one reply.
+
+It builds on a prompt. A prompt is a set of instructions in words, typed in for one job. A skill can hold far more: the instructions, plus templates and other files, steps that only load when they're needed (through [progressive disclosure](/glossary/progressive-disclosure/)), and links to the tools and connectors it needs to get the job done.
+
+I think of a skill as a recipe. It says which ingredients you need and where to find them, what equipment to use and at what settings, and the steps in order. Ask a cook for a crème brûlée from memory and they'll get close, but something usually gets missed. Hand them the recipe and it comes out right far more often, whoever is cooking. The format comes from Anthropic, which launched it as [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) in October 2025 and later opened it up as a [standard](https://agentskills.io/) that other AI tools now use.
+
+There are two ways to start one, a bit like a customer who either names the dish or describes it and leaves the kitchen to match it to the menu. You can call a skill by name and say "run this one". Or the AI picks it up by itself from the task: it keeps every skill's name and a one-line description of when to use it, and when a request matches, it loads the rest.
+
+<GlossaryVisual visual={{ kind: 'flow', title: 'How a skill runs', steps: [
+  { label: "It starts", note: "You call it by name, or the task matches its one-line description" },
+  { label: "It loads the instructions", note: "The full way of working, only now that it's needed" },
+  { label: "It pulls in what it needs", note: "Templates, files, tools and connectors" },
+  { label: "It works through the steps", note: "In the same order, with the same checks, every time" },
+  { label: "It hands over the result", note: "A finished piece of work, not just a reply" }
+], caveat: "It's followed most of the time, not every time. A step that must always happen needs a hook." }} />
+
+The pictures on this site come from one. My image skill holds my style and my likes and dislikes, which models to use through OpenRouter, the checks every picture has to pass before I see it, and what to fall back on when something fails. The illustration at the top of this page came out of it, and the words came out of another skill, built from an interview with me.
+
+Where skills fall short starts with the description. I covered it under progressive disclosure: too narrow and it's never picked up, too broad and it's picked for everything, or two skills end up fighting over the same job.
+
+The other limit is that a skill isn't deterministic. It gets found and followed most of the time, not every time, for the same reason AI answers vary from one go to the next (the [Slot Machine Effect](/glossary/slot-machine-effect/)). You can raise the odds by chaining skills, where the first one tells the AI to run the second, or by bundling them into a plugin so they come as a set. Both make a step almost certain. When something has to happen every single time, it needs a hook or a script, which the system runs on its own without the AI deciding, like a head chef who checks every plate at the pass.
+
+Try it below. Pick a dish and see what its recipe holds. Then choose whether the order <span class="ctl-2">names the dish</span> or describes it, cook it ten times <span class="ctl">from memory</span> and <span class="ctl">from the recipe</span>, and add the <span class="ctl-2">head chef's check</span>.
+
+<SkillDemo />
