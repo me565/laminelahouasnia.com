@@ -1,0 +1,248 @@
+---
+// Interactive: progressive disclosure. A generic chat app (no real product's names, logos or colours)
+// with a toolbox of connectors, skills and a memory note, each shown as its bite (name) and snack
+// (one-line description). Pick a request and only the matching items open up to their meal (full
+// detail); a meter shows how much went into the context. "Load everything" opens every meal up front.
+// A second control breaks the Email description in his three ways: vague, too narrow, two alike.
+// Teal (--accent-2) is the toolbox, violet (--accent) is what gets loaded. Token counts are illustrative.
+const SNACK = 40; // tokens for a name plus one-line description
+const items = [
+  { id: 'email', kind: 'Connector', name: 'Email', snack: 'Reads, searches and drafts emails', meal: 'How to search, read and draft, plus contact lookup', tokens: 2400 },
+  { id: 'email2', kind: 'Connector', name: 'Email (second account)', snack: 'Reads, searches and drafts emails', meal: 'How to search, read and draft, plus contact lookup', tokens: 2400, alikeOnly: true },
+  { id: 'calendar', kind: 'Connector', name: 'Calendar', snack: 'Checks and books time in your diary', meal: 'How to find free slots, book and move events', tokens: 1800 },
+  { id: 'bookings', kind: 'Connector', name: 'Restaurant bookings', snack: 'Finds and books tables at restaurants', meal: 'How to search venues, check times and confirm', tokens: 2000 },
+  { id: 'files', kind: 'Connector', name: 'Files', snack: 'Finds and opens documents in your drive', meal: 'How to search folders and read each file type', tokens: 2000 },
+  { id: 'slides', kind: 'Skill', name: 'Slides', snack: 'Turns notes into a slide deck', meal: 'Full instructions, 3 layout templates, 2 worked examples', tokens: 3500 },
+  { id: 'brand', kind: 'Skill', name: 'Brand guidelines', snack: 'Your colours, fonts and logo rules for anything you design', meal: 'Full rules, colour codes, logo files', tokens: 2800 },
+  { id: 'food', kind: 'Memory', name: 'Food preferences', snack: 'What you do and don’t eat', meal: 'The full note', tokens: 300 },
+];
+const requests = [
+  { id: 'email', text: 'Write an email to Dave' },
+  { id: 'table', text: 'Book a table for Friday' },
+  { id: 'slides', text: 'Turn these notes into slides' },
+];
+const variants = [
+  { id: 'clear', label: 'Clear' },
+  { id: 'vague', label: 'Too vague' },
+  { id: 'narrow', label: 'Too narrow' },
+  { id: 'alike', label: 'Two alike' },
+];
+const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256';
+const data = JSON.stringify({ items, SNACK });
+---
+
+<figure class="demo disc" aria-label="Interactive demo: progressive disclosure" data-demo={data}>
+  <div class="app">
+    <div class="bar">
+      <span class="who"><svg viewBox="50 130 400 260" aria-hidden="true"><path d={mark} /><circle cx="410" cy="256" r="36" /></svg>Assistant</span>
+      <div class="mode" role="group" aria-label="How the toolbox is loaded">
+        <button type="button" data-mode="progressive" aria-pressed="true">Progressive</button>
+        <button type="button" data-mode="all" aria-pressed="false">Load everything</button>
+      </div>
+    </div>
+
+    <div class="asks" role="group" aria-label="What you ask for">
+      {requests.map((r, i) => (
+        <button type="button" class="ask" data-ask={r.id} aria-pressed={String(i === 0)}>{r.text}</button>
+      ))}
+    </div>
+
+    <div class="box">
+      <p class="box-head"><span>Toolbox</span><span class="hint">Name and one-line description, always visible</span></p>
+      <ul class="items">
+        {items.map((it) => (
+          <li data-id={it.id} hidden={it.alikeOnly}>
+            <div class="top">
+              <span class="kind">{it.kind}</span>
+              <span class="name">{it.name}</span>
+              <span class="flag" aria-hidden="true"></span>
+            </div>
+            <p class="snack">{it.snack}</p>
+            <p class="meal"><span class="meal-label">Loaded:</span> {it.meal} <span class="tok">{it.tokens.toLocaleString('en-GB')} tokens</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="meter">
+      <div class="meter-top"><span>Context used</span><span class="count" aria-live="polite"></span></div>
+      <div class="track"><span class="fill"></span></div>
+      <p class="status" aria-live="polite"></p>
+    </div>
+
+    <div class="variants" role="group" aria-label="How well the Email description is written">
+      <span class="v-label">Email’s description:</span>
+      {variants.map((v, i) => (
+        <button type="button" data-variant={v.id} aria-pressed={String(i === 0)}>{v.label}</button>
+      ))}
+    </div>
+  </div>
+  <figcaption class="note">Tools and token counts simplified for illustration.</figcaption>
+</figure>
+
+<script>
+  type Item = { id: string; name: string; snack: string; tokens: number };
+  const MATCH: Record<string, Record<string, string[]>> = {
+    email: { clear: ['email'], vague: ['email'], narrow: [], alike: ['email', 'email2'] },
+    table: { clear: ['bookings', 'food'], vague: ['bookings', 'food', 'email'], narrow: ['bookings', 'food'], alike: ['bookings', 'food'] },
+    slides: { clear: ['slides', 'brand'], vague: ['slides', 'brand', 'email'], narrow: ['slides', 'brand'], alike: ['slides', 'brand'] },
+  };
+  const SNACKS: Record<string, string> = {
+    clear: 'Reads, searches and drafts emails',
+    vague: 'Helps with your work',
+    narrow: 'Sends invoices to suppliers',
+    alike: 'Reads, searches and drafts emails',
+  };
+  const MAX = 20000;
+  const fmt = (n: number) => n.toLocaleString('en-GB');
+
+  document.querySelectorAll<HTMLElement>('figure.disc').forEach((fig) => {
+    const { items, SNACK } = JSON.parse(fig.dataset.demo!) as { items: Item[]; SNACK: number };
+    const rows = new Map([...fig.querySelectorAll<HTMLElement>('.items li')].map((li) => [li.dataset.id!, li]));
+    const status = fig.querySelector<HTMLElement>('.status')!;
+    const count = fig.querySelector<HTMLElement>('.count')!;
+    const fill = fig.querySelector<HTMLElement>('.fill')!;
+    let mode = 'progressive', ask = 'email', variant = 'clear';
+
+    const press = (sel: string, attr: string, val: string) =>
+      fig.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+
+    const draw = () => {
+      press('.mode button', 'mode', mode);
+      press('.ask', 'ask', ask);
+      press('.variants button', 'variant', variant);
+      fig.classList.toggle('everything', mode === 'all');
+      fig.querySelectorAll<HTMLButtonElement>('.variants button').forEach((b) => { b.disabled = mode === 'all'; });
+
+      const shown = items.filter((it) => it.id !== 'email2' || (variant === 'alike' && mode !== 'all'));
+      const loaded = new Set(mode === 'all' ? shown.map((it) => it.id) : MATCH[ask][variant]);
+      const ambiguous = mode !== 'all' && variant === 'alike' && ask === 'email';
+      rows.get('email')!.querySelector('.snack')!.textContent = SNACKS[mode === 'all' ? 'clear' : variant];
+
+      let total = 0;
+      for (const it of items) {
+        const li = rows.get(it.id)!;
+        const show = shown.includes(it);
+        li.hidden = !show;
+        if (!show) continue;
+        const open = loaded.has(it.id);
+        total += SNACK + (open ? it.tokens : 0);
+        li.classList.toggle('open', open);
+        li.classList.toggle('wrong', open && mode !== 'all' && variant === 'vague' && it.id === 'email' && ask !== 'email');
+        li.classList.toggle('unsure', open && ambiguous);
+        li.querySelector('.flag')!.textContent = !open ? '' : li.classList.contains('wrong') ? 'Not needed' : li.classList.contains('unsure') ? 'Which one?' : 'Opened';
+      }
+      count.textContent = `${fmt(total)} tokens`;
+      fill.style.width = `${Math.min(100, (total / MAX) * 100)}%`;
+      fig.classList.toggle('heavy', total > MAX * 0.6);
+
+      let msg = '';
+      if (mode === 'all') msg = `Every meal loaded up front: ${fmt(total)} tokens before it starts, and most of it has nothing to do with the task. Answers get worse and every token is paid for.`;
+      else if (variant === 'narrow' && ask === 'email') msg = 'Nothing matches “email to Dave”, because Email now says it only sends invoices. It can write the words but can’t find Dave or send anything.';
+      else if (variant === 'vague' && ask !== 'email') msg = '“Helps with your work” matches almost anything, so Email gets opened for a job it has no part in. Wasted tokens, and a tool that might act where it shouldn’t.';
+      else if (ambiguous) msg = 'Two tools both say they’re for email. It has to guess which account to use, and may send from the wrong one.';
+      else {
+        const names = [...loaded].map((id) => items.find((it) => it.id === id)!.name);
+        msg = `It scanned ${shown.length} one-line descriptions and opened only ${names.join(' and ')}. ${fmt(total)} tokens, nothing wasted.`;
+      }
+      status.textContent = msg;
+      status.classList.toggle('warn', mode === 'all' || (variant !== 'clear' && msg.indexOf('nothing wasted') === -1));
+    };
+
+    fig.querySelectorAll<HTMLButtonElement>('.mode button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode!; draw(); }));
+    fig.querySelectorAll<HTMLButtonElement>('.ask').forEach((b) => b.addEventListener('click', () => { ask = b.dataset.ask!; draw(); }));
+    fig.querySelectorAll<HTMLButtonElement>('.variants button').forEach((b) => b.addEventListener('click', () => { variant = b.dataset.variant!; draw(); }));
+    draw();
+  });
+</script>
+
+<style>
+  .disc {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  svg { display: block; }
+  .who svg path { fill: none; stroke: currentColor; stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+  .who svg { width: 1.4rem; color: var(--accent); fill: currentColor; }
+
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper);
+  }
+  .who { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+
+  .mode { display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; padding: 2px; }
+  .mode button, .variants button {
+    border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); padding: 0.35rem 0.8rem; border-radius: 999px;
+  }
+  .mode button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .asks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; padding: 0.9rem 0.9rem 0.3rem; }
+  .ask {
+    font-family: var(--serif); font-size: 0.95rem; line-height: 1.3; cursor: pointer;
+    padding: 0.5rem 0.85rem; color: var(--ink-soft);
+    background: var(--paper-raised); border: 1px dashed var(--rule); border-radius: 18px 18px 4px 18px;
+  }
+  .ask[aria-pressed='true'] { background: var(--paper); border: 1px solid var(--rule); color: var(--ink); }
+
+  .box { padding: 0.6rem 0.9rem 0.2rem; }
+  .box-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: 0 0 0.5rem; }
+  .box-head span:first-child { font-size: 0.8rem; font-weight: 700; color: var(--accent-2); }
+  .hint { font-size: 0.78rem; color: var(--ink-faint); }
+
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .items li {
+    padding: 0.45rem 0.65rem; border: 1px solid var(--rule); border-left: 3px solid var(--accent-2);
+    border-radius: 8px; background: var(--paper-raised); transition: border-color 0.2s, background 0.2s;
+  }
+  .items li[hidden] { display: none; }
+  .top { display: flex; align-items: baseline; gap: 0.5rem; }
+  .kind { font-size: 0.7rem; font-weight: 700; color: var(--accent-2); min-width: 4.6rem; }
+  .name { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+  .flag { margin-left: auto; font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+  .snack { margin: 0.1rem 0 0; font-family: var(--serif); font-size: 0.9rem; color: var(--ink-soft); }
+  .meal { display: none; margin: 0.35rem 0 0.1rem; font-family: var(--serif); font-size: 0.88rem; color: var(--ink); }
+  .meal-label { font-family: var(--display); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+  .tok { font-family: var(--display); font-size: 0.75rem; color: var(--ink-faint); white-space: nowrap; }
+  .items li.open { border-left-color: var(--accent); background: var(--paper); }
+  .items li.open .meal { display: block; }
+  .items li.wrong .flag, .items li.unsure .flag { color: var(--ink); }
+  .items li.wrong, .items li.unsure { border-style: dashed; border-left-style: solid; }
+
+  .meter { padding: 0.8rem 0.9rem 0.6rem; }
+  .meter-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+  .count { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-weight: 600; }
+  .track { margin-top: 0.35rem; height: 0.7rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+  .fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 0.35s ease; }
+  .status { margin: 0.6rem 0 0; font-family: var(--serif); font-size: 0.95rem; color: var(--ink); line-height: 1.45; }
+  .status.warn { color: var(--ink-soft); }
+
+  .variants {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.35rem;
+    padding: 0.6rem 0.9rem 0.8rem; border-top: 1px solid var(--rule); background: var(--paper);
+  }
+  .v-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-2); margin-right: 0.2rem; }
+  .variants button { color: var(--accent-2); border: 1px solid var(--accent-2); padding: 0.25rem 0.65rem; font-size: 0.8rem; }
+  .variants button[aria-pressed='true'] { background: var(--accent-2); color: var(--paper-raised); }
+  .variants button:disabled { opacity: 0.4; cursor: default; }
+
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (min-width: 560px) {
+    .bar, .asks, .box, .meter, .variants { padding-inline: 1.25rem; }
+    .items { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill, .items li { transition: none; } }
+</style>

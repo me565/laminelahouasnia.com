@@ -1,0 +1,42 @@
+---
+term: "Progressive disclosure"
+summary: "Giving an AI information in layers, a name and a one-line description first and the full detail only when a task needs it. It keeps answers sharp and token costs down as the AI's toolkit grows."
+group: how-ai-works
+pubDate: "2026-12-05"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/progressive-disclosure.png
+  alt: "A white card-catalogue cabinet with a grid of small closed drawers, each with a small label card. One violet drawer in the middle is pulled all the way out, and it turns out to be long and deep, packed tight with cards."
+  caption: "Every drawer has a label it can read at a glance. Only the one the task needs gets pulled out, and it holds far more than its label suggests."
+draft: false
+---
+
+import GlossaryVisual from '../../components/GlossaryVisual.astro';
+import DisclosureDemo from '../../components/DisclosureDemo.astro';
+
+Progressive disclosure is a way of giving an AI information in layers, so it reads only the detail it needs, at the moment it needs it. It works the same way whatever it's applied to: you'll find it behind memory, skills, plugins and connectors, and it's one of the basic reasons AI tools can keep taking on more without slowing down or losing the thread.
+
+I think of it as a bite, a snack and a meal. The bite is just a name: a connector called Gmail, a skill called brand guidelines, a note called holiday plans. The snack is a one-line description of what it's for and when to use it, the short summary that sits at the top of a skill. The meal is everything else: the full instructions, the reference documents, the templates and examples.
+
+The AI starts with only the bites and snacks for everything it has access to. As it works on a task it scans those short descriptions, and only when one matches does it sit down to the meal.
+
+Say I ask it to write an email to Dave. It looks across everything it can reach, sees a connector called Gmail whose description covers reading and drafting email, and picks that. Only then does it load the detail of how Gmail's tools work, so it can find Dave, read our last few messages and draft a reply. It never needed the instructions for my calendar, my files or anything else to do it.
+
+<GlossaryVisual visual={{ kind: 'flow', title: 'How progressive disclosure picks the right tool', steps: [
+  { label: "You ask for something", note: "Write an email to Dave" },
+  { label: "The bite and the snack", note: "It scans just the names and one-line descriptions of everything it can use" },
+  { label: "One matches", note: "The email connector says it reads and drafts email" },
+  { label: "The meal", note: "Only now does it load that connector's full instructions" },
+  { label: "It does the task", note: "Finds Dave, reads your last messages, drafts the reply" }
+], caveat: "Everything rests on the one-line description. Too vague, too narrow, or two that sound alike, and it picks the wrong tool." }} />
+
+Without it, you'd load every tool, skill and document into the AI up front. The [context window](/glossary/context-window/) fills with things that have nothing to do with the task, the answers get worse, and you pay for every one of those tokens each time.
+
+Try it below. Pick a request and watch which items in the <span class="ctl-2">toolbox</span> get opened, and how much ends up <span class="ctl">loaded</span>. Then switch to <span class="ctl">load everything</span>, or spoil the email connector's <span class="ctl-2">description</span> and see what goes wrong.
+
+<DisclosureDemo />
+
+The name comes from interface design, where the usability expert [Jakob Nielsen](https://jakobnielsenphd.substack.com/p/progressive-disclosure) made it popular in the 1990s: show people the basics first and keep the advanced options a click away. Anthropic then made it the core design principle of its [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) in 2025, and it has spread across AI tools since.
+
+Where it falls short is that everything rests on the snack. If a description is too vague, the tool gets picked for jobs it shouldn't touch. Too narrow, and it never gets picked at all, even when it's exactly what's needed. And if two tools describe themselves the same way (two email connectors that both say "use me to write emails"), the AI is left guessing between them. That one line has to do a lot of work, so it's worth writing carefully.

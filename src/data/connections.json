@@ -58,7 +58,8 @@
     "glossary/slot-machine-effect": "faa559e78d18",
     "glossary/symmetry-tax": "a78284b5fdf3",
     "glossary/loop-engineering": "215a4c2a74b8",
-    "glossary/memory": "e002634ee65b"
+    "glossary/memory": "e002634ee65b",
+    "glossary/progressive-disclosure": "8243e7420a6d"
   },
   "links": [
     {
@@ -538,7 +539,7 @@
     },
     {
       "a": "glossary/memory",
-      "b": "future/progressive-disclosure",
+      "b": "glossary/progressive-disclosure",
       "why": "An index first, the full note only when needed"
     },
     {
@@ -652,7 +653,7 @@
       "why": "How a new skill usually gets tested"
     },
     {
-      "a": "future/progressive-disclosure",
+      "a": "glossary/progressive-disclosure",
       "b": "future/skills",
       "why": "Loaded only when a task needs them"
     },
@@ -885,6 +886,31 @@
       "a": "glossary/secret-cyborgs",
       "b": "future/centaurs-and-cyborgs",
       "why": "Mollick's two ways of working with AI"
+    },
+    {
+      "a": "glossary/progressive-disclosure",
+      "b": "glossary/context-window",
+      "why": "Keeps the context window for what the task needs"
+    },
+    {
+      "a": "glossary/progressive-disclosure",
+      "b": "future/mcp",
+      "why": "Connectors load a tool’s detail only once it’s picked"
+    },
+    {
+      "a": "glossary/progressive-disclosure",
+      "b": "future/plugins",
+      "why": "Plugins add capabilities without filling the context"
+    },
+    {
+      "a": "glossary/progressive-disclosure",
+      "b": "future/tool-calling",
+      "why": "Picking the right tool from one-line descriptions"
+    },
+    {
+      "a": "glossary/progressive-disclosure",
+      "b": "future/context-engineering",
+      "why": "Deciding what goes into the context, and when"
     }
   ],
   "future": [
@@ -1049,12 +1075,6 @@
       "label": "Goodhart's law",
       "source": "mentioned",
       "area": "building-trust"
-    },
-    {
-      "id": "future/progressive-disclosure",
-      "label": "Progressive disclosure",
-      "source": "named",
-      "area": "how-ai-works"
     },
     {
       "id": "future/model-drift",
