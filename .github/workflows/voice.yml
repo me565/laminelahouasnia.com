@@ -19,6 +19,10 @@ on:
         description: Voice-cloning speech model on OpenRouter
         required: false
         default: fish-audio/s2.1-pro
+      instructions:
+        description: Delivery notes, e.g. relaxed, conversational (optional)
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -38,6 +42,7 @@ jobs:
           TEXT: ${{ inputs.text }}
           NAME: ${{ inputs.name }}
           MODEL: ${{ inputs.model }}
+          INSTRUCTIONS: ${{ inputs.instructions }}
         run: |
           case "$NAME" in *[!A-Za-z0-9._-]*|'') echo "Bad file name"; exit 1;; esac
           [ -n "$KEY" ] || { echo "OPENROUTER_API_KEY secret is missing"; exit 1; }
@@ -53,6 +58,8 @@ jobs:
                   {'type': 'text', 'text': open('ref.txt').read().strip()},
               ],
           }
+          if os.environ.get('INSTRUCTIONS', '').strip():
+              body['instructions'] = os.environ['INSTRUCTIONS'].strip()
           json.dump(body, open('body.json', 'w'))
           EOF
           code=$(curl -sS -o out.bin -D headers.txt -w '%{http_code}' \
