@@ -79,6 +79,12 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
-          if git fetch -q --depth 1 origin image-inbox; then git checkout -q -B image-inbox FETCH_HEAD; fi
-          cp "../$NAME" .
-          git add -A && git commit -q -m "Voice: $NAME" && git push -q origin image-inbox
+          # Two runs at once can race for the branch, so retry on a fresh copy.
+          for try in 1 2 3 4 5; do
+            rm -rf .git/rebase-* 2>/dev/null; git fetch -q --depth 1 origin image-inbox && git checkout -q -B image-inbox FETCH_HEAD
+            cp "../$NAME" .
+            git add -A && git commit -q -m "Voice: $NAME" || true
+            git push -q origin image-inbox && exit 0
+            sleep $((try * 3))
+          done
+          exit 1
