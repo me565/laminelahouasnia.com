@@ -43,18 +43,25 @@ function speakable(body) {
   return s.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean).join('\n\n');
 }
 
-export function listenScripts() {
+// Pages start at the article proper (his call, 5 Dec 2026): no title, no "Short for" line and no
+// picture caption, since the player already shows the title. { intro: true } rebuilds the older
+// scripts, which make-audio uses once to trim those openings off existing audio.
+export function listenScripts({ intro = false } = {}) {
   const out = [];
   const g = new URL('src/content/glossary/', ROOT);
   for (const f of readdirSync(g).filter((f) => /\.mdx?$/.test(f)).sort()) {
     const { fm, body } = frontMatter(readFileSync(new URL(f, g), 'utf8'));
     if (fm.draft === 'true') continue;
     const slug = f.replace(/\.mdx?$/, '');
-    const parts = [`${fm.term}.`];
-    if (fm.fullName) parts.push(`Short for ${fm.fullName}.`);
-    if (fm.caption) parts.push(`The picture at the top of the page: ${fm.caption}`);
-    parts.push(speakable(body));
-    out.push({ id: `glossary/${slug}`, file: `glossary-${slug}`, text: parts.join('\n\n') });
+    const parts = [];
+    if (intro) {
+      parts.push(`${fm.term}.`);
+      if (fm.fullName) parts.push(`Short for ${fm.fullName}.`);
+      if (fm.caption) parts.push(`The picture at the top of the page: ${fm.caption}`);
+    }
+    const spoken = speakable(body);
+    parts.push(spoken);
+    out.push({ id: `glossary/${slug}`, file: `glossary-${slug}`, text: parts.join('\n\n'), body: spoken });
   }
   const w = new URL('src/content/writing/', ROOT);
   for (const f of readdirSync(w).filter((f) => /\.mdx?$/.test(f)).sort()) {
@@ -62,7 +69,8 @@ export function listenScripts() {
     if (fm.draft === 'true') continue;
     const slug = f.replace(/\.mdx?$/, '');
     const title = /[.!?]$/.test(fm.title) ? fm.title : `${fm.title}.`;
-    out.push({ id: `writing/${slug}`, file: `writing-${slug}`, text: [title, speakable(body)].join('\n\n') });
+    const spoken = speakable(body);
+    out.push({ id: `writing/${slug}`, file: `writing-${slug}`, text: intro ? [title, spoken].join('\n\n') : spoken, body: spoken });
   }
   for (const p of out) p.hash = createHash('sha256').update(p.text).digest('hex').slice(0, 12);
   return out;

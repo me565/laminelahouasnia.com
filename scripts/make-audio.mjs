@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { listenScripts } from './listen-scripts.mjs';
+import { trimIntros } from './trim-intros.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const settings = JSON.parse(readFileSync(`${root}voice/settings.json`, 'utf8'));
@@ -30,6 +31,14 @@ for (const id of Object.keys(manifest)) {
   if (existsSync(f)) unlinkSync(f);
   delete manifest[id];
   console.log(`Removed audio for ${id}`);
+}
+
+// Older audio opens with the title and caption; cut that off instead of voicing it all again.
+const trim = await trimIntros({ manifest, outDir, tmp: `${root}.audio-trim`, key, save });
+// If trimming mostly failed, something is off: stop rather than pay to voice the whole site again.
+if (trim && trim.tried >= 5 && trim.trimmed < trim.tried / 2) {
+  console.log('Most trims failed, so nothing is voiced again this run. Check the log.');
+  process.exit(0);
 }
 
 // "only" in settings limits a run to named pages (used for a trial before voicing the whole site).
