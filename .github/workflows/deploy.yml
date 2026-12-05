@@ -15,13 +15,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Audio versions in his cloned voice (his choice, 5 Dec 2026): voices only pages whose text
+  # changed, commits the MP3s back to main, then the build picks them up. If it fails, the site
+  # still publishes, just without fresh audio. See scripts/make-audio.mjs.
+  audio:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Voice changed pages
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/make-audio.mjs
+      - name: Commit new audio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add public/audio src/data/audio.json
+          git diff --cached --quiet && { echo "No audio changes"; exit 0; }
+          git commit -q -m "Audio versions updated"
+          for try in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((try * 3))
+          done
+          exit 1
+
   build:
+    needs: audio
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
       SITE_URL: https://laminelahouasnia.com
       BASE_PATH: /
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22

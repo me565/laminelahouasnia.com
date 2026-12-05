@@ -1,0 +1,95 @@
+---
+// "Listen" player for a page's audio version, read in his cloned voice (his choice, 5 Dec 2026).
+// The audio is made at publish time by scripts/make-audio.mjs; a page without audio yet shows nothing.
+// Labelled as an AI voice so nobody thinks he recorded each page himself.
+import { existsSync } from 'node:fs';
+import audio from '../data/audio.json';
+import { url } from '../lib/site';
+
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+const entry = (audio as Record<string, { file: string; seconds: number }>)[id];
+const file = entry && existsSync(`${process.cwd()}/public/audio/${entry.file}.mp3`) ? url(`/audio/${entry.file}.mp3`) : null;
+const minutes = entry ? Math.max(1, Math.round(entry.seconds / 60)) : 0;
+---
+
+{file && (
+  <div class="listen" data-title={title}>
+    <button type="button" class="play" aria-label={`Listen to this page, ${minutes} minutes`}>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+    </button>
+    <div class="body">
+      <p class="label"><span class="what">Listen</span> <span class="time">{minutes} min</span> <span class="who">AI voice, cloned from mine</span></p>
+      <input class="seek" type="range" min="0" max={entry.seconds} value="0" step="1" aria-label="Position in the audio" />
+    </div>
+    <button type="button" class="speed" aria-label="Playback speed">1×</button>
+    <audio preload="none" src={file}></audio>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.listen').forEach((box) => {
+    const a = box.querySelector('audio')!;
+    const play = box.querySelector<HTMLButtonElement>('.play')!;
+    const seek = box.querySelector<HTMLInputElement>('.seek')!;
+    const time = box.querySelector<HTMLElement>('.time')!;
+    const speed = box.querySelector<HTMLButtonElement>('.speed')!;
+    const total = Number(seek.max);
+    const rates = [1, 1.25, 1.5, 0.85];
+    const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const initial = time.textContent;
+    let dragging = false;
+
+    play.addEventListener('click', () => (a.paused ? a.play() : a.pause()));
+    a.addEventListener('play', () => {
+      box.classList.add('on'); play.setAttribute('aria-label', 'Pause');
+      if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: box.dataset.title, artist: 'Lamine Lahouasnia' });
+    });
+    a.addEventListener('pause', () => { box.classList.remove('on'); play.setAttribute('aria-label', 'Listen'); });
+    a.addEventListener('timeupdate', () => {
+      if (!dragging) seek.value = String(Math.floor(a.currentTime));
+      time.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration || total)}`;
+      seek.style.setProperty('--p', `${(a.currentTime / (a.duration || total)) * 100}%`);
+    });
+    a.addEventListener('ended', () => { time.textContent = initial; });
+    seek.addEventListener('input', () => { dragging = true; seek.style.setProperty('--p', `${(Number(seek.value) / total) * 100}%`); });
+    seek.addEventListener('change', () => { dragging = false; a.currentTime = Number(seek.value); if (a.paused) a.play(); });
+    speed.addEventListener('click', () => {
+      const next = rates[(rates.indexOf(a.playbackRate) + 1) % rates.length];
+      a.playbackRate = next; speed.textContent = `${next}×`;
+    });
+  });
+</script>
+
+<style>
+  .listen {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin: 1.2rem 0 1.6rem; padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-raised);
+    font-family: var(--display); max-width: 34rem;
+  }
+  .play {
+    flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--accent); color: var(--paper-raised); display: grid; place-items: center;
+  }
+  .play svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+  .i-pause, .on .i-play { display: none; }
+  .on .i-pause { display: block; }
+  .body { flex: 1; min-width: 0; }
+  .label { margin: 0 0 0.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; font-size: 0.85rem; }
+  .what { font-weight: 600; color: var(--ink); }
+  .time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .who { color: var(--ink-faint); font-size: 0.78rem; }
+  .seek {
+    --p: 0%; width: 100%; height: 0.3rem; margin: 0; appearance: none; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(to right, var(--accent) var(--p), var(--rule) var(--p));
+  }
+  .seek::-webkit-slider-thumb { appearance: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent); }
+  .seek::-moz-range-thumb { width: 0.8rem; height: 0.8rem; border: 0; border-radius: 50%; background: var(--accent); }
+  .speed {
+    flex: none; border: 1px solid var(--rule); background: none; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); padding: 0.25rem 0.55rem; min-width: 3rem;
+  }
+  button:focus-visible, .seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

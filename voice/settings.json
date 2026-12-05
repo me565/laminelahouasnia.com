@@ -1,0 +1,9 @@
+{
+  "model": "fish-audio/s2.1-pro",
+  "instructions": "relaxed, conversational, warm, like explaining something to a colleague over coffee, natural pauses",
+  "maxCharsPerRun": 160000,
+  "chunkChars": 1200,
+  "only": [
+    "glossary/skills"
+  ]
+}

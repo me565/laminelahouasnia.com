@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GlossaryVisual from '../../components/GlossaryVisual.astro';
 import ConnectedIdeas from '../../components/ConnectedIdeas.astro';
+import ListenPlayer from '../../components/ListenPlayer.astro';
 import { formatDate, getGlossary, url } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -45,6 +46,7 @@ const changed = entry.data.updated ?? entry.data.pubDate;
       {entry.data.fullName && <p class="full">{entry.data.fullName}</p>}
       <p class="standfirst">{entry.data.summary}</p>
     </header>
+    <ListenPlayer id={`glossary/${entry.id}`} title={entry.data.term} />
 
     {entry.data.visual && <GlossaryVisual visual={entry.data.visual} />}
 
