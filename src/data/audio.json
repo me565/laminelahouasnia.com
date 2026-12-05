@@ -1,1 +1,8 @@
-{}
+{
+  "glossary/skills": {
+    "file": "glossary-skills",
+    "hash": "92b04037f42b",
+    "seconds": 154,
+    "model": "fish-audio/s2.1-pro"
+  }
+}
