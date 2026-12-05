@@ -23,6 +23,12 @@
     "seconds": 124,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/context-engineering": {
+    "file": "glossary-context-engineering",
+    "hash": "3292b335f0a2",
+    "seconds": 128,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/context-window": {
     "file": "glossary-context-window",
     "hash": "b692caf591dc",
