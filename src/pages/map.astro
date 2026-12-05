@@ -2,24 +2,28 @@
 // The full map: every published article and glossary entry, and how they connect.
 // Laid out at build time; scripts add dragging and highlighting.
 import Base from '../layouts/Base.astro';
-import { getGraph, layout, wrap } from '../lib/graph';
-import { getGlossary, GLOSSARY_GROUPS } from '../lib/site';
+import { getGraph, layout, wrap, regions, zone, AREA_PULL, CROSS_PULL } from '../lib/graph';
+import { GLOSSARY_GROUPS } from '../lib/site';
 
 const { nodes, links, future, futureLinks } = await getGraph();
 // Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
 const everyNode = [...nodes, ...future];
 const everyLink = [...links, ...futureLinks];
-const W = 1000, H = 900;
+const W = 1500, H = 1200;
 const pos = layout(everyNode, everyLink, W, H);
 const degree = (id: string) => everyLink.filter((l) => l.a === id || l.b === id).length;
 const mentions = (id: string) => futureLinks.filter((l) => l.b === id && !l.a.startsWith('future/')).map((l) => nodes.find((n) => n.id === l.a)!);
 // Other not-yet-written topics this one is linked to.
 const related = (id: string) => futureLinks.filter((l) => l.a.startsWith('future/') && (l.a === id || l.b === id)).map((l) => future.find((f) => f.id === (l.a === id ? l.b : l.a))!);
 const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id).length || a.label.localeCompare(b.label));
-// Glossary section per entry, for the "Show only" setting.
-const sectionOf = Object.fromEntries((await getGlossary()).map((t) => [`glossary/${t.id}`, t.data.group]));
+// Each area's shaded zone, worked out at build time so the page draws complete before any script runs.
+const zones = GLOSSARY_GROUPS.map((g) => ({ ...g, ...zone(everyNode.filter((n) => n.area === g.id).map((n) => pos.get(n.id)!)) }));
 const data = JSON.stringify({
-  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, section: sectionOf[n.id] ?? null, ...pos.get(n.id)! })),
+  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, area: n.area, ...pos.get(n.id)! })),
+  regions: regions(W, H),
+  pull: AREA_PULL,
+  cross: CROSS_PULL,
+  areas: GLOSSARY_GROUPS.map((g) => g.id),
   links: everyLink.map((l) => ({ a: l.a, b: l.b, why: l.why })),
   future: future.map((f) => f.id),
 });
@@ -34,8 +38,9 @@ const data = JSON.stringify({
     <header class="head">
       <h1>Concept map</h1>
       <p class="standfirst">
-        Everything I've written here, and how it connects, plus the ideas I haven't written about yet. Hover or tap an
-        idea to see its links, drag a shape to rearrange, and click a name to read it. Pinch or use the buttons to zoom, drag the background to move around, and use the settings button to spread it out or show less.
+        Everything I've written here, and how it connects, plus the ideas I haven't written about yet, grouped by topic.
+        Hover or tap an idea to see its links, and click a name to read it. To zoom, pinch, hold Ctrl (or Cmd) and scroll,
+        or use the buttons. On a computer, the full-screen button gives the map the whole screen.
       </p>
     </header>
 
@@ -43,6 +48,14 @@ const data = JSON.stringify({
       <div class="stage">
       <svg id="map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of how the articles and glossary entries connect">
         <g id="world">
+        <g class="zones" aria-hidden="true">
+          {zones.map((z) => (
+            <g class="zone" data-area={z.id} style={z.d ? undefined : 'display:none'}>
+              <path class="tint" d={z.d} />
+              <text class="zone-label" x={z.x} y={z.y}>{z.name}</text>
+            </g>
+          ))}
+        </g>
         <g class="edges">
           {everyLink.map((l) => {
             const a = pos.get(l.a)!, b = pos.get(l.b)!;
@@ -88,7 +101,7 @@ const data = JSON.stringify({
             <option value="all">Everything</option>
             <option value="glossary">Glossary entries</option>
             <option value="writing">Articles</option>
-            <optgroup label="Glossary section">
+            <optgroup label="Area">
               {GLOSSARY_GROUPS.map((g) => <option value={`section:${g.id}`}>{g.name}</option>)}
             </optgroup>
           </select>
@@ -108,13 +121,18 @@ const data = JSON.stringify({
         <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
         <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
         <button type="button" data-zoom="fit" aria-label="Show the whole map">Fit</button>
+        <button type="button" id="fullscreen-toggle" aria-label="Full screen" title="Full screen" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="enter" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="leave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
       </div>
+      <p class="hint" id="map-hint" aria-hidden="true"></p>
       </div>
       <p class="why" id="map-why" aria-live="polite">Hover or tap an idea to see what it connects to.</p>
       <ul class="legend" aria-hidden="true">
         <li><span class="k-dot"></span>Glossary</li>
         <li><span class="k-doc"></span>Article</li>
         <li><span class="k-ghost"></span>Not written yet</li>
+        <li><span class="k-zone"></span>Shaded area: topic group</li>
         <li>Bigger shapes have more links</li>
       </ul>
     </div>
@@ -159,7 +177,9 @@ const data = JSON.stringify({
 </Base>
 
 <script define:vars={{ data, W, H }}>
-  const { nodes, links, future } = JSON.parse(data);
+  const { nodes, links, future, regions, pull, cross, areas } = JSON.parse(data);
+  const frame = document.querySelector('.frame');
+  const zoneEls = Object.fromEntries([...document.querySelectorAll('.zone')].map((z) => [z.dataset.area, { g: z, path: z.querySelector('path'), label: z.querySelector('text') }]));
   const svg = document.getElementById('map');
   const world = document.getElementById('world');
   const why = document.getElementById('map-why');
@@ -184,7 +204,7 @@ const data = JSON.stringify({
     const o = settings.only;
     if (o === 'all') return true;
     if (o === 'glossary' || o === 'writing') return n.kind === o;
-    return n.kind === 'glossary' && n.section === o.slice(8);
+    return n.area === o.slice(8); // "section:<area>": one area, glossary entries and articles alike
   }
   function applyFilter() {
     const was = visible;
@@ -198,8 +218,9 @@ const data = JSON.stringify({
     for (const id of visible) {
       if (was.has(id)) continue;
       const near = links.filter((l) => l.a === id || l.b === id).map((l) => (l.a === id ? l.b : l.a)).filter((o) => was.has(o) && visible.has(o));
-      const c = near.length ? near.reduce((m, o) => ({ x: m.x + pos[o].x / near.length, y: m.y + pos[o].y / near.length }), { x: 0, y: 0 }) : { x: W / 2, y: H / 2 };
-      pos[id].x = c.x + (Math.random() - 0.5) * 40; pos[id].y = c.y + (Math.random() - 0.5) * 40;
+      const R = regions[info[id].area];
+      const c = near.length ? near.reduce((m, o) => ({ x: m.x + pos[o].x / near.length, y: m.y + pos[o].y / near.length }), { x: 0, y: 0 }) : { x: (R.x0 + R.x1) / 2, y: (R.y0 + R.y1) / 2 };
+      pos[id].x = c.x + (Math.random() - 0.5) * 40; pos[id].y = c.y + (Math.random() - 0.5) * 40; clamp(pos[id], info[id].area);
     }
     for (const g of groups) g.style.display = visible.has(g.dataset.id) ? '' : 'none';
     for (const ln of lines) ln.style.display = visible.has(ln.dataset.a) && visible.has(ln.dataset.b) ? '' : 'none';
@@ -207,15 +228,21 @@ const data = JSON.stringify({
 
   // A small force layout, the same physics the site uses at build time: shapes push each other apart,
   // links pull them together, and a gentle pull keeps everything near the middle. Spacing scales the push.
-  const K0 = Math.sqrt((W * H) / nodes.length) * 0.55;
+  // Each area's push strength comes from its region's size and how many of its ideas are showing.
   let alpha = 0, running = false, pinned = null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (p, a) => { const r = regions[a]; p.x = Math.min(r.x1, Math.max(r.x0, p.x)); p.y = Math.min(r.y1, Math.max(r.y0, p.y)); };
   function tick() {
     const ids = [...visible];
-    const k = K0 * settings.spacing;
+    const count = {};
+    for (const id of ids) count[info[id].area] = (count[info[id].area] || 0) + 1;
+    const kOf = (a) => { const r = regions[a]; return Math.sqrt(((r.x1 - r.x0) * (r.y1 - r.y0)) / (count[a] || 1)) * 0.5 * settings.spacing; };
     const disp = Object.fromEntries(ids.map((id) => [id, { x: 0, y: 0 }]));
     for (let i = 0; i < ids.length; i++)
       for (let j = i + 1; j < ids.length; j++) {
+        const A = info[ids[i]].area;
+        if (A !== info[ids[j]].area) continue; // areas don't push each other; each keeps to its own region
+        const k = kOf(A);
         const pa = pos[ids[i]], pb = pos[ids[j]];
         const dx = (pa.x - pb.x) / 1.6, dy = pa.y - pb.y;
         const d = Math.max(Math.hypot(dx, dy), 0.01);
@@ -225,22 +252,25 @@ const data = JSON.stringify({
       }
     for (const l of links) {
       if (!visible.has(l.a) || !visible.has(l.b)) continue;
+      const same = info[l.a].area === info[l.b].area;
+      const k = kOf(info[l.a].area);
       const pa = pos[l.a], pb = pos[l.b];
       const dx = pa.x - pb.x, dy = pa.y - pb.y;
       const d = Math.max(Math.hypot(dx, dy), 0.01);
-      const f = (d * d) / k;
+      const f = ((d * d) / k) * (same ? 1 : cross);
       disp[l.a].x -= (dx / d) * f; disp[l.a].y -= (dy / d) * f;
       disp[l.b].x += (dx / d) * f; disp[l.b].y += (dy / d) * f;
     }
     const temp = Math.max((W / 10) * alpha, 0.5);
     for (const id of ids) {
       if (id === pinned) continue;
-      const p = pos[id], d = disp[id];
-      d.x += (W / 2 - p.x) * 0.6;
-      d.y += (H / 2 - p.y) * 0.9;
+      const p = pos[id], d = disp[id], r = regions[info[id].area];
+      d.x += ((r.x0 + r.x1) / 2 - p.x) * pull;
+      d.y += ((r.y0 + r.y1) / 2 - p.y) * pull;
       const len = Math.max(Math.hypot(d.x, d.y), 0.01);
       p.x += (d.x / len) * Math.min(len, temp);
       p.y += (d.y / len) * Math.min(len, temp);
+      clamp(p, info[id].area);
     }
   }
   let after = null; // what to do once the layout settles (refit the view), even if a run is already going
@@ -277,7 +307,30 @@ const data = JSON.stringify({
     why.textContent = count ? `Connects to ${count} other ${count === 1 ? 'idea' : 'ideas'}. Click its name to read it.` : rest;
   }
 
+  // Same shape as zone() in src/lib/graph.ts: a padded, rounded hull around an area's ideas and their labels.
+  function zoneShape(points) {
+    const pts = points.flatMap((p) => [{ x: p.x - 30, y: p.y }, { x: p.x + 30, y: p.y }, { x: p.x, y: p.y - 14 }, { x: p.x, y: p.y + 46 }]).sort((a, b) => a.x - b.x || a.y - b.y);
+    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const lower = [], upper = [];
+    for (const p of pts) { while (lower.length > 1 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+    for (const p of [...pts].reverse()) { while (upper.length > 1 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+    const hull = [...lower.slice(0, -1), ...upper.slice(0, -1)];
+    return { d: 'M' + hull.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L') + 'Z', x: points.reduce((s, p) => s + p.x, 0) / points.length, y: Math.min(...hull.map((p) => p.y)) - 36 };
+  }
+  function drawZones() {
+    for (const a of areas) {
+      const pts = nodes.filter((n) => n.area === a && visible.has(n.id)).map((n) => pos[n.id]);
+      const z = zoneEls[a];
+      if (!pts.length) { z.g.style.display = 'none'; continue; }
+      const s = zoneShape(pts);
+      z.g.style.display = '';
+      z.path.setAttribute('d', s.d);
+      z.label.setAttribute('x', s.x); z.label.setAttribute('y', s.y);
+    }
+  }
+
   function draw() {
+    drawZones();
     for (const g of groups) { const p = pos[g.dataset.id]; g.setAttribute('transform', `translate(${p.x} ${p.y})`); }
     for (const ln of lines) {
       const a = pos[ln.dataset.a], b = pos[ln.dataset.b];
@@ -294,12 +347,13 @@ const data = JSON.stringify({
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const id of visible) { const p = pos[id]; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
     if (!isFinite(x0)) return { x0: 0, y0: 0, x1: W, y1: H };
-    return { x0: x0 - 90, y0: y0 - 40, x1: x1 + 90, y1: y1 + 70 }; // room for labels under and beside each shape
+    return { x0: x0 - 100, y0: y0 - 80, x1: x1 + 100, y1: y1 + 90 }; // room for labels, zones and zone names
   }
   function fit() {
     const b = bounds();
-    fitK = Math.min(cw / (b.x1 - b.x0), ch / (b.y1 - b.y0));
-    k = fitK; tx = (cw - (b.x1 - b.x0) * k) / 2 - b.x0 * k; ty = (ch - (b.y1 - b.y0) * k) / 2 - b.y0 * k; apply();
+    const room = cw >= 700 ? 56 : 0; // keep the map clear of the buttons on the right
+    fitK = Math.min((cw - room) / (b.x1 - b.x0), ch / (b.y1 - b.y0));
+    k = fitK; tx = (cw - room - (b.x1 - b.x0) * k) / 2 - b.x0 * k; ty = (ch - (b.y1 - b.y0) * k) / 2 - b.y0 * k; apply();
   }
   function zoomAt(nk, cx, cy) { nk = clampK(nk); tx = cx - (cx - tx) * (nk / k); ty = cy - (cy - ty) * (nk / k); k = nk; apply(); }
   // On phones the whole map is too small to read, so views start closer in, centred.
@@ -357,13 +411,43 @@ const data = JSON.stringify({
   // A pan that ends over a name shouldn't open it.
   svg.addEventListener('click', (e) => { if (panned) { e.preventDefault(); e.stopPropagation(); panned = false; } }, true);
   svg.addEventListener('pointercancel', lift);
-  // Trackpad pinch and Ctrl or Cmd plus the wheel zoom; a plain wheel still scrolls the page.
+  // Zooming with the wheel. On the page, a plain wheel scrolls the page (so the map never traps a reader
+  // scrolling past), and Ctrl or Cmd plus the wheel, or a trackpad pinch, zooms; a plain wheel over the map
+  // shows a short hint saying so. In full screen there's no page to scroll, so the plain wheel zooms too.
+  const hintEl = document.getElementById('map-hint');
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  let hintTimer = null;
+  function hint() {
+    hintEl.textContent = `Hold ${mac ? 'Cmd' : 'Ctrl'} and scroll to zoom${fsBtn.hidden ? '' : ', or open full screen'}`;
+    hintEl.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hintEl.classList.remove('show'), 1500);
+  }
+  const isFull = () => document.fullscreenElement === frame;
   svg.addEventListener('wheel', (e) => {
-    if (!e.ctrlKey && !e.metaKey) return;
+    if (!isFull() && !e.ctrlKey && !e.metaKey) { if (Math.abs(e.deltaY) > 0) hint(); return; }
     e.preventDefault();
     const p = local(e);
-    zoomAt(k * Math.exp(-e.deltaY * 0.01), p.x, p.y);
+    // A trackpad pinch sends small steps; a mouse wheel sends big ones, so those are scaled down.
+    const dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+    const rate = e.ctrlKey && Math.abs(dy) < 50 ? 0.01 : 0.002;
+    zoomAt(k * Math.exp(-Math.max(-120, Math.min(120, dy)) * rate), p.x, p.y);
   }, { passive: false });
+
+  // Full screen, for computers: the map takes the whole screen, and Esc leaves.
+  const fsBtn = document.getElementById('fullscreen-toggle');
+  if (document.fullscreenEnabled && frame.requestFullscreen) fsBtn.hidden = false;
+  fsBtn.addEventListener('click', () => {
+    if (isFull()) document.exitFullscreen();
+    else frame.requestFullscreen().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const on = isFull();
+    fsBtn.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+    fsBtn.title = on ? 'Leave full screen (Esc)' : 'Full screen';
+    fsBtn.classList.toggle('on', on);
+    requestAnimationFrame(() => { size(false); view(); });
+  });
   for (const b of document.querySelectorAll('.zoom button')) {
     b.addEventListener('click', () => {
       if (b.dataset.zoom === 'fit') return fit();
@@ -379,7 +463,7 @@ const data = JSON.stringify({
     shape.addEventListener('pointermove', (e) => {
       if (drag !== g.dataset.id) return;
       const q = toSvg(e); moved = true;
-      pos[drag].x = q.x; pos[drag].y = q.y;
+      pos[drag].x = q.x; pos[drag].y = q.y; clamp(pos[drag], info[drag].area); // a shape stays in its own area
       // Like Obsidian, the neighbours follow while you drag, then everything settles.
       if (!still) { pinned = drag; settle(0.3); } else draw();
     });
@@ -476,8 +560,29 @@ const data = JSON.stringify({
   .zoom button:hover, .zoom button:focus-visible { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 700px) {
     .frame { padding: 0.5rem; }
+    #fullscreen-toggle { display: none; }
     svg { aspect-ratio: auto; height: 65vh; }
   }
+  .zones { pointer-events: none; }
+  .tint { fill: var(--accent); stroke: var(--accent); stroke-width: 52; stroke-linejoin: round; stroke-linecap: round; opacity: 0.07; transition: opacity 0.2s; }
+  :global([data-theme='dark']) .tint { opacity: 0.1; }
+  .zone-label { font-family: var(--display); font-size: calc(var(--label-size, 15px) + 2px); font-weight: 600; fill: var(--ink-soft); text-anchor: middle; letter-spacing: 0.01em; transition: opacity 0.2s; }
+  .focused .zone .tint { opacity: 0.04; }
+  .focused .zone-label { opacity: 0.4; }
+  .k-zone { width: 16px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .hint {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
+    padding: 0.6rem 1rem; border-radius: 6px; background: var(--ink); color: var(--paper);
+    font-family: var(--display); font-size: 0.95rem; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  }
+  .hint.show { opacity: 0.9; }
+  #fullscreen-toggle .leave, #fullscreen-toggle.on .enter { display: none; }
+  #fullscreen-toggle.on .leave { display: inline; }
+  #fullscreen-toggle[hidden] { display: none; }
+  .frame:fullscreen { display: flex; flex-direction: column; border: none; border-radius: 0; padding: 1rem 1.25rem; background: var(--paper-raised); }
+  .frame:fullscreen .stage { flex: 1; min-height: 0; }
+  .frame:fullscreen svg { height: 100%; aspect-ratio: auto; max-height: none; }
+  .frame::backdrop { background: var(--paper-raised); }
   .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, opacity 0.2s; }
   .dot { fill: var(--accent); cursor: grab; }
   .doc { fill: var(--paper-raised); stroke: var(--accent); stroke-width: 2.5; cursor: grab; }

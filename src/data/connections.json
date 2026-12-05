@@ -1,5 +1,5 @@
 {
-  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. 'reviewed' holds each published piece's fingerprint from when its links were last worked out; the build stops when a piece is new, changed or deleted, and prints the value to set once its links are re-checked. Articles need a short label for the graph. Future topics ('future/<slug>') are ideas a piece genuinely discusses, or Lamine names, that have no page yet. They show on the map only, as hollow dots.",
+  "_rules": "Maintained by Claude at every publish (see CLAUDE.md, 'Knowledge graph'). Ids are 'glossary/<slug>' or 'writing/<slug>'. A link only goes in when one piece explains or depends on the other, never for a shared word. At most 5 links per piece. 'reviewed' holds each published piece's fingerprint from when its links were last worked out; the build stops when a piece is new, changed or deleted, and prints the value to set once its links are re-checked. Articles need a short label for the graph. Future topics ('future/<slug>') are ideas a piece genuinely discusses, or Lamine names, that have no page yet. They show on the map only, as hollow dots. Every piece has one primary area, which places it in a shaded zone on the map: a glossary entry's area is its group; articles take theirs from 'areas' and future topics from their 'area' field, using the same group ids. Pick the one area that best fits, even when a piece touches several.",
   "labels": {
     "writing/crisis-of-consistency": "The Crisis of Consistency",
     "writing/economics-of-agentic-ai": "The Economics of Agentic AI",
@@ -11,6 +11,18 @@
     "writing/the-plausibility-trap": "A dangerously wrong answer",
     "writing/the-symmetry-tax": "AI's rule of three",
     "writing/three-ai-predictions-2026": "3 AI Predictions for 2026"
+  },
+  "areas": {
+    "writing/crisis-of-consistency": "ideas-ive-named",
+    "writing/economics-of-agentic-ai": "ai-at-work",
+    "writing/feel-right-versus-be-right": "where-it-goes-wrong",
+    "writing/humans-are-terrible-fact-checkers": "building-trust",
+    "writing/insight-engineers": "ideas-ive-named",
+    "writing/neither-artificial-nor-intelligent": "ai-at-work",
+    "writing/reliability-gap-ai-knowledge-architect": "ai-at-work",
+    "writing/the-plausibility-trap": "ideas-ive-named",
+    "writing/the-symmetry-tax": "ideas-ive-named",
+    "writing/three-ai-predictions-2026": "ai-at-work"
   },
   "reviewed": {
     "glossary/context-window": "daa68ca5f86e",
@@ -879,302 +891,362 @@
     {
       "id": "future/rlhf",
       "label": "RLHF",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "how-ai-works"
     },
     {
       "id": "future/synthetic-data",
       "label": "Synthetic data",
-      "source": "named"
+      "source": "named",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/tokens",
       "label": "Tokens",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "how-ai-works"
     },
     {
       "id": "future/deep-research",
       "label": "Deep research",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "how-ai-works"
     },
     {
       "id": "future/automation-bias",
       "label": "Automation bias",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/amaras-law",
       "label": "Amara's Law",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "ai-at-work"
     },
     {
       "id": "future/fine-tuning",
       "label": "Fine-tuning",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/mcp",
       "label": "MCP",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/data-poisoning",
       "label": "Data poisoning",
-      "source": "named"
+      "source": "named",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/human-on-the-loop",
       "label": "Human on the loop",
-      "source": "named"
+      "source": "named",
+      "area": "building-trust"
     },
     {
       "id": "future/prevalence-effect",
       "label": "Prevalence effect",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/vigilance-decrement",
       "label": "Vigilance decrement",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/context-engineering",
       "label": "Context engineering",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "how-ai-works"
     },
     {
       "id": "future/confirmation-bias",
       "label": "Confirmation bias",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/red-teaming",
       "label": "Red-teaming",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/wise-spouse-test",
       "label": "Wise spouse test",
-      "source": "named"
+      "source": "named",
+      "area": "building-trust"
     },
     {
       "id": "future/llm-as-a-judge",
       "label": "LLM as a judge",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/golden-sets",
       "label": "Golden sets",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/shadow-ai",
       "label": "Shadow AI",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "ai-at-work"
     },
     {
       "id": "future/measuring-ai-value",
       "label": "Measuring AI's value",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "ai-at-work"
     },
     {
       "id": "future/agent-sprawl",
       "label": "Agent sprawl",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "ai-at-work"
     },
     {
       "id": "future/least-privilege",
       "label": "Least privilege",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/approval-fatigue",
       "label": "Approval fatigue",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/defence-in-depth",
       "label": "Defence in depth",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/ai-forecasting",
       "label": "AI forecasting",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "ai-at-work"
     },
     {
       "id": "future/text-to-sql",
       "label": "Text-to-SQL",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/goodharts-law",
       "label": "Goodhart's law",
-      "source": "mentioned"
+      "source": "mentioned",
+      "area": "building-trust"
     },
     {
       "id": "future/progressive-disclosure",
       "label": "Progressive disclosure",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/model-drift",
       "label": "Model drift",
-      "source": "named"
+      "source": "named",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/knowledge-cutoff",
       "label": "Knowledge cutoff",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/embeddings",
       "label": "Embeddings",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/reasoning-models",
       "label": "Reasoning models",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/grounding",
       "label": "Grounding",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/skills",
       "label": "Skills",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/plugins",
       "label": "Plugins",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/prompt-engineering",
       "label": "Prompt engineering",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/open-and-closed-models",
       "label": "Open versus closed models",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/frontier-models",
       "label": "Frontier models",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/ai-workflows",
       "label": "AI workflows",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/multimodal",
       "label": "Multimodal AI",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/vibe-coding",
       "label": "Vibe coding",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/agentic-engineering",
       "label": "Agentic engineering",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/ai-governance",
       "label": "AI governance",
-      "source": "named"
+      "source": "named",
+      "area": "building-trust"
     },
     {
       "id": "future/jagged-frontier",
       "label": "The jagged frontier",
-      "source": "named"
+      "source": "named",
+      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/geo",
       "label": "Generative engine optimisation",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/ai-path-to-purchase",
       "label": "AI path to purchase",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/digital-twins",
       "label": "Digital twins",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/recursive-self-improvement",
       "label": "Recursive self-improvement",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/graph-engineering",
       "label": "Graph engineering",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/agi",
       "label": "AGI",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/world-models",
       "label": "World models",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/tool-calling",
       "label": "Tool calling",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/harness-engineering",
       "label": "Harness engineering",
-      "source": "named"
+      "source": "named",
+      "area": "how-ai-works"
     },
     {
       "id": "future/agentic-commerce",
       "label": "Agentic commerce",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/tokenomics",
       "label": "Tokenomics",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/ai-washing",
       "label": "AI washing",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/data-readiness",
       "label": "Data readiness",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/ai-literacy-and-fluency",
       "label": "AI literacy versus fluency",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/ai-native",
       "label": "AI-native",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     },
     {
       "id": "future/centaurs-and-cyborgs",
       "label": "Centaurs and cyborgs",
-      "source": "named"
+      "source": "named",
+      "area": "ai-at-work"
     }
   ]
 }
