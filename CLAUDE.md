@@ -116,6 +116,16 @@ On screens 1100px and wider the panel sits in a column to the right of the text 
 
 `related` in glossary front matter is no longer shown; the panel replaced the old "Where I've written about this" list.
 
+## Audio versions (his idea, Dec 2026)
+
+Every article and glossary entry has a Listen player under its header (`src/components/ListenPlayer.astro`), read in an AI voice cloned from his own, so people can listen on the move. The label says so: "AI voice, cloned from mine". Keep that wording honest.
+
+- It's hands-off. The `audio` job in `deploy.yml` runs before every build: `scripts/make-audio.mjs` voices only pages whose listening script changed (hash in `src/data/audio.json`), saves `public/audio/<kind>-<slug>.mp3`, removes audio for deleted pages and commits the result to `main`. A new or rewritten piece gets its audio on the same push; nothing to do by hand. If the job fails, the site still deploys without that page's audio.
+- `scripts/listen-scripts.mjs` turns each page into what's read aloud: the lead image's caption ("The picture at the top of the page: ..."), one line for a flow diagram, one line for an interactive, and "Try it" lines dropped. A new kind of component in an `.mdx` page needs a spoken line there too.
+- The voice: `voice/reference.mp3` (his 35-second recording) and `voice/reference.txt` (its exact words), sent as a reference to OpenRouter's speech API. Only Fish Audio models can clone (`fish-audio/s2.1-pro`, his pick after tests on 5 Dec 2026, with the delivery note in `voice/settings.json`). Don't change the model, the note or the recording without playing him a test first (`.github/workflows/voice.yml` makes one-off clips).
+- The key is the GitHub secret `OPENROUTER_API_KEY` (a $5 monthly limit on OpenRouter). Never print it or put it in the repo.
+- Cost: about US$15 per million characters, so about US$0.02 to US$0.05 per page and about US$2 for the whole site. `maxCharsPerRun` in `voice/settings.json` caps one run; `only` (a list of ids) limits a run to those pages for testing.
+
 ## No orphan pages
 
 Every page needs at least two ways in: links from two or more other pages (header and footer links count, since they're on every page). His rule, Dec 2026, after the Who I learn from page went live with only one link. `scripts/check-entry-points.mjs` runs after every build and fails it, naming the page, if any page has fewer. When adding a page, give it a home: a section page, the footer, or related pieces. Don't fix a failure by adding the page to the script's exceptions (only the home page and 404 are exempt).
