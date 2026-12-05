@@ -1,0 +1,77 @@
+# Makes speech in Lamine's cloned voice and commits the MP3 to the separate `image-inbox` branch,
+# so Claude can check it before anything goes on the site. Never touches `main`.
+# His voice: voice-reference.mp3 (his own 35-second recording, 5 Dec 2026) and its exact transcript
+# voice-reference.txt, both on `image-inbox`. Cloning needs OpenRouter's API directly (the connector
+# can't send a reference clip), so this uses the OPENROUTER_API_KEY repository secret
+# (his key for the site's audio, monthly credit limit). The key is never printed.
+# Run with: gh workflow run voice.yml -f name=test.mp3 -f text="..."
+name: Voice
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: Text to speak
+        required: true
+      name:
+        description: File name to save as, e.g. skills-test.mp3
+        required: true
+      model:
+        description: Voice-cloning speech model on OpenRouter
+        required: false
+        default: fish-audio/s2.1-pro
+permissions:
+  contents: write
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the voice reference
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          curl -fsSL -o ref.mp3 "https://raw.githubusercontent.com/${REPO}/image-inbox/voice-reference.mp3"
+          curl -fsSL -o ref.txt "https://raw.githubusercontent.com/${REPO}/image-inbox/voice-reference.txt"
+          ls -l ref.mp3 ref.txt
+      - name: Make the speech
+        env:
+          KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TEXT: ${{ inputs.text }}
+          NAME: ${{ inputs.name }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          case "$NAME" in *[!A-Za-z0-9._-]*|'') echo "Bad file name"; exit 1;; esac
+          [ -n "$KEY" ] || { echo "OPENROUTER_API_KEY secret is missing"; exit 1; }
+          python3 - <<'EOF'
+          import base64, json, os
+          ref = base64.b64encode(open('ref.mp3', 'rb').read()).decode()
+          body = {
+              'model': os.environ['MODEL'],
+              'input': os.environ['TEXT'],
+              'response_format': 'mp3',
+              'input_references': [
+                  {'type': 'input_audio', 'input_audio': {'data': 'data:audio/mpeg;base64,' + ref}},
+                  {'type': 'text', 'text': open('ref.txt').read().strip()},
+              ],
+          }
+          json.dump(body, open('body.json', 'w'))
+          EOF
+          code=$(curl -sS -o out.bin -D headers.txt -w '%{http_code}' \
+            -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+            --data @body.json https://openrouter.ai/api/v1/audio/speech)
+          echo "HTTP $code"; grep -i -E '^(content-type|x-generation-id)' headers.txt || true
+          if [ "$code" != "200" ] || grep -qi 'content-type: application/json' headers.txt; then head -c 2000 out.bin; echo; exit 1; fi
+          mv out.bin "$NAME"; file "$NAME"; ls -l "$NAME"
+      - name: Commit to image-inbox branch
+        env:
+          NAME: ${{ inputs.name }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir inbox && cd inbox
+          git init -q -b image-inbox
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth 1 origin image-inbox; then git checkout -q -B image-inbox FETCH_HEAD; fi
+          cp "../$NAME" .
+          git add -A && git commit -q -m "Voice: $NAME" && git push -q origin image-inbox
