@@ -13,6 +13,11 @@ const posts = await getPosts();
 const latest = posts.slice(0, 3);
 const terms = await getGlossary();
 const newestTerms = [...terms].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+// The homepage leads with whatever was published most recently, article or glossary entry (his rule, 5 Dec 2026),
+// so the site never looks quieter than it is.
+const latestPost = latest[0]?.data.pubDate.valueOf() ?? 0;
+const latestTerm = newestTerms[0]?.data.pubDate.valueOf() ?? 0;
+const order = latestTerm > latestPost ? ['glossary', 'writing'] : ['writing', 'glossary'];
 const faces = [
   { name: 'Nate B Jones', photo: nate }, { name: 'Brand Nat', photo: nat }, { name: 'Tunde Alao', photo: tunde },
   { name: 'Rachel Woods', photo: rachel }, { name: 'Kyle Balmer', photo: kyle },
@@ -36,47 +41,50 @@ const faces = [
     </div>
   </section>
 
-  <section class="wrap block" aria-labelledby="latest-title">
-    <div class="head-row">
-      <h2 id="latest-title">Latest writing</h2>
-      <a href={url('/writing/')}>All {posts.length} articles →</a>
-    </div>
-    <ul class="cards">
-      {latest.map((post) => (
-        <li class="card">
-          <div class="pic">
-            {post.data.image && <Image src={post.data.image.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
-          </div>
-          <div class="text">
-            <a href={url(`/writing/${post.id}/`)}><span class="title">{post.data.title}</span></a>
-            <p>{post.data.description}</p>
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap block" aria-labelledby="glossary-title">
-    <div class="head-row">
-      <h2 id="glossary-title">From the glossary</h2>
-      <a href={url('/glossary/')}>All {terms.length} terms →</a>
-    </div>
-    <p class="lede">AI concepts in plain English, some of them interactive.</p>
-    <ul class="cards">
-      {newestTerms.map((t) => (
-        <li class="card">
-          <div class="pic">
-            {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
-          </div>
-          <div class="text">
-            <a href={url(`/glossary/${t.id}/`)}><span class="title">{t.data.term}</span></a>
-            <p>{t.data.summary}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
+  {order.map((section) => section === 'writing' ? (
+    <section class="wrap block" aria-labelledby="latest-title">
+      <div class="head-row">
+        <h2 id="latest-title">Latest writing</h2>
+        <a href={url('/writing/')}>All {posts.length} articles →</a>
+      </div>
+      <ul class="cards">
+        {latest.map((post) => (
+          <li class="card">
+            <div class="pic">
+              {post.data.image && <Image src={post.data.image.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+            </div>
+            <div class="text">
+              <a href={url(`/writing/${post.id}/`)}><span class="title">{post.data.title}</span></a>
+              {post.data.badge && <span class="status">{post.data.badge}</span>}
+              <p>{post.data.description}</p>
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <section class="wrap block" aria-labelledby="glossary-title">
+      <div class="head-row">
+        <h2 id="glossary-title">Latest in the glossary</h2>
+        <a href={url('/glossary/')}>All {terms.length} terms →</a>
+      </div>
+      <p class="lede">AI concepts in plain English, some of them interactive.</p>
+      <ul class="cards">
+        {newestTerms.map((t) => (
+          <li class="card">
+            <div class="pic">
+              {t.data.visual?.kind === 'image' && <Image src={t.data.visual.src} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />}
+            </div>
+            <div class="text">
+              <a href={url(`/glossary/${t.id}/`)}><span class="title">{t.data.term}</span></a>
+              <p>{t.data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   <section class="wrap block" aria-labelledby="lexicon-title">
     <h2 id="lexicon-title">Ideas I’ve named</h2>
@@ -175,7 +183,7 @@ const faces = [
   }
   .card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); }
+  .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--img-placeholder); }
   .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .text { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
   .text a { color: var(--ink); text-decoration: none; }
@@ -184,6 +192,11 @@ const faces = [
   .title { font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; }
   .card:hover .title { color: var(--accent); }
   .text p { margin: 0.45rem 0 0.8rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.5; }
+  .status {
+    display: inline-block; width: fit-content; margin-top: 0.4rem; padding: 0.05rem 0.5rem;
+    border: 1px solid var(--rule); border-radius: 999px;
+    font-family: var(--display); font-size: 0.78rem; color: var(--ink-faint);
+  }
   .text time { margin-top: auto; font-family: var(--display); font-size: 0.85rem; color: var(--ink-faint); }
 
   /* Ideas I've named: tighter, no repeated article titles */

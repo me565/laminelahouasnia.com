@@ -2,6 +2,8 @@
 term: "Memory"
 fullName: "AI memory"
 summary: "Short notes an AI keeps about you between conversations, so you don't have to repeat yourself. Useful, until it files a passing thought as a decision."
+aka: ["AI memory"]
+noLink: ["institutional memory", "human memory"]
 group: how-ai-works
 pubDate: "2026-12-04"
 related: []

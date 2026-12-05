@@ -1,6 +1,7 @@
 ---
 term: "Human in the loop"
 summary: "Putting a person into an AI process to check its work. It feels like the safe option, but people miss rare errors, so their real value lies elsewhere."
+aka: ["HITL"]
 group: building-trust
 pubDate: "2026-12-03"
 related: []

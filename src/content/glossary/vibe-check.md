@@ -1,6 +1,7 @@
 ---
 term: "Vibe check"
 summary: "Judging an AI process by running it a couple of times and seeing if the output feels right. A fine start, but no substitute for evals."
+aka: ["vibe checks", "vibe-checking", "vibe checking"]
 group: building-trust
 pubDate: "2026-12-02"
 related: ["crisis-of-consistency"]

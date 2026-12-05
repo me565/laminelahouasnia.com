@@ -96,7 +96,7 @@ const data = JSON.stringify({
       </svg>
       <div class="settings" id="map-settings" hidden>
         <p class="settings-title">Map settings</p>
-        <label class="row check"><input type="checkbox" id="set-future" checked /> Show ideas not written yet</label>
+        <label class="row check"><input type="checkbox" id="set-future" checked /> Show ideas coming soon</label>
         <label class="row">Show only
           <select id="set-only">
             <option value="all">Everything</option>
@@ -108,11 +108,11 @@ const data = JSON.stringify({
             </optgroup>
           </select>
         </label>
-        <label class="row">Repel
+        <label class="row">Spread
           <input type="range" id="set-spacing" min="1" max="2.5" step="0.1" value="1" />
         </label>
         <label class="row">Label size
-          <input type="range" id="set-labels" min="10" max="22" step="1" value="15" />
+          <input type="range" id="set-labels" min="10" max="24" step="1" value="17" />
         </label>
         <button type="button" class="reset" id="set-reset">Reset</button>
       </div>
@@ -133,7 +133,7 @@ const data = JSON.stringify({
       <ul class="legend" aria-hidden="true">
         <li><span class="k-dot"></span>Glossary</li>
         <li><span class="k-doc"></span>Article</li>
-        <li><span class="k-ghost"></span>Not written yet</li>
+        <li><span class="k-ghost"></span>Coming soon (not written yet)</li>
         <li><span class="k-zone"></span>Shaded area: topic group</li>
         <li>Bigger shapes have more links</li>
       </ul>
@@ -196,7 +196,7 @@ const data = JSON.stringify({
 
   // Settings (Obsidian-style): which ideas show, how far apart they sit, how big the labels are.
   // Remembered per visitor; the page works the same without storage.
-  const DEFAULTS = { future: true, only: 'all', spacing: 1, labels: 15 };
+  const DEFAULTS = { future: true, only: 'all', spacing: 1, labels: 17 }; // labels: 17px since 5 Dec 2026 (was 15)
   let settings = { ...DEFAULTS };
   try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('map-settings') || '{}') }; } catch {}
   settings.spacing = Math.min(2.5, Math.max(1, Number(settings.spacing) || 1)); // older saved values could go below 1
@@ -236,7 +236,7 @@ const data = JSON.stringify({
   // Each area's push strength comes from its region's size and how many of its ideas are showing.
   let alpha = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Repel (Obsidian's name for it): how hard ideas push apart. With areas walled in, pushing harder inside
+  // Spread (was Repel, Obsidian's name; renamed 5 Dec 2026 as plainer): how hard ideas push apart. With areas walled in, pushing harder inside
   // the same walls only crushes ideas against them, so Repel spreads the whole map instead: every area's region
   // grows from the middle by the same factor, and the push inside each grows with it.
   let scale = 1, R = regions;
@@ -597,6 +597,8 @@ const data = JSON.stringify({
   if (settings.future !== DEFAULTS.future || settings.only !== DEFAULTS.only || settings.spacing !== DEFAULTS.spacing) {
     setScale(settings.spacing);
     alpha = 1; while (alpha > 0.02) { tick(); alpha *= 0.97; } declutter(); view();
+  } else {
+    declutter(); // labels are measured as drawn, so any that touch at the default size move apart once
   }
 </script>
 
@@ -658,7 +660,7 @@ const data = JSON.stringify({
   .zones { pointer-events: none; }
   .tint { fill: var(--accent); stroke: var(--accent); stroke-width: 52; stroke-linejoin: round; stroke-linecap: round; opacity: 0.07; transition: opacity 0.2s; }
   :global([data-theme='dark']) .tint { opacity: 0.1; }
-  .zone-label { font-family: var(--display); font-size: calc(var(--label-size, 15px) + 2px); font-weight: 600; fill: var(--ink-soft); text-anchor: middle; letter-spacing: 0.01em; transition: opacity 0.2s; }
+  .zone-label { font-family: var(--display); font-size: calc(var(--label-size, 17px) + 2px); font-weight: 600; fill: var(--ink-soft); text-anchor: middle; letter-spacing: 0.01em; transition: opacity 0.2s; }
   .focused .zone .tint { opacity: 0.04; }
   .focused .zone-label { opacity: 0.4; }
   .k-zone { width: 16px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -682,11 +684,14 @@ const data = JSON.stringify({
   .doc { fill: var(--paper-raised); stroke: var(--accent); stroke-width: 2.5; cursor: grab; }
   .ghost { fill: var(--paper-raised); stroke: var(--ink-faint); stroke-width: 2; stroke-dasharray: 4 3; cursor: grab; }
   .future text { fill: var(--ink-faint); font-style: italic; }
+  /* Coming-soon ideas are faded so the written ones lead, but stay visible (his call, 5 Dec 2026). */
+  .node.future { opacity: 0.55; }
+  .node.future:hover, .node.future:focus-visible, .node.future.near { opacity: 1; }
   .future:focus-visible { outline: none; }
   .future:focus-visible .ghost { stroke: var(--accent); }
   .edges line.to-future { stroke-dasharray: 5 5; }
   .node { transition: opacity 0.2s; }
-  .node text { font-family: var(--display); font-size: var(--label-size, 15px); fill: var(--ink); text-anchor: middle; }
+  .node text { font-family: var(--display); font-size: var(--label-size, 17px); fill: var(--ink); text-anchor: middle; }
   .node a { text-decoration: none; }
   .node a:hover text, .node a:focus-visible text { fill: var(--accent); text-decoration: underline; }
   .focused .node:not(.near) { opacity: 0.25; }

@@ -1,6 +1,7 @@
 ---
 term: "Context engineering"
 summary: "Deciding what an AI gets to see for a task, and how it gets there. Too little and it guesses from weaker sources; too much and the detail rots."
+aka: []
 group: how-ai-works
 pubDate: "2026-12-05"
 related: []

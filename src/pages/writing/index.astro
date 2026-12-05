@@ -26,6 +26,7 @@ const years = [...new Set(posts.map((p) => p.data.pubDate.getUTCFullYear()))];
                 <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                 <div>
                   <a href={url(`/writing/${post.id}/`)}>{post.data.title}</a>
+                  {post.data.badge && <span class="status">{post.data.badge}</span>}
                   <p>{post.data.description}</p>
                 </div>
                 {post.data.image ? (
@@ -73,5 +74,10 @@ const years = [...new Set(posts.map((p) => p.data.pubDate.getUTCFullYear()))];
     .year h2 { padding-top: 0; margin-bottom: 0.5rem; }
     li { grid-template-columns: 1fr; }
     .thumb { order: -1; margin: 0 0 0.75rem; }
+  }
+  .status {
+    display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.5rem; vertical-align: 0.15em;
+    border: 1px solid var(--rule); border-radius: 999px;
+    font-family: var(--display); font-size: 0.78rem; color: var(--ink-faint); white-space: nowrap;
   }
 </style>

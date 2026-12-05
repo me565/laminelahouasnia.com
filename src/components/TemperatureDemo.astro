@@ -80,10 +80,10 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
       </div>
 
       <div class="composer">
-        <span class="field" aria-hidden="true">{prompt}</span>
+        <span class="field" aria-hidden="true"><span class="fixed">Example prompt</span>{prompt}</span>
         <button type="button" class="again" aria-label="Run again">
           <span class="again-text">Run again</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
         </button>
       </div>
     </div>
@@ -285,9 +285,17 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
     display: flex; align-items: center; gap: 0.5rem;
     margin: 0.5rem 0.9rem 0.9rem;
     padding: 0.4rem 0.4rem 0.4rem 0.95rem;
-    border: 1px solid var(--rule);
+    border: 1px dashed var(--rule);
     border-radius: 999px;
-    background: var(--paper-raised);
+    background: color-mix(in srgb, var(--rule) 35%, transparent);
+    cursor: default;
+  }
+  /* The prompt is fixed: the box is greyed and labelled so it doesn't look typeable, and the
+     button says what it does (5 Dec 2026, after a reviewer tried to type in it). */
+  .fixed {
+    display: none; /* shown in the wide app frame, where there's room */
+    margin-right: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 999px;
+    border: 1px solid var(--rule); font-family: var(--display); font-size: 0.72rem; color: var(--ink-faint);
   }
   .field {
     flex: 1; min-width: 0;
@@ -305,7 +313,8 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
   }
   .again:hover { background: var(--accent-hover); }
   .again svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .again-text { display: none; }
+  .again { padding: 0 0.85rem 0 0.7rem; }
+  .again-text { display: inline; }
 
   .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
 
@@ -366,6 +375,7 @@ const mark = 'M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 2
     .composer { margin: 0.75rem 1.5rem 1.1rem; border-radius: 14px; padding: 0.5rem 0.5rem 0.5rem 1rem; }
     .again { padding: 0 0.9rem; border-radius: 10px; }
     .again-text { display: inline; }
+    .fixed { display: inline; }
   }
 
   /* Roomy desktop: the two sliders sit side by side in the top bar */

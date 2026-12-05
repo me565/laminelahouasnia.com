@@ -1,6 +1,7 @@
 ---
 term: "AI slop"
 summary: "AI output made without care, attention or expertise. Even when the content is sound, the giveaways tell people nobody bothered, so they stop reading."
+aka: ["slop"]
 group: where-it-goes-wrong
 pubDate: "2026-12-03"
 visual:

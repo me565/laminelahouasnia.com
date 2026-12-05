@@ -1,6 +1,7 @@
 ---
 term: "Guardrails"
 summary: "The safety barriers around an AI system that stop anything too risky from happening. The best ones are aimed at the most likely risks, with a final check on what comes out."
+aka: ["guardrail", "guard rails"]
 group: building-trust
 pubDate: "2026-12-03"
 related: []

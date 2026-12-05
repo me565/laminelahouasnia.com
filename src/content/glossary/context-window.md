@@ -1,6 +1,7 @@
 ---
 term: "Context window"
 summary: "Everything an AI can hold in mind at once while it works. When it fills up, the oldest details get squeezed, summarised or dropped."
+aka: ["context length"]
 group: how-ai-works
 pubDate: "2026-12-02"
 related: []

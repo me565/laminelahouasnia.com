@@ -1,6 +1,7 @@
 ---
 term: "Hallucination"
 summary: "When an AI states something false with complete confidence. It sounds exactly as sure as the parts that are true, which is what makes it dangerous."
+aka: ["hallucinate", "hallucinates", "hallucinated", "hallucinating"]
 group: where-it-goes-wrong
 pubDate: "2026-12-02"
 related: ["the-plausibility-trap", "humans-are-terrible-fact-checkers"]

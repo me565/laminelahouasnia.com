@@ -76,6 +76,11 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+/* While a picture loads, its space shows a soft violet tint instead of a black box or a blank gap
+   (5 Dec 2026). Derived from the accent, so no new colour; follows light and dark mode. */
+:root { --img-placeholder: color-mix(in srgb, var(--accent) 12%, var(--paper-raised)); }
+main img { background-color: var(--img-placeholder); }
+main .hero img { background-color: transparent; } /* the feathered portrait sits on its own dark band */
 
 a {
   color: var(--accent);
@@ -175,3 +180,34 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
   /* Figures that normally break out wider than the text keep to the text column when the panel sits beside it. */
   .with-side figure.demo { width: 100%; }
 }
+
+/* Glossary links inside articles and entries (added at build by scripts/glossary-links.mjs, 5 Dec 2026).
+   A quieter dotted underline than ordinary links, so a page full of terms doesn't shout. */
+.prose a.gloss {
+  color: inherit;
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.22em;
+}
+.prose a.gloss:hover, .prose a.gloss[aria-expanded='true'] { color: var(--accent); text-decoration-style: solid; }
+
+/* The card that shows a term's one-line summary on hover, focus or tap. */
+.gloss-card {
+  position: absolute;
+  z-index: 60;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.85rem 1rem 0.9rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.gloss-card[hidden] { display: none; }
+.gloss-card .gc-term { display: block; font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+.gloss-card p { margin: 0 0 0.55rem; color: var(--ink-soft); }
+.gloss-card a { font-family: var(--display); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.gloss-card a:hover { text-decoration: underline; }

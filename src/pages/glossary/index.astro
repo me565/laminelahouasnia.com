@@ -1,12 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { Image } from 'astro:assets';
-import { getGlossary, url, formatDate, GLOSSARY_GROUPS } from '../../lib/site';
+import GlossaryCard from '../../components/GlossaryCard.astro';
+import { getGlossary, url, GLOSSARY_GROUPS, LEARNING_PATH } from '../../lib/site';
 
 const terms = await getGlossary();
 // One section per topic. His named ideas sit in their topic like any other entry, with a "Named by me" badge
 // (his call, 5 Dec 2026: a tag, not a topic).
 const groups = GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id) })).filter((g) => g.terms.length);
+// Learning path: every published entry sits in exactly one level, in reading order (LEARNING_PATH in site.ts).
+const bySlug = new Map(terms.map((t) => [t.id, t]));
+const placed = LEARNING_PATH.flatMap((l) => l.slugs as readonly string[]);
+const missing = terms.filter((t) => !placed.includes(t.id)).map((t) => t.id);
+const twice = placed.filter((s, i) => placed.indexOf(s) !== i);
+if (missing.length || twice.length) {
+  throw new Error(
+    `Glossary learning path (LEARNING_PATH in src/lib/site.ts): ` +
+      (missing.length ? `place ${missing.join(', ')} in a level, in reading order. ` : '') +
+      (twice.length ? `${twice.join(', ')} appears more than once.` : ''),
+  );
+}
+let stepNo = 0;
+// Drafts and unpublished slugs drop out quietly; numbering runs across the whole path.
+const levels = LEARNING_PATH.map((l) => ({ ...l, terms: (l.slugs as readonly string[]).filter((s) => bySlug.has(s)).map((s) => ({ t: bySlug.get(s)!, step: ++stepNo })) }));
+const newest = [...terms].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.term.localeCompare(b.data.term));
 const namedCount = terms.filter((t) => t.data.named).length;
 const site = Astro.site!;
 const pageUrl = new URL(url('/glossary/'), site).href;
@@ -31,51 +47,87 @@ const termSetSchema = {
     <h1>Glossary</h1>
     <p class="lede">
       AI concepts in plain English, the way I explain them to clients and colleagues. No maths, just what each idea is,
-      how it works and where it falls short.
+      how it works and where it falls short. New to AI? Follow the path from step 1.
     </p>
 
-    <nav class="jump" aria-label="Glossary groups">
-      {groups.map((g) => (
-        <a href={`#${g.id}`}>{g.name} <span class="count">{g.terms.length}</span></a>
-      ))}
-    </nav>
-    {namedCount > 0 && <p class="named-note"><span class="badge">Named by me</span> marks the {namedCount} ideas I gave a name to, after running into them with no name yet.</p>}
+    <div class="views">
+      <span class="views-label" id="views-label">Show</span>
+      <div class="seg" role="group" aria-labelledby="views-label">
+        <button type="button" data-view="path" aria-pressed="true">Learning path</button>
+        <button type="button" data-view="topic" aria-pressed="false">By topic</button>
+        <button type="button" data-view="az" aria-pressed="false">A to Z</button>
+        <button type="button" data-view="newest" aria-pressed="false">Newest</button>
+      </div>
+    </div>
 
-    {groups.map((g) => (
-      <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
-        <h2 id={`${g.id}-h`}>{g.name}</h2>
-        <p class="intro">{g.intro}</p>
-        <ul class="cards">
-          {g.terms.map((t) => {
-            const pic = t.data.visual?.kind === 'image' ? t.data.visual.src : undefined;
-            return (
-              <li class="card">
-                <div class="pic">
-                  {pic ? (
-                    <Image src={pic} alt="" widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px" />
-                  ) : (
-                    <div class="fallback" aria-hidden="true">
-                      <svg viewBox="50 130 400 260"><path d="M 70 270 L 100 150 L 134 365 L 170 175 L 200 330 L 228 215 L 252 256 L 398 256" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" /><circle cx="410" cy="256" r="36" fill="currentColor" /></svg>
-                    </div>
-                  )}
-                </div>
-                <div class="text">
-                  <a href={url(`/glossary/${t.id}/`)}>
-                    <span class="term">{t.data.term}</span>
-                    {t.data.fullName && <span class="full">{t.data.fullName}</span>}
-                  </a>
-                  {t.data.named && <span class="badge">Named by me</span>}
-                  <p>{t.data.summary}</p>
-                  <time datetime={(t.data.updated ?? t.data.pubDate).toISOString()}>{formatDate(t.data.updated ?? t.data.pubDate)}</time>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+    <div class="view" data-view="path">
+      <nav class="jump" aria-label="Learning path levels">
+        {levels.map((l, i) => (
+          <a href={`#${l.id}`}>{i + 1}. {l.name} <span class="count">{l.terms.length}</span></a>
+        ))}
+      </nav>
+      {levels.map((l, i) => (
+        <section class="group" id={l.id} aria-labelledby={`${l.id}-h`}>
+          <p class="level-label">Level {i + 1}</p>
+          <h2 id={`${l.id}-h`}>{l.name}</h2>
+          <p class="intro">{l.intro}</p>
+          <ol class="cards">{l.terms.map(({ t, step }) => <GlossaryCard t={t} step={step} />)}</ol>
+        </section>
+      ))}
+    </div>
+
+    <div class="view" data-view="topic" hidden>
+      <nav class="jump" aria-label="Glossary groups">
+        {groups.map((g) => (
+          <a href={`#${g.id}`}>{g.name} <span class="count">{g.terms.length}</span></a>
+        ))}
+      </nav>
+      {namedCount > 0 && <p class="named-note"><span class="badge">Named by me</span> marks the {namedCount} ideas I gave a name to, after running into them with no name yet.</p>}
+      {groups.map((g) => (
+        <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <h2 id={`${g.id}-h`}>{g.name}</h2>
+          <p class="intro">{g.intro}</p>
+          <ul class="cards">{g.terms.map((t) => <GlossaryCard t={t} />)}</ul>
+        </section>
+      ))}
+    </div>
+
+    <div class="view" data-view="az" hidden>
+      <ul class="cards flat">{terms.map((t) => <GlossaryCard t={t} />)}</ul>
+    </div>
+
+    <div class="view" data-view="newest" hidden>
+      <ul class="cards flat">{newest.map((t) => <GlossaryCard t={t} />)}</ul>
+    </div>
   </div>
 </Base>
+
+<script>
+  // View switch. The choice is remembered per visitor; #topic, #az or #newest in the address opens that view.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.seg button')];
+  const views = [...document.querySelectorAll<HTMLElement>('.view')];
+  const valid = ['path', 'topic', 'az', 'newest'];
+  const show = (v: string) => {
+    if (!valid.includes(v)) v = 'path';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    views.forEach((el) => (el.hidden = el.dataset.view !== v));
+  };
+  let start = location.hash.slice(1);
+  if (!valid.includes(start)) {
+    // A jump link like #how-ai-works opens the view that holds that section.
+    const target = start && document.getElementById(start);
+    const holder = target?.closest<HTMLElement>('.view')?.dataset.view;
+    if (holder) start = holder;
+    else { try { start = localStorage.getItem('glossary-view') ?? 'path'; } catch { start = 'path'; } }
+  }
+  show(start);
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      show(b.dataset.view!);
+      try { localStorage.setItem('glossary-view', b.dataset.view!); } catch {}
+    }),
+  );
+</script>
 
 <style>
   .page { padding-top: clamp(2rem, 6vw, 4rem); }
@@ -99,8 +151,8 @@ const termSetSchema = {
   }
   .jump a:hover { border-color: var(--accent); color: var(--ink); }
   .count { font-size: 0.8rem; color: var(--ink-faint); }
-  .badge {
-    display: inline-block; width: fit-content; margin-top: 0.45rem;
+  .named-note .badge {
+    display: inline-block; width: fit-content;
     padding: 0.1rem 0.55rem; border: 1px solid var(--accent); border-radius: 999px;
     font-family: var(--display); font-size: 0.78rem; font-weight: 600; color: var(--accent); white-space: nowrap;
   }
@@ -122,51 +174,19 @@ const termSetSchema = {
   @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
 
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); }
-  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .fallback { width: 100%; height: 100%; display: grid; place-items: center; color: #b49ad9; }
-  .fallback svg { width: 34%; height: auto; }
-
-  .text { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
-  .text a {
-    font-family: var(--display);
-    color: var(--ink);
-    text-decoration: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 0.6rem;
+  /* View switch (his pick, 5 Dec 2026): learning path by default, then by topic, A to Z, newest. */
+  .views { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 2rem; font-family: var(--display); }
+  .views-label { color: var(--ink-faint); font-size: 0.95rem; }
+  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 999px; padding: 0.2rem; gap: 0.15rem; }
+  .seg button {
+    border: 0; border-radius: 999px; background: none; color: var(--ink-soft); cursor: pointer;
+    font: inherit; font-size: 0.95rem; padding: 0.35rem 0.9rem;
   }
-  /* The whole card is the link. */
-  .text a::after { content: ''; position: absolute; inset: 0; }
-  .text a:focus-visible { outline: none; }
-  .term { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
-  .card:hover .term { color: var(--accent); }
-  .full { font-size: 0.9rem; color: var(--ink-faint); }
-  .text p {
-    margin: 0.45rem 0 0.9rem;
-    color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  time {
-    margin-top: auto;
-    font-family: var(--display);
-    font-size: 0.85rem;
-    color: var(--ink-faint);
-  }
-  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed='true'] { background: var(--accent); color: var(--paper); }
+  .seg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .view[hidden] { display: none; }
+  .level-label { font-family: var(--display); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.3rem; }
+  .flat { margin-top: 2rem; }
 </style>

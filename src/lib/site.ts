@@ -56,6 +56,36 @@ export const GLOSSARY_GROUPS = [
 export const NAMED_SECTION = { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' };
 export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
 
+// Learning path (his pick, 5 Dec 2026): the Glossary's default view, three levels read in order, simplest first.
+// Every published entry must appear here exactly once (the build fails otherwise), so placing a new entry in
+// the path is part of publishing it. The first few Foundations entries double as the "start here" trail.
+export const LEARNING_PATH = [
+  {
+    id: 'foundations',
+    name: 'Foundations',
+    intro: 'Start here. How an AI reads, picks its words and gets things wrong, in the order I’d explain them.',
+    slugs: ['context-window', 'temperature-and-top-p', 'hallucination', 'sycophancy', 'rag', 'memory'],
+  },
+  {
+    id: 'building',
+    name: 'Building with AI',
+    intro: 'Putting AI to work: agents, the set-ups that make them reliable, and how to check what they do.',
+    slugs: [
+      'agentic-ai', 'action-layer', 'context-engineering', 'progressive-disclosure', 'skills', 'plugins',
+      'vibe-check', 'evals', 'loop-engineering', 'guardrails', 'human-in-the-loop', 'prompt-injection',
+    ],
+  },
+  {
+    id: 'big-ideas',
+    name: 'Big ideas',
+    intro: 'The bigger picture: what AI does to research, to work and to the people doing it. Most of my named ideas live here.',
+    slugs: [
+      'slot-machine-effect', 'plausibility-trap', 'symmetry-tax', 'ai-slop', 'model-collapse', 'velocity-sickness',
+      'secret-cyborgs', 'insight-engineers', 'data-as-a-moat', 'authorised-intruders',
+    ],
+  },
+] as const;
+
 export async function getGlossary() {
   const terms = await getCollection('glossary', ({ data }) => !data.draft);
   // A leading "The" is ignored, so The Plausibility Trap sorts under P.

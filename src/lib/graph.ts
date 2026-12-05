@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { getCollection } from 'astro:content';
 import connections from '../data/connections.json';
 import { getGlossary, getPosts, url, GLOSSARY_GROUPS, type GlossaryGroupId } from './site';
+import { smartQuotes } from './typography';
 
 // Fingerprint of what a piece says: its title, its one-line summary and its text.
 // Images, dates and other front matter don't count, so they can change freely.
@@ -42,7 +43,7 @@ export async function getGraph() {
     ...posts.map((p) => ({
       id: `writing/${p.id}`,
       kind: 'writing' as const,
-      label: labels[`writing/${p.id}`] ?? p.data.title,
+      label: smartQuotes(labels[`writing/${p.id}`] ?? p.data.title),
       title: p.data.title,
       href: url(`/writing/${p.id}/`),
       area: areas[`writing/${p.id}`],
@@ -84,8 +85,9 @@ export async function getGraph() {
 
   const future: FutureNode[] = (connections.future as { id: string; label: string; source: 'named' | 'mentioned'; area: Area }[]).map((f) => ({
     ...f,
+    label: smartQuotes(f.label),
     kind: 'future' as const,
-    title: `${f.label} (not written yet)`,
+    title: `${smartQuotes(f.label)} (not written yet)`,
     href: null,
   }));
   const futureIds = new Set(future.map((f) => f.id));
@@ -99,7 +101,8 @@ export async function getGraph() {
   const allIds = new Set(Object.keys(reviewed));
   const links: GraphLink[] = []; // between real pages: shown in the panel and on the map
   const futureLinks: GraphLink[] = []; // from a real page or another future topic to a future topic: map only
-  for (const l of connections.links as GraphLink[]) {
+  for (const raw of connections.links as GraphLink[]) {
+    const l = { ...raw, why: smartQuotes(raw.why) }; // curly quotes, like the rest of the site
     for (const id of [l.a, l.b]) if (!allIds.has(id) && !byId.has(id) && !futureIds.has(id)) problems.push(`Link points to unknown piece ${id}.`);
     if (futureIds.has(l.a) && byId.has(l.b)) problems.push(`Put the future topic second in the link ${l.a} - ${l.b}.`);
     if (byId.has(l.a) && byId.has(l.b)) links.push(l);
@@ -223,8 +226,9 @@ export function layout(nodes: { id: string; label: string; area: Area }[], links
   const lbox = (n: { id: string; label: string }) => {
     const lines = wrap(n.label, 18);
     const r = (n.id.startsWith('future/') ? 6 : 8) + (degree.get(n.id) ?? 0) * 1.6;
-    const top = r + 6, bottom = r + 20 + lines.length * 19 + 4;
-    const w = Math.max(Math.max(...lines.map((l) => l.length)) * 8.2 + 24, r * 2 + 12);
+    // Sized for the map's default 17px labels (5 Dec 2026; was 15px, 8.2px a character, 19px a line).
+    const top = r + 6, bottom = r + 20 + lines.length * 21.5 + 4;
+    const w = Math.max(Math.max(...lines.map((l) => l.length)) * 9.3 + 24, r * 2 + 12);
     return { w, h: top + bottom, dy: (bottom - top) / 2 };
   };
   for (let round = 0; round < 3000; round++) {

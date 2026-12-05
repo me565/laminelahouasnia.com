@@ -2,6 +2,7 @@
 title: "The Reliability Gap Has Closed. Why We're Hiring an AI Knowledge Architect."
 description: "Frontier models are now reliable enough to carry institutional processes. The advantage goes to organisations that codify their expertise into governed, reusable skills."
 pubDate: "2026-04-24"
+badge: "Role closed"
 originalUrl: "https://www.linkedin.com/pulse/reliability-gap-has-closed-why-were-hiring-ai-lamine-lahouasnia-bfejc/"
 image:
   src: ../../assets/writing/reliability-gap-ai-knowledge-architect.png

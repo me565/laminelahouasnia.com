@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
     ...terms.map((t) => ({
       kind: 'Glossary',
       title: t.data.term,
-      sub: t.data.fullName,
+      sub: [t.data.fullName, ...t.data.aka].filter(Boolean).join(' · '),
       summary: t.data.summary,
       url: url(`/glossary/${t.id}/`),
       text: plain(t.body),

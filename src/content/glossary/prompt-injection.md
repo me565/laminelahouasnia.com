@@ -1,6 +1,7 @@
 ---
 term: "Prompt injection"
 summary: "Hiding instructions inside something an AI reads, so it follows a stranger's orders instead of yours. The bigger the AI's powers, the bigger the risk."
+aka: ["prompt injections", "injection attack"]
 group: where-it-goes-wrong
 pubDate: "2026-12-02"
 related: ["three-ai-predictions-2026"]

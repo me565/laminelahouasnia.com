@@ -1,18 +1,24 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { smartQuotes } from './lib/typography';
+
+// Front-matter text shown on the page: straight quotes become curly ones on every build.
+const text = () => z.string().transform(smartQuotes);
 
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
   schema: ({ image }) => z.object({
-    title: z.string(),
-    description: z.string(),
+    title: text(),
+    description: text(),
     pubDate: z.coerce.date(),
     // Where the piece first appeared, if it was published elsewhere first.
     originalUrl: z.string().url().optional(),
     // When the site text was rewritten to remove AI-writing habits (Dec 2026). The original,
     // with the cut habits marked, lives at src/content/writing-original/<same slug>.md.
     rewritten: z.coerce.date().optional(),
+    // A small status label shown beside the title in lists and on the page, e.g. "Role closed" (5 Dec 2026).
+    badge: z.string().optional(),
     // Lead illustration (file in src/assets/writing/, named after the article).
     image: z.object({ src: image(), alt: z.string() }).optional(),
     draft: z.boolean().default(false),
@@ -23,9 +29,15 @@ const writing = defineCollection({
 const glossary = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/glossary' }),
   schema: ({ image }) => z.object({
-    term: z.string(), // as shown in the list, e.g. "RAG"
-    fullName: z.string().optional(), // e.g. "Retrieval-augmented generation"
-    summary: z.string(), // one plain sentence for the list and search results
+    term: text(), // as shown in the list, e.g. "RAG"
+    fullName: text().optional(), // e.g. "Retrieval-augmented generation"
+    summary: text(), // one plain sentence for the list and search results
+    // Also known as (required, his rule, 5 Dec 2026): other names and spellings a reader might use, e.g.
+    // ["LLM hallucination", "hallucinations"]. Used to link the term wherever it's mentioned on the site and
+    // to help search. Write [] only after checking there really are none.
+    aka: z.array(z.string()),
+    // Phrases where the word means something else and must not link here, e.g. "institutional memory".
+    noLink: z.array(z.string()).default([]),
     group: z.enum(['how-ai-works', 'where-it-goes-wrong', 'building-trust', 'ai-at-work']), // the topic; see GLOSSARY_GROUPS in src/lib/site.ts
     named: z.boolean().default(false), // one of his own named ideas: a tag, not a topic (his call, 5 Dec 2026)
     pubDate: z.coerce.date(),

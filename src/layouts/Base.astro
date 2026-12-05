@@ -5,7 +5,7 @@ import { SITE, personSchema, url } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
-  current?: 'home' | 'writing' | 'glossary' | 'map' | 'about';
+  current?: 'home' | 'writing' | 'glossary' | 'map' | 'about' | 'influences' | 'quotes';
   type?: 'website' | 'article';
   /** Path of the share image, e.g. "/og/my-article.png". */
   image?: string;
@@ -112,6 +112,13 @@ const jsonLd = JSON.stringify({
           <a href={url('/glossary/')} aria-current={current === 'glossary' ? 'page' : undefined}>Glossary</a>
           <a href={url('/map/')} aria-current={current === 'map' ? 'page' : undefined}>Concept map</a>
           <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+          <details class="more" data-current={current === 'influences' || current === 'quotes' ? '' : undefined}>
+            <summary>More<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg></summary>
+            <div class="more-menu">
+              <a href={url('/influences/')} aria-current={current === 'influences' ? 'page' : undefined}>Who I learn from</a>
+              <a href={url('/quotes/')} aria-current={current === 'quotes' ? 'page' : undefined}>Who really said it</a>
+            </div>
+          </details>
         </nav>
         <div class="tools">
           <button class="icon-btn" type="button" id="search-open" aria-label="Search the site" title="Search (press /)">
@@ -132,7 +139,7 @@ const jsonLd = JSON.stringify({
         <button class="close" value="close" aria-label="Close search">Esc</button>
       </form>
       <ul id="search-results" role="listbox" aria-label="Results"></ul>
-      <p id="search-empty" hidden>Nothing found. Try a shorter word.</p>
+      <p id="search-empty" hidden>Nothing found. Try a shorter word, or start with the <a href={url('/glossary/')}>glossary’s learning path</a>.</p>
     </dialog>
 
     <main id="main">
@@ -146,7 +153,7 @@ const jsonLd = JSON.stringify({
           <a href={url('/influences/')}>Who I learn from</a>
           <a href={url('/quotes/')}>Who really said it</a>
           <a href={SITE.linkedin}>LinkedIn</a>
-          <a href={url('/rss.xml')}>RSS feed</a>
+          <a href={url('/rss.xml')} title="Paste this link into a feed reader app to get new articles as they're published">RSS feed <span class="rss-hint">(follow in a feed reader)</span></a>
         </p>
       </div>
     </footer>
@@ -178,6 +185,13 @@ const jsonLd = JSON.stringify({
   header.addEventListener('focusin', () => { header.classList.remove('is-hidden'); setOffset(true); });
   setOffset(true);
 
+  // "More" menu in the header: closes on a click elsewhere or Esc.
+  const more = document.querySelector<HTMLDetailsElement>('details.more');
+  if (more) {
+    document.addEventListener('click', (e) => { if (more.open && !more.contains(e.target as Node)) more.open = false; });
+    more.addEventListener('keydown', (e) => { if (e.key === 'Escape') { more.open = false; more.querySelector('summary')!.focus(); } });
+  }
+
   // Theme toggle
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle')!;
@@ -204,11 +218,35 @@ const jsonLd = JSON.stringify({
     if (items) return;
     try { items = await (await fetch(dialog.dataset.index!)).json(); } catch { items = []; }
   }
+  // Close-enough spelling (5 Dec 2026): a word that isn't found exactly can still match a word in a title,
+  // other name or summary that is one letter off (two for longer words), so "halucination" finds Hallucination.
+  function near(a: string, b: string, max: number) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        best = Math.min(best, cur[j]);
+      }
+      if (best > max) return false;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  const fuzzy = (w: string, text: string) => {
+    if (w.length < 4) return false;
+    const max = w.length >= 8 ? 2 : 1;
+    // compare with whole words, and with the start of longer words ("halucin" → "hallucination")
+    return text.split(/[^a-z0-9]+/).some((t) => t.length >= 3 && (near(w, t, max) || (t.length > w.length && near(w, t.slice(0, w.length + 1), max))));
+  };
   function score(it: Item, words: string[]) {
     const title = norm(it.title + ' ' + (it.sub ?? '')), summary = norm(it.summary), text = norm(it.text);
     let total = 0;
     for (const w of words) {
-      const s = (title.includes(w) ? 6 : 0) + (summary.includes(w) ? 3 : 0) + (text.includes(w) ? 1 : 0);
+      let s = (title.includes(w) ? 6 : 0) + (summary.includes(w) ? 3 : 0) + (text.includes(w) ? 1 : 0);
+      if (!s) s = fuzzy(w, title) ? 4 : fuzzy(w, summary) ? 2 : 0;
       if (!s) return 0;
       total += s;
     }
@@ -262,6 +300,74 @@ const jsonLd = JSON.stringify({
     }
   });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  // Glossary hover cards (5 Dec 2026). Hover or focus a linked term to see its one-line summary. On touch
+  // screens the first tap shows the card (with a "Read more" link) and a second tap follows the link.
+  const glossLinks = document.querySelectorAll<HTMLAnchorElement>('a.gloss');
+  if (glossLinks.length) {
+    const card = document.createElement('div');
+    card.className = 'gloss-card';
+    card.hidden = true;
+    card.setAttribute('role', 'tooltip');
+    card.id = 'gloss-card';
+    document.body.append(card);
+    const canHover = window.matchMedia('(hover: hover)');
+    let current: HTMLAnchorElement | null = null;
+    let tapped: HTMLAnchorElement | null = null;
+    let lastPointer = '';
+    let hideTimer = 0;
+    const place = (a: HTMLAnchorElement) => {
+      const r = a.getBoundingClientRect();
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
+      const below = r.bottom + 8 + h < window.innerHeight || r.top - 8 - h < 0;
+      card.style.left = `${left + window.scrollX}px`;
+      card.style.top = `${(below ? r.bottom + 8 : r.top - 8 - h) + window.scrollY}px`;
+    };
+    const show = (a: HTMLAnchorElement) => {
+      clearTimeout(hideTimer);
+      if (current && current !== a) current.removeAttribute('aria-expanded');
+      current = a;
+      card.innerHTML = '';
+      const t = document.createElement('span'); t.className = 'gc-term'; t.textContent = a.dataset.term ?? a.textContent;
+      const p = document.createElement('p'); p.textContent = a.dataset.summary ?? '';
+      const more = document.createElement('a'); more.href = a.href; more.textContent = 'Read more →';
+      card.append(t, p, more);
+      card.hidden = false;
+      a.setAttribute('aria-expanded', 'true');
+      a.setAttribute('aria-describedby', 'gloss-card');
+      place(a);
+    };
+    const hide = (now = false) => {
+      clearTimeout(hideTimer);
+      const go = () => { card.hidden = true; current?.removeAttribute('aria-expanded'); current = null; tapped = null; };
+      if (now) go(); else hideTimer = window.setTimeout(go, 180);
+    };
+    glossLinks.forEach((a) => {
+      a.addEventListener('mouseenter', () => { if (canHover.matches) show(a); });
+      a.addEventListener('mouseleave', () => { if (canHover.matches) hide(); });
+      a.addEventListener('focus', () => show(a));
+      a.addEventListener('blur', () => { if (lastPointer === 'mouse' || lastPointer === '') hide(); });
+      a.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+      a.addEventListener('click', (e) => {
+        // Mouse and keyboard follow the link. A finger gets the card first; a second tap follows it.
+        if (lastPointer === 'mouse' || lastPointer === '' || tapped === a) return;
+        e.preventDefault();
+        tapped = a;
+        show(a);
+      });
+    });
+    card.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    card.addEventListener('mouseleave', () => hide());
+    card.addEventListener('focusin', () => clearTimeout(hideTimer));
+    card.addEventListener('focusout', () => hide());
+    document.addEventListener('click', (e) => {
+      const el = e.target as HTMLElement;
+      if (current && !el.closest('a.gloss') && !el.closest('.gloss-card')) hide(true);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(true); });
+    window.addEventListener('resize', () => { if (current) place(current); });
+  }
   document.addEventListener('keydown', (e) => {
     const typing = (e.target as HTMLElement).closest('input, textarea, [contenteditable]');
     if (dialog.open) return;
@@ -338,7 +444,7 @@ const jsonLd = JSON.stringify({
     --dot: 0.315em;
     padding-right: calc(var(--line-out) + var(--dot) / 2);
   }
-  nav { display: flex; gap: 1.5rem; margin-left: auto; }
+  nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
   @media (max-width: 420px) {
     .brand { font-size: 0.98rem; }
     nav { gap: 0.9rem; }
@@ -366,6 +472,32 @@ const jsonLd = JSON.stringify({
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
+  /* "More" dropdown (5 Dec 2026): side pages one click away without crowding the menu. */
+  .more { position: relative; }
+  .more summary {
+    list-style: none; cursor: pointer; color: var(--ink-soft); font-size: 1rem;
+    display: inline-flex; align-items: center; gap: 0.25rem;
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:hover, .more[open] summary, .more[data-current] summary { color: var(--ink); }
+  .more[data-current] summary { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  .chev { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+  .more[open] .chev { transform: rotate(180deg); }
+  .more-menu {
+    position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60;
+    display: grid; min-width: 12rem; padding: 0.35rem;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.15);
+  }
+  .more-menu a { padding: 0.5rem 0.75rem; border-radius: 6px; white-space: nowrap; }
+  .more-menu a:hover, .more-menu a[aria-current='page'] { background: var(--paper); text-decoration: none; }
+  @media (max-width: 480px) {
+    /* One row on phones: the five menu items share the width and never wrap. */
+    nav { justify-content: space-between; gap: 0.5rem; }
+    nav a, .more summary { white-space: nowrap; font-size: 0.92rem; }
+  }
+  @media (max-width: 380px) { nav a, .more summary { font-size: 0.84rem; } }
+  .rss-hint { color: var(--ink-faint); }
   .tools { display: flex; gap: 0.25rem; margin-left: -0.5rem; }
   .icon-btn {
     display: grid;

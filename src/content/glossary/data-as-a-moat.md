@@ -1,6 +1,7 @@
 ---
 term: "Data as a moat"
 summary: "When everyone has the same AI, the data only you can get becomes what sets you apart. It lasts only while you keep producing new data that no low-cost team or swarm of agents could rebuild."
+aka: ["data moat"]
 group: ai-at-work
 pubDate: "2026-12-03"
 related: []

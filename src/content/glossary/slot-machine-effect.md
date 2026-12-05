@@ -1,6 +1,7 @@
 ---
 term: "The Slot Machine Effect"
 summary: "Gen AI gives a different answer each time you ask. That's welcome in creative work and a real problem when you need the same fact every time."
+aka: ["slot machine"]
 group: where-it-goes-wrong
 named: true                                 # one of his own named ideas (shown under Ideas I've named)
 pubDate: "2026-12-04"
