@@ -1,0 +1,29 @@
+---
+term: "Plugins"
+summary: "A package that installs everything an AI needs for a job in one go: the skills, the connectors they use and the checks that must always run, so everyone works from the same set-up."
+group: how-ai-works
+pubDate: "2026-12-05"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/plugins.png
+  alt: "Three identical restaurant fronts in a row. The first two show the same pasta dish in the window; the third is empty, with a small violet box on its doorstep. A delivery van parked at the kerb has a dashed line running past all three doors to the box."
+  caption: "Same box from head office, same supplier van, so the new branch will serve the same dish as the other two."
+draft: false
+---
+
+import PluginDemo from '../../components/PluginDemo.astro';
+
+A plugin is a package you install in one go. In my head it's a folder you put [skills](/glossary/skills/) inside, so a set of skills that belong together travel as one, and they can call on each other from within it. It can carry more than skills, though: the connectors those skills need to reach other systems, shortcuts that start a job, specialist helpers the AI can hand work to, and hooks, the checks that run every time. Anthropic made plugins its [standard way](https://www.anthropic.com/news/claude-code-plugins) to bundle and share a Claude Code set-up in October 2025, and its other tools now use them too.
+
+If a skill is a recipe, a connector is the account with a supplier. The recipe says "fresh fish", but it can't get you any; the account with the fishmonger can. Hand the same recipe from kitchen to kitchen and each one still buys from its own suppliers and skips different checks, so the dish comes out a little different every time. A plugin is the franchise pack head office sends to a new branch: the recipe book, the supplier accounts and the house rules, all set up at once. Every branch buys from the same suppliers and follows the same rules, which takes away most of the reasons for the food to drift.
+
+The line between a skill and a plugin is blurrier than it sounds. A skill can already tell the AI to use a connector, but only if someone has set that connector up. A plugin brings the connection with it. Connectors can now carry their own skills too, a bit like the fishmonger putting a recipe card in with the fish.
+
+In my own work, we built a research agent this way. Each task it handles, such as desk research or transcribing interviews, became its own skill, and the skills were bundled into one plugin. The next step is adding connectors to our own data, so every researcher works from the same source.
+
+Most of what a plugin does is packaging, and that's also its limit. The skills inside still behave like any skill: usually followed, now and then missed, for the same reason AI answers vary from one go to the next (the [Slot Machine Effect](/glossary/slot-machine-effect/)). The part that runs whatever the AI decides is the hook, like the head chef checking every plate at the pass. If a step has to happen every single time, that's where it belongs.
+
+Try it below. Cook the same order in three branches with the <span class="ctl">recipe only</span>, then with the <span class="ctl">franchise pack</span>, and watch whether the plates line up. The <span class="ctl-2">suppliers</span> and the <span class="ctl-2">taste check</span> are what change.
+
+<PluginDemo />

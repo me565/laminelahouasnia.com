@@ -60,7 +60,8 @@
     "glossary/loop-engineering": "215a4c2a74b8",
     "glossary/memory": "e002634ee65b",
     "glossary/progressive-disclosure": "8243e7420a6d",
-    "glossary/skills": "e6ef27d42463"
+    "glossary/skills": "e6ef27d42463",
+    "glossary/plugins": "553f2f4200e3"
   },
   "links": [
     {
@@ -655,18 +656,13 @@
     },
     {
       "a": "glossary/skills",
-      "b": "future/plugins",
-      "why": "Plugins bundle skills and tools"
+      "b": "glossary/plugins",
+      "why": "A plugin bundles skills that belong together"
     },
     {
-      "a": "glossary/action-layer",
-      "b": "future/plugins",
-      "why": "The tools that give AI hands"
-    },
-    {
-      "a": "future/mcp",
-      "b": "future/plugins",
-      "why": "How plugins connect AI to other apps"
+      "a": "glossary/plugins",
+      "b": "future/mcp",
+      "why": "Connectors are the supplier accounts in the pack"
     },
     {
       "a": "glossary/prompt-injection",
@@ -890,7 +886,7 @@
     },
     {
       "a": "glossary/progressive-disclosure",
-      "b": "future/plugins",
+      "b": "glossary/plugins",
       "why": "Plugins add capabilities without filling the context"
     },
     {
@@ -917,6 +913,11 @@
       "a": "glossary/skills",
       "b": "future/mcp",
       "why": "Skills reach tools through connectors"
+    },
+    {
+      "a": "glossary/plugins",
+      "b": "future/hooks",
+      "why": "The one part of a plugin that runs every time"
     }
   ],
   "future": [
@@ -1109,12 +1110,6 @@
     {
       "id": "future/grounding",
       "label": "Grounding",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
-      "id": "future/plugins",
-      "label": "Plugins",
       "source": "named",
       "area": "how-ai-works"
     },

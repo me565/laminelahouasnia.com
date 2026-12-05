@@ -1,0 +1,175 @@
+---
+// Interactive: a plugin as a franchise pack (his analogy, 5 Dec 2026). The same order is cooked in
+// three branches. With the recipe only (a skill handed from kitchen to kitchen), each branch buys
+// from its own suppliers and sometimes skips the taste check, so the plates drift apart. With the
+// franchise pack (a plugin), every branch gets the recipe, the same supplier accounts (connectors)
+// and the house rule (a hook: the taste check runs every time), so the plates match.
+// Violet (--accent) is the pack and the plates; teal (--accent-2) the suppliers and the check.
+// Suppliers and odds are made up for illustration.
+const pool = {
+  Tomatoes: [
+    { n: 'Hill Farm', t: 'sweet', tone: 0.85 },
+    { n: 'Market stall', t: 'watery', tone: 0.4 },
+    { n: 'Tinned import', t: 'sharp', tone: 1 },
+  ],
+  Pasta: [
+    { n: 'Fresh daily', t: 'silky', k: 6 },
+    { n: 'Dried bulk', t: 'firm', k: 3 },
+    { n: 'Cash and carry', t: 'soft', k: 9 },
+  ],
+  Cheese: [
+    { n: 'Aged block', t: 'rich', d: 8 },
+    { n: 'Pre-grated bag', t: 'dusty', d: 20 },
+    { n: 'Local dairy', t: 'mild', d: 3 },
+  ],
+};
+---
+
+<figure class="demo plg" aria-label="Interactive demo: a plugin as a franchise pack" data-pool={JSON.stringify(pool)}>
+  <div class="app">
+    <div class="bar">
+      <div class="mode" role="group" aria-label="What each branch gets">
+        <button type="button" data-mode="recipe" aria-pressed="true">Recipe only</button>
+        <button type="button" data-mode="pack" aria-pressed="false">Franchise pack</button>
+      </div>
+      <button type="button" class="again">Cook tonight</button>
+    </div>
+
+    <div class="plates" aria-hidden="true"></div>
+    <p class="status" aria-live="polite"></p>
+    <div class="branches"></div>
+  </div>
+  <figcaption class="note">The recipe alone is a skill; the franchise pack is a plugin, bringing the supplier accounts (connectors) and the house rule (a hook) with it. Suppliers and odds made up for illustration.</figcaption>
+</figure>
+
+<script>
+  type Item = { n: string; t: string; tone?: number; k?: number; d?: number };
+  document.querySelectorAll<HTMLElement>('figure.plg').forEach((fig) => {
+    const POOL: Record<string, Item[]> = JSON.parse(fig.dataset.pool!);
+    const $ = <T extends HTMLElement>(s: string) => fig.querySelector<T>(s)!;
+    const NAMES = ['Branch 1', 'Branch 2', 'Branch 3'];
+    let pack = false, nights = 0, allMatch = 0;
+    const rnd = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+    function cookOne() {
+      const pick: Record<string, Item> = {};
+      for (const k in POOL) pick[k] = pack ? POOL[k][0] : rnd(POOL[k]);
+      const checked = pack || Math.random() < 0.55;
+      const salt = checked ? 'well seasoned' : rnd(['too salty', 'bland', 'well seasoned']);
+      return { pick, checked, salt, sig: pick.Tomatoes.n + pick.Pasta.n + pick.Cheese.n + salt };
+    }
+
+    function plate(d: ReturnType<typeof cookOne>, i: number) {
+      const tone = d.pick.Tomatoes.tone!, k = d.pick.Pasta.k!, dots = d.pick.Cheese.d!;
+      let strands = '';
+      for (let j = 0; j < k; j++) {
+        const r = 9 + j * (24 / k);
+        strands += `<ellipse cx="60" cy="60" rx="${r + 4}" ry="${r}" transform="rotate(${j * 37} 60 60)"/>`;
+      }
+      let cheese = '';
+      for (let j = 0; j < dots; j++) {
+        const a = j * 2.4 + i, r = 6 + ((j * 13) % 26);
+        cheese += `<circle cx="${(60 + Math.cos(a) * r).toFixed(1)}" cy="${(60 + Math.sin(a) * r).toFixed(1)}" r="1.8"/>`;
+      }
+      return `<svg viewBox="0 0 120 120" class="dish"><circle class="rim" cx="60" cy="60" r="56"/><circle class="well" cx="60" cy="60" r="44"/>
+        <path class="sauce" style="opacity:${tone}" d="M60 22c18 0 34 12 33 30 4 16-10 34-30 35-19 2-36-12-35-30-2-18 13-35 32-35z"/>
+        <g class="strands">${strands}</g><g class="cheese">${cheese}</g></svg>`;
+    }
+
+    function cook() {
+      fig.querySelectorAll<HTMLButtonElement>('.mode button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mode === 'pack') === pack)));
+      fig.classList.toggle('pack', pack);
+      const plates = NAMES.map(cookOne);
+      nights++;
+      const count: Record<string, number> = {};
+      plates.forEach((d) => (count[d.sig] = (count[d.sig] || 0) + 1));
+      const top = Object.keys(count).reduce((a, b) => (count[a] >= count[b] ? a : b));
+      const match = count[top];
+      if (match === 3) allMatch++;
+
+      $('.plates').innerHTML = plates.map((d, i) => `<div class="${match === 3 ? 'same' : ''}">${plate(d, i)}<span>${NAMES[i]}</span></div>`).join('');
+      $('.branches').innerHTML = plates
+        .map((d, i) => {
+          const odd = match === 1 || (match === 2 && d.sig !== top);
+          return `<article class="br${odd ? ' odd' : ''}"><p class="br-head"><span>${NAMES[i]}</span><span class="tag">${pack ? 'Pack installed' : 'Recipe only'}</span></p>
+          <dl>${Object.keys(d.pick).map((k) => `<div><dt>${k}</dt><dd>${d.pick[k].n}</dd></div>`).join('')}
+          <div class="${d.checked ? '' : 'missed'}"><dt>Taste check</dt><dd>${d.checked ? 'Done' : 'Skipped'}</dd></div></dl>
+          <p class="taste">${d.pick.Tomatoes.t[0].toUpperCase() + d.pick.Tomatoes.t.slice(1)} sauce, ${d.pick.Pasta.t} pasta, ${d.pick.Cheese.t} cheese, ${d.salt}.</p></article>`;
+        })
+        .join('');
+
+      let msg = match === 3 ? 'Tonight all three plates match.' : match === 2 ? 'Tonight two of the three plates match.' : 'Tonight no two plates match.';
+      msg += ` Nights where every branch matched: ${allMatch} of ${nights}.`;
+      msg += pack
+        ? ' Every branch buys from the same suppliers and the taste check runs every time.'
+        : ' Each kitchen buys from its own suppliers and decides for itself whether to taste before serving.';
+      $('.status').textContent = msg;
+    }
+
+    fig.querySelectorAll<HTMLButtonElement>('.mode button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = b.dataset.mode === 'pack';
+        if (p === pack) return;
+        pack = p; nights = 0; allMatch = 0; cook();
+      })
+    );
+    $('.again').addEventListener('click', cook);
+    cook();
+  });
+</script>
+
+<style>
+  .plg {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08); padding-bottom: 1rem;
+  }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper);
+  }
+  .mode { display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; padding: 2px; }
+  .mode button, .again { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600; border-radius: 999px; }
+  .mode button { color: var(--accent); padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+  .mode button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .again { color: var(--accent); border: 1px solid var(--accent); padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; padding: 1rem 0.9rem 0.2rem; }
+  .plates :global(div) { text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
+  .plates :global(svg) { display: block; width: 100%; max-width: 8.5rem; height: auto; margin: 0 auto 0.3rem; }
+  .plg :global(.rim) { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+  .plg :global(.well) { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+  .plg :global(.sauce) { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; }
+  .plg :global(.strands ellipse) { fill: none; stroke: var(--paper-raised); stroke-width: 2.6; }
+  .plg :global(.cheese circle) { fill: var(--paper); }
+
+  .status { margin: 0.6rem 0.9rem 0.9rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+
+  .branches { display: grid; gap: 0.5rem; padding: 0 0.9rem; }
+  .branches :global(.br) { border: 1px solid var(--rule); border-radius: 10px; padding: 0.65rem 0.8rem; background: var(--paper); }
+  .branches :global(.br.odd) { border-style: dashed; border-color: var(--ink-faint); }
+  .pack .branches :global(.br) { border-left: 4px solid var(--accent); }
+  .branches :global(.br-head) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0 0 0.4rem; font-weight: 600; color: var(--ink); }
+  .branches :global(.tag) { font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); }
+  .pack .branches :global(.tag) { color: var(--accent); }
+  .branches :global(dl) { margin: 0; display: grid; gap: 0.15rem; }
+  .branches :global(dl div) { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
+  .branches :global(dt) { color: var(--ink-faint); }
+  .branches :global(dd) { margin: 0; color: var(--accent-2); font-weight: 600; text-align: right; }
+  .branches :global(.missed dd) { text-decoration: line-through; color: var(--ink-faint); }
+  .branches :global(.taste) { margin: 0.45rem 0 0; font-family: var(--serif); font-size: 0.9rem; color: var(--ink-soft); }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (min-width: 560px) {
+    .bar, .plates, .branches { padding-inline: 1.25rem; }
+    .status { margin-inline: 1.25rem; }
+    .branches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
