@@ -1,224 +1,224 @@
 {
   "glossary/action-layer": {
     "file": "glossary-action-layer",
-    "hash": "b2e346501597",
-    "seconds": 122,
+    "hash": "0ab559fb07e5",
+    "seconds": 115,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/agentic-ai": {
     "file": "glossary-agentic-ai",
-    "hash": "aeb9d6d05795",
-    "seconds": 136,
+    "hash": "a7989b22eac4",
+    "seconds": 126,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/ai-slop": {
     "file": "glossary-ai-slop",
-    "hash": "97fef3de2fef",
-    "seconds": 128,
+    "hash": "005d3c7122a1",
+    "seconds": 119,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/authorised-intruders": {
     "file": "glossary-authorised-intruders",
-    "hash": "73ff4740b48f",
-    "seconds": 129,
+    "hash": "7309f4c6b5f5",
+    "seconds": 124,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/context-window": {
     "file": "glossary-context-window",
-    "hash": "98744f6d91e0",
-    "seconds": 110,
+    "hash": "b692caf591dc",
+    "seconds": 99,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/data-as-a-moat": {
     "file": "glossary-data-as-a-moat",
-    "hash": "23b19ef5b952",
-    "seconds": 149,
+    "hash": "cd986b76068f",
+    "seconds": 141,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/evals": {
     "file": "glossary-evals",
-    "hash": "2831d63d4e3e",
-    "seconds": 119,
+    "hash": "64ff2134f797",
+    "seconds": 109,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/guardrails": {
     "file": "glossary-guardrails",
-    "hash": "0d4f1612bb78",
-    "seconds": 132,
+    "hash": "91cd632183da",
+    "seconds": 125,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/hallucination": {
     "file": "glossary-hallucination",
-    "hash": "1f6d4f9784fe",
-    "seconds": 101,
+    "hash": "fc489519dbe9",
+    "seconds": 93,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/human-in-the-loop": {
     "file": "glossary-human-in-the-loop",
-    "hash": "2c64f6718110",
-    "seconds": 115,
+    "hash": "fad0572b3291",
+    "seconds": 108,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/insight-engineers": {
     "file": "glossary-insight-engineers",
-    "hash": "7ce2b6dacd01",
-    "seconds": 113,
+    "hash": "88e15afc7308",
+    "seconds": 105,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/loop-engineering": {
     "file": "glossary-loop-engineering",
-    "hash": "5939469aef3e",
-    "seconds": 159,
+    "hash": "e58c76729e83",
+    "seconds": 149,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/memory": {
     "file": "glossary-memory",
-    "hash": "e0a3cf094cc6",
-    "seconds": 126,
+    "hash": "b1be7e291291",
+    "seconds": 115,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/model-collapse": {
     "file": "glossary-model-collapse",
-    "hash": "67934f781276",
-    "seconds": 104,
+    "hash": "58ff184a6fb9",
+    "seconds": 95,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/plausibility-trap": {
     "file": "glossary-plausibility-trap",
-    "hash": "b6d7314b651e",
-    "seconds": 119,
+    "hash": "cc3255f24fe4",
+    "seconds": 112,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/plugins": {
     "file": "glossary-plugins",
-    "hash": "bf79b4d2a0e1",
-    "seconds": 130,
+    "hash": "be977a497f0b",
+    "seconds": 121,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/progressive-disclosure": {
     "file": "glossary-progressive-disclosure",
-    "hash": "3dbb42325c23",
-    "seconds": 146,
+    "hash": "1ad3a3a556d5",
+    "seconds": 135,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/prompt-injection": {
     "file": "glossary-prompt-injection",
-    "hash": "765eee255816",
-    "seconds": 106,
+    "hash": "24d37a45b59a",
+    "seconds": 99,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/rag": {
     "file": "glossary-rag",
-    "hash": "f78f9f38bc55",
-    "seconds": 111,
+    "hash": "ff84f4228500",
+    "seconds": 99,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/secret-cyborgs": {
     "file": "glossary-secret-cyborgs",
-    "hash": "52ec2abeecce",
-    "seconds": 134,
+    "hash": "208c1e5cb77a",
+    "seconds": 127,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/skills": {
     "file": "glossary-skills",
-    "hash": "92b04037f42b",
-    "seconds": 154,
+    "hash": "c9139e1a02a2",
+    "seconds": 143,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/slot-machine-effect": {
     "file": "glossary-slot-machine-effect",
-    "hash": "7733329bde23",
-    "seconds": 116,
+    "hash": "5a7e40489117",
+    "seconds": 109,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/sycophancy": {
     "file": "glossary-sycophancy",
-    "hash": "cab5b7dccdda",
-    "seconds": 110,
+    "hash": "4c075b2c644e",
+    "seconds": 103,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/symmetry-tax": {
     "file": "glossary-symmetry-tax",
-    "hash": "351795847766",
-    "seconds": 124,
+    "hash": "7a017ce4ac4a",
+    "seconds": 117,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/temperature-and-top-p": {
     "file": "glossary-temperature-and-top-p",
-    "hash": "947876488945",
-    "seconds": 122,
+    "hash": "1e2e5e877b41",
+    "seconds": 121,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/velocity-sickness": {
     "file": "glossary-velocity-sickness",
-    "hash": "80f6576a1443",
-    "seconds": 114,
+    "hash": "3cb8c4186a9e",
+    "seconds": 106,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/vibe-check": {
     "file": "glossary-vibe-check",
-    "hash": "2e24e4bc3a4d",
-    "seconds": 110,
+    "hash": "547ef9fee68c",
+    "seconds": 101,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/crisis-of-consistency": {
     "file": "writing-crisis-of-consistency",
-    "hash": "d218e3dca859",
-    "seconds": 274,
+    "hash": "c7077f8ebacc",
+    "seconds": 267,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/economics-of-agentic-ai": {
     "file": "writing-economics-of-agentic-ai",
-    "hash": "db28822af0bd",
-    "seconds": 344,
+    "hash": "0e662db4664d",
+    "seconds": 340,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/feel-right-versus-be-right": {
     "file": "writing-feel-right-versus-be-right",
-    "hash": "c64b3bf75ebe",
-    "seconds": 211,
+    "hash": "e4fd499b090f",
+    "seconds": 205,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/humans-are-terrible-fact-checkers": {
     "file": "writing-humans-are-terrible-fact-checkers",
-    "hash": "3275792eccdd",
-    "seconds": 198,
+    "hash": "9d476c21c39b",
+    "seconds": 193,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/insight-engineers": {
     "file": "writing-insight-engineers",
-    "hash": "d27d214e2f37",
-    "seconds": 261,
+    "hash": "af9c0c687ea6",
+    "seconds": 257,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/neither-artificial-nor-intelligent": {
     "file": "writing-neither-artificial-nor-intelligent",
-    "hash": "9aa6921f6241",
-    "seconds": 264,
+    "hash": "3c605f5d4e59",
+    "seconds": 260,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/reliability-gap-ai-knowledge-architect": {
     "file": "writing-reliability-gap-ai-knowledge-architect",
-    "hash": "545d70fc1883",
-    "seconds": 360,
+    "hash": "8a3f29d3fce3",
+    "seconds": 355,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/the-plausibility-trap": {
     "file": "writing-the-plausibility-trap",
-    "hash": "5dad8ab338f8",
-    "seconds": 235,
+    "hash": "e6fa3f048654",
+    "seconds": 231,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/the-symmetry-tax": {
     "file": "writing-the-symmetry-tax",
-    "hash": "5ce909492bc2",
-    "seconds": 211,
+    "hash": "c091b2f74a8a",
+    "seconds": 206,
     "model": "fish-audio/s2.1-pro"
   },
   "writing/three-ai-predictions-2026": {
     "file": "writing-three-ai-predictions-2026",
-    "hash": "60da0238564e",
-    "seconds": 321,
+    "hash": "cdc7501fb669",
+    "seconds": 316,
     "model": "fish-audio/s2.1-pro"
   }
 }
