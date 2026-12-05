@@ -108,8 +108,8 @@ const data = JSON.stringify({
             </optgroup>
           </select>
         </label>
-        <label class="row">Spacing
-          <input type="range" id="set-spacing" min="0.6" max="2.2" step="0.1" value="1" />
+        <label class="row">Repel
+          <input type="range" id="set-spacing" min="1" max="2.5" step="0.1" value="1" />
         </label>
         <label class="row">Label size
           <input type="range" id="set-labels" min="10" max="22" step="1" value="15" />
@@ -180,6 +180,7 @@ const data = JSON.stringify({
 
 <script define:vars={{ data, W, H }}>
   const { nodes, links, future, regions, pull, cross, areas } = JSON.parse(data);
+  const textOf = (id) => document.querySelector(`.node[data-id="${CSS.escape(id)}"]`);
   const frame = document.querySelector('.frame');
   const zoneEls = Object.fromEntries([...document.querySelectorAll('.zone')].map((z) => [z.dataset.area, { g: z, path: z.querySelector('path'), label: z.querySelector('text') }]));
   const svg = document.getElementById('map');
@@ -198,6 +199,7 @@ const data = JSON.stringify({
   const DEFAULTS = { future: true, only: 'all', spacing: 1, labels: 15 };
   let settings = { ...DEFAULTS };
   try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('map-settings') || '{}') }; } catch {}
+  settings.spacing = Math.min(2.5, Math.max(1, Number(settings.spacing) || 1)); // older saved values could go below 1
   const save = () => { try { localStorage.setItem('map-settings', JSON.stringify(settings)); } catch {} };
 
   let visible = new Set(nodes.map((n) => n.id));
@@ -221,8 +223,8 @@ const data = JSON.stringify({
     for (const id of visible) {
       if (was.has(id)) continue;
       const near = links.filter((l) => l.a === id || l.b === id).map((l) => (l.a === id ? l.b : l.a)).filter((o) => was.has(o) && visible.has(o));
-      const R = regions[info[id].area];
-      const c = near.length ? near.reduce((m, o) => ({ x: m.x + pos[o].x / near.length, y: m.y + pos[o].y / near.length }), { x: 0, y: 0 }) : { x: (R.x0 + R.x1) / 2, y: (R.y0 + R.y1) / 2 };
+      const RG = R[info[id].area];
+      const c = near.length ? near.reduce((m, o) => ({ x: m.x + pos[o].x / near.length, y: m.y + pos[o].y / near.length }), { x: 0, y: 0 }) : { x: (RG.x0 + RG.x1) / 2, y: (RG.y0 + RG.y1) / 2 };
       pos[id].x = c.x + (Math.random() - 0.5) * 40; pos[id].y = c.y + (Math.random() - 0.5) * 40; clamp(pos[id], info[id].area);
     }
     for (const g of groups) g.style.display = visible.has(g.dataset.id) ? '' : 'none';
@@ -234,12 +236,22 @@ const data = JSON.stringify({
   // Each area's push strength comes from its region's size and how many of its ideas are showing.
   let alpha = 0, running = false, pinned = null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (p, a) => { const r = regions[a]; p.x = Math.min(r.x1, Math.max(r.x0, p.x)); p.y = Math.min(r.y1, Math.max(r.y0, p.y)); };
+  // Repel (Obsidian's name for it): how hard ideas push apart. With areas walled in, pushing harder inside
+  // the same walls only crushes ideas against them, so Repel spreads the whole map instead: every area's region
+  // grows from the middle by the same factor, and the push inside each grows with it.
+  let scale = 1, R = regions;
+  function setScale(v) {
+    const f = v / scale;
+    for (const id in pos) { pos[id].x = W / 2 + (pos[id].x - W / 2) * f; pos[id].y = H / 2 + (pos[id].y - H / 2) * f; }
+    scale = v;
+    R = Object.fromEntries(Object.entries(regions).map(([a, r]) => [a, { x0: W / 2 + (r.x0 - W / 2) * v, x1: W / 2 + (r.x1 - W / 2) * v, y0: H / 2 + (r.y0 - H / 2) * v, y1: H / 2 + (r.y1 - H / 2) * v }]));
+  }
+  const clamp = (p, a) => { const r = R[a]; p.x = Math.min(r.x1, Math.max(r.x0, p.x)); p.y = Math.min(r.y1, Math.max(r.y0, p.y)); };
   function tick() {
     const ids = [...visible];
     const count = {};
     for (const id of ids) count[info[id].area] = (count[info[id].area] || 0) + 1;
-    const kOf = (a) => { const r = regions[a]; return Math.sqrt(((r.x1 - r.x0) * (r.y1 - r.y0)) / (count[a] || 1)) * 0.5 * settings.spacing; };
+    const kOf = (a) => { const r = R[a]; return Math.sqrt(((r.x1 - r.x0) * (r.y1 - r.y0)) / (count[a] || 1)) * 0.5; };
     const disp = Object.fromEntries(ids.map((id) => [id, { x: 0, y: 0 }]));
     for (let i = 0; i < ids.length; i++)
       for (let j = i + 1; j < ids.length; j++) {
@@ -267,7 +279,7 @@ const data = JSON.stringify({
     const temp = Math.max((W / 10) * alpha, 0.5);
     for (const id of ids) {
       if (id === pinned) continue;
-      const p = pos[id], d = disp[id], r = regions[info[id].area];
+      const p = pos[id], d = disp[id], r = R[info[id].area];
       d.x += ((r.x0 + r.x1) / 2 - p.x) * pull;
       d.y += ((r.y0 + r.y1) / 2 - p.y) * pull;
       const len = Math.max(Math.hypot(d.x, d.y), 0.01);
@@ -276,11 +288,43 @@ const data = JSON.stringify({
       clamp(p, info[id].area);
     }
   }
+  // Once the layout settles, nudge apart any shapes and labels in the same area that still touch, measuring
+  // each label as drawn (so the label-size setting counts). Same rule as the build-time pass in src/lib/graph.ts.
+  function declutter() {
+    const ids = [...visible];
+    const box = {};
+    for (const id of ids) {
+      const g = textOf(id), t = g.querySelector('text').getBBox(), sh = g.querySelector('.dot, .doc, .ghost').getBBox();
+      const r = sh.width / 2;
+      box[id] = { w: Math.max(t.width + 24, r * 2 + 12), top: r + 6, bottom: t.y + t.height + 4 };
+    }
+    for (let round = 0; round < 800; round++) {
+      let moved = false;
+      for (let i = 0; i < ids.length; i++)
+        for (let j = i + 1; j < ids.length; j++) {
+          const a = ids[i], b = ids[j];
+          if (info[a].area !== info[b].area) continue;
+          const pa = pos[a], pb = pos[b], ba = box[a], bb = box[b];
+          const ox = (ba.w + bb.w) / 2 - Math.abs(pa.x - pb.x);
+          const ya = pa.y + (ba.bottom - ba.top) / 2, yb = pb.y + (bb.bottom - bb.top) / 2;
+          const oy = (ba.top + ba.bottom + bb.top + bb.bottom) / 2 - Math.abs(ya - yb);
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          const vertical = () => { const d = (ya < yb ? -1 : 1) * (oy / 2 + 1); pa.y += d; pb.y -= d; clamp(pa, info[a].area); clamp(pb, info[b].area); };
+          if (ox < oy) {
+            const d = (pa.x < pb.x ? -1 : 1) * (ox / 2 + 1); pa.x += d; pb.x -= d; clamp(pa, info[a].area); clamp(pb, info[b].area);
+            if ((ba.w + bb.w) / 2 - Math.abs(pa.x - pb.x) > 1) vertical();
+          } else vertical();
+        }
+      if (!moved) break;
+    }
+    draw();
+  }
   let after = null; // what to do once the layout settles (refit the view), even if a run is already going
   function settle(heat, then) {
     alpha = Math.max(alpha, heat);
     if (then) after = then;
-    const done = () => { const f = after; after = null; f?.(); };
+    const done = () => { declutter(); const f = after; after = null; f?.(); };
     if (still) { while (alpha > 0.02) { tick(); alpha *= 0.97; } draw(); done(); return; }
     if (running) return;
     running = true;
@@ -531,12 +575,13 @@ const data = JSON.stringify({
   });
   el.future.addEventListener('change', () => { settings.future = el.future.checked; save(); applyFilter(); settle(0.6, view); });
   el.only.addEventListener('change', () => { settings.only = el.only.value; save(); applyFilter(); settle(0.8, view); });
-  el.spacing.addEventListener('input', () => { settings.spacing = Number(el.spacing.value); save(); settle(0.7); });
-  el.spacing.addEventListener('change', () => settle(0.3, view));
+  el.spacing.addEventListener('input', () => { settings.spacing = Number(el.spacing.value); save(); setScale(settings.spacing); draw(); settle(0.4); });
+  el.spacing.addEventListener('change', () => settle(0.2, view));
   el.labels.addEventListener('input', () => { settings.labels = Number(el.labels.value); save(); show(); });
+  el.labels.addEventListener('change', () => declutter()); // bigger labels may now touch: move them apart
   document.getElementById('set-reset').addEventListener('click', () => {
     settings = { ...DEFAULTS }; save(); show();
-    alpha = 0; for (const id in orig) Object.assign(pos[id], orig[id]);
+    alpha = 0; setScale(1); for (const id in orig) Object.assign(pos[id], orig[id]);
     visible = new Set(nodes.map((n) => n.id)); applyFilter(); draw(); view();
   });
 
@@ -544,7 +589,8 @@ const data = JSON.stringify({
   show();
   applyFilter();
   if (settings.future !== DEFAULTS.future || settings.only !== DEFAULTS.only || settings.spacing !== DEFAULTS.spacing) {
-    alpha = 1; while (alpha > 0.02) { tick(); alpha *= 0.97; } draw(); view();
+    setScale(settings.spacing);
+    alpha = 1; while (alpha > 0.02) { tick(); alpha *= 0.97; } declutter(); view();
   }
 </script>
 
