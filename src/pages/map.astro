@@ -233,7 +233,6 @@ const data = JSON.stringify({
   // links pull them together, and a gentle pull keeps everything near the middle. Spacing scales the push.
   // Each area's push strength comes from its region's size and how many of its ideas are showing.
   let alpha = 0, running = false, pinned = null;
-  let following = null; // while dragging: only the dragged idea's direct neighbours move, so the rest of the map stays put
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (p, a) => { const r = regions[a]; p.x = Math.min(r.x1, Math.max(r.x0, p.x)); p.y = Math.min(r.y1, Math.max(r.y0, p.y)); };
   function tick() {
@@ -267,7 +266,7 @@ const data = JSON.stringify({
     }
     const temp = Math.max((W / 10) * alpha, 0.5);
     for (const id of ids) {
-      if (id === pinned || (following && !following.has(id))) continue;
+      if (id === pinned) continue;
       const p = pos[id], d = disp[id], r = regions[info[id].area];
       d.x += ((r.x0 + r.x1) / 2 - p.x) * pull;
       d.y += ((r.y0 + r.y1) / 2 - p.y) * pull;
@@ -470,26 +469,45 @@ const data = JSON.stringify({
     });
   }
 
-  // Dragging a shape. A tap, or a finger that wobbles a few pixels, only highlights the idea: the drag starts
-  // once the pointer has really moved. While dragging, only its direct neighbours follow, gently.
-  let drag = null, dragFrom = null, moved = false;
+  // Dragging a shape. A tap, or a pointer that wobbles a few pixels, only highlights the idea: the drag starts
+  // once the pointer has really moved. No physics runs while dragging (that made shapes shake): the dragged
+  // idea goes where the pointer is, and its direct neighbours glide part of the way after it, then stop.
+  let drag = null, dragFrom = null, moved = false, start = null, targets = null, gliding = false;
   const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(world.getScreenCTM().inverse()); };
+  function glide() {
+    if (gliding || !targets) return;
+    gliding = true;
+    const step = () => {
+      let busy = false;
+      for (const [id, t] of targets) {
+        const p = pos[id];
+        const dx = t.x - p.x, dy = t.y - p.y;
+        if (Math.abs(dx) + Math.abs(dy) > 0.5) { p.x += dx * 0.25; p.y += dy * 0.25; busy = true; } else { p.x = t.x; p.y = t.y; }
+      }
+      draw();
+      if (busy) requestAnimationFrame(step); else gliding = false;
+    };
+    requestAnimationFrame(step);
+  }
   for (const g of groups) {
     const shape = g.querySelector('.dot, .doc, .ghost');
     shape.addEventListener('pointerdown', (e) => { drag = g.dataset.id; dragFrom = { x: e.clientX, y: e.clientY }; moved = false; shape.setPointerCapture(e.pointerId); focus(drag); });
     shape.addEventListener('pointermove', (e) => {
       if (drag !== g.dataset.id) return;
       if (!moved && Math.hypot(e.clientX - dragFrom.x, e.clientY - dragFrom.y) < 10) return;
-      if (!moved) { moved = true; following = new Set(links.filter((l) => l.a === drag || l.b === drag).map((l) => (l.a === drag ? l.b : l.a))); }
+      if (!moved) {
+        moved = true; alpha = 0; // stop any layout still settling
+        const near = links.filter((l) => (l.a === drag || l.b === drag) && visible.has(l.a) && visible.has(l.b)).map((l) => (l.a === drag ? l.b : l.a));
+        start = Object.fromEntries([drag, ...near].map((id) => [id, { ...pos[id] }]));
+        targets = new Map(near.map((id) => [id, { ...pos[id] }]));
+      }
       const q = toSvg(e);
       pos[drag].x = q.x; pos[drag].y = q.y; clamp(pos[drag], info[drag].area); // a shape stays in its own area
-      if (!still) { pinned = drag; settle(0.08); } else draw();
+      const dx = pos[drag].x - start[drag].x, dy = pos[drag].y - start[drag].y;
+      for (const [id, t] of targets) { t.x = start[id].x + dx * 0.35; t.y = start[id].y + dy * 0.35; clamp(t, info[id].area); }
+      if (still) { for (const [id, t] of targets) Object.assign(pos[id], t); draw(); } else { draw(); glide(); }
     });
-    const release = () => {
-      if (drag !== g.dataset.id) return;
-      drag = null; pinned = null;
-      if (moved) settle(0.05, () => { following = null; }); else following = null;
-    };
+    const release = () => { if (drag === g.dataset.id) drag = null; };
     shape.addEventListener('pointerup', release);
     shape.addEventListener('pointercancel', release);
     g.addEventListener('mouseenter', () => { if (!drag) focus(g.dataset.id); });

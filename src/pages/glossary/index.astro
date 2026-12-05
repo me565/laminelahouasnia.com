@@ -1,14 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import { getGlossary, url, formatDate, GLOSSARY_GROUPS, NAMED_SECTION } from '../../lib/site';
+import { getGlossary, url, formatDate, GLOSSARY_GROUPS } from '../../lib/site';
 
 const terms = await getGlossary();
-// Topic sections, then his named ideas together in their own section at the end (they're tagged, not a topic).
-const groups = [
-  ...GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id && !t.data.named) })),
-  { ...NAMED_SECTION, terms: terms.filter((t) => t.data.named) },
-].filter((g) => g.terms.length);
+// One section per topic. His named ideas sit in their topic like any other entry, with a "Named by me" badge
+// (his call, 5 Dec 2026: a tag, not a topic).
+const groups = GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id) })).filter((g) => g.terms.length);
+const namedCount = terms.filter((t) => t.data.named).length;
 const site = Astro.site!;
 const pageUrl = new URL(url('/glossary/'), site).href;
 const termSetSchema = {
@@ -40,6 +39,7 @@ const termSetSchema = {
         <a href={`#${g.id}`}>{g.name} <span class="count">{g.terms.length}</span></a>
       ))}
     </nav>
+    {namedCount > 0 && <p class="named-note"><span class="badge">Named by me</span> marks the {namedCount} ideas I gave a name to, after running into them with no name yet.</p>}
 
     {groups.map((g) => (
       <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
@@ -64,6 +64,7 @@ const termSetSchema = {
                     <span class="term">{t.data.term}</span>
                     {t.data.fullName && <span class="full">{t.data.fullName}</span>}
                   </a>
+                  {t.data.named && <span class="badge">Named by me</span>}
                   <p>{t.data.summary}</p>
                   <time datetime={(t.data.updated ?? t.data.pubDate).toISOString()}>{formatDate(t.data.updated ?? t.data.pubDate)}</time>
                 </div>
@@ -98,6 +99,13 @@ const termSetSchema = {
   }
   .jump a:hover { border-color: var(--accent); color: var(--ink); }
   .count { font-size: 0.8rem; color: var(--ink-faint); }
+  .badge {
+    display: inline-block; width: fit-content; margin-top: 0.45rem;
+    padding: 0.1rem 0.55rem; border: 1px solid var(--accent); border-radius: 999px;
+    font-family: var(--display); font-size: 0.78rem; font-weight: 600; color: var(--accent); white-space: nowrap;
+  }
+  .named-note { margin: 0.9rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .named-note .badge { margin: 0 0.25rem 0 0; }
 
   .group { margin-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1.5rem; }
   .group h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.35rem; }
