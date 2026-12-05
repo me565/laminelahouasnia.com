@@ -234,7 +234,7 @@ const data = JSON.stringify({
   // A small force layout, the same physics the site uses at build time: shapes push each other apart,
   // links pull them together, and a gentle pull keeps everything near the middle. Spacing scales the push.
   // Each area's push strength comes from its region's size and how many of its ideas are showing.
-  let alpha = 0, running = false, pinned = null;
+  let alpha = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Repel (Obsidian's name for it): how hard ideas push apart. With areas walled in, pushing harder inside
   // the same walls only crushes ideas against them, so Repel spreads the whole map instead: every area's region
@@ -278,7 +278,6 @@ const data = JSON.stringify({
     }
     const temp = Math.max((W / 10) * alpha, 0.5);
     for (const id of ids) {
-      if (id === pinned) continue;
       const p = pos[id], d = disp[id], r = R[info[id].area];
       d.x += ((r.x0 + r.x1) / 2 - p.x) * pull;
       d.y += ((r.y0 + r.y1) / 2 - p.y) * pull;
@@ -290,7 +289,7 @@ const data = JSON.stringify({
   }
   // Once the layout settles, nudge apart any shapes and labels in the same area that still touch, measuring
   // each label as drawn (so the label-size setting counts). Same rule as the build-time pass in src/lib/graph.ts.
-  function declutter() {
+  function declutter(redraw = true) {
     const ids = [...visible];
     const box = {};
     for (const id of ids) {
@@ -318,21 +317,28 @@ const data = JSON.stringify({
         }
       if (!moved) break;
     }
-    draw();
+    if (redraw) draw();
   }
-  let after = null; // what to do once the layout settles (refit the view), even if a run is already going
+  // Re-laying the map. The physics is worked out to the end first, out of sight, then every idea glides once
+  // from where it was to where it settles. (Animating the physics frame by frame made shapes overshoot and
+  // flip back near the end, which looked like shaking: his report, 5 Dec 2026.)
+  let tween = 0;
   function settle(heat, then) {
+    const from = Object.fromEntries(Object.entries(pos).map(([id, p]) => [id, { x: p.x, y: p.y }]));
     alpha = Math.max(alpha, heat);
-    if (then) after = then;
-    const done = () => { declutter(); const f = after; after = null; f?.(); };
-    if (still) { while (alpha > 0.02) { tick(); alpha *= 0.97; } draw(); done(); return; }
-    if (running) return;
-    running = true;
-    const step = () => {
-      tick(); draw();
-      if (!pinned) alpha *= 0.96;
-      if (alpha > 0.02 || pinned) requestAnimationFrame(step);
-      else { running = false; done(); }
+    while (alpha > 0.02) { tick(); alpha *= 0.97; }
+    alpha = 0;
+    declutter(false);
+    const to = Object.fromEntries(Object.entries(pos).map(([id, p]) => [id, { x: p.x, y: p.y }]));
+    const run = ++tween;
+    if (still) { draw(); then?.(); return; }
+    const t0 = performance.now(), ms = 450;
+    const step = (now) => {
+      if (run !== tween) return; // a newer re-layout took over from here
+      const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      for (const id in to) { pos[id].x = from[id].x + (to[id].x - from[id].x) * e; pos[id].y = from[id].y + (to[id].y - from[id].y) * e; }
+      draw();
+      if (k < 1) requestAnimationFrame(step); else then?.();
     };
     requestAnimationFrame(step);
   }
@@ -540,7 +546,7 @@ const data = JSON.stringify({
       if (drag !== g.dataset.id) return;
       if (!moved && Math.hypot(e.clientX - dragFrom.x, e.clientY - dragFrom.y) < 10) return;
       if (!moved) {
-        moved = true; alpha = 0; // stop any layout still settling
+        moved = true; tween++; // stop any re-layout still gliding, so it can't fight the pointer
         const near = links.filter((l) => (l.a === drag || l.b === drag) && visible.has(l.a) && visible.has(l.b)).map((l) => (l.a === drag ? l.b : l.a));
         start = Object.fromEntries([drag, ...near].map((id) => [id, { ...pos[id] }]));
         targets = new Map(near.map((id) => [id, { ...pos[id] }]));
@@ -575,13 +581,13 @@ const data = JSON.stringify({
   });
   el.future.addEventListener('change', () => { settings.future = el.future.checked; save(); applyFilter(); settle(0.6, view); });
   el.only.addEventListener('change', () => { settings.only = el.only.value; save(); applyFilter(); settle(0.8, view); });
-  el.spacing.addEventListener('input', () => { settings.spacing = Number(el.spacing.value); save(); setScale(settings.spacing); draw(); settle(0.4); });
-  el.spacing.addEventListener('change', () => settle(0.2, view));
+  el.spacing.addEventListener('input', () => { settings.spacing = Number(el.spacing.value); save(); tween++; setScale(settings.spacing); draw(); });
+  el.spacing.addEventListener('change', () => settle(0.4, view));
   el.labels.addEventListener('input', () => { settings.labels = Number(el.labels.value); save(); show(); });
   el.labels.addEventListener('change', () => declutter()); // bigger labels may now touch: move them apart
   document.getElementById('set-reset').addEventListener('click', () => {
     settings = { ...DEFAULTS }; save(); show();
-    alpha = 0; setScale(1); for (const id in orig) Object.assign(pos[id], orig[id]);
+    alpha = 0; tween++; setScale(1); for (const id in orig) Object.assign(pos[id], orig[id]);
     visible = new Set(nodes.map((n) => n.id)); applyFilter(); draw(); view();
   });
 
