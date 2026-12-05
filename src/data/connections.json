@@ -1247,6 +1247,12 @@
       "label": "Centaurs and cyborgs",
       "source": "named",
       "area": "ai-at-work"
+    },
+    {
+      "id": "future/multiplayer-ai",
+      "label": "Multiplayer AI",
+      "source": "named",
+      "area": "ai-at-work"
     }
   ]
 }
