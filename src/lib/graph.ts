@@ -22,7 +22,7 @@ export type FutureNode = { id: string; kind: 'future'; label: string; title: str
 export type GraphLink = { a: string; b: string; why: string };
 
 const MAX_LINKS = 5;
-export const AREA_PULL = 0.3;
+export const AREA_PULL = 0.6;
 
 export async function getGraph() {
   const [terms, posts] = await Promise.all([getGlossary(), getPosts()]);
@@ -139,15 +139,14 @@ export function wrap(label: string, width = 16) {
 // zones never overlap (his pick, Dec 2026). Fractions of the width and height; the browser uses the same.
 // Neighbouring regions are the areas with the most links between them.
 export const REGIONS: Record<Area, { x0: number; y0: number; x1: number; y1: number }> = {
-  'how-ai-works': { x0: 0, y0: 0, x1: 0.335, y1: 1 },
-  'where-it-goes-wrong': { x0: 0.345, y0: 0, x1: 0.665, y1: 0.36 },
-  'ideas-ive-named': { x0: 0.675, y0: 0, x1: 1, y1: 0.36 },
-  'building-trust': { x0: 0.345, y0: 0.375, x1: 0.665, y1: 1 },
-  'ai-at-work': { x0: 0.675, y0: 0.375, x1: 1, y1: 1 },
+  'how-ai-works': { x0: 0, y0: 0, x1: 0.33, y1: 1 },
+  'where-it-goes-wrong': { x0: 0.34, y0: 0, x1: 0.69, y1: 0.52 },
+  'building-trust': { x0: 0.34, y0: 0.565, x1: 0.69, y1: 1 },
+  'ai-at-work': { x0: 0.70, y0: 0, x1: 1, y1: 1 },
 };
 // Inside a region, ideas keep clear of its edges: room for labels beside and under each shape,
 // and for the area's name above its zone.
-export const INSET = { x: 62, top: 70, bottom: 60 };
+export const INSET = { x: 62, top: 70, bottom: 75 };
 export function regions(w: number, h: number) {
   return Object.fromEntries(
     Object.entries(REGIONS).map(([id, r]) => [id, { x0: r.x0 * w + INSET.x, x1: r.x1 * w - INSET.x, y0: r.y0 * h + INSET.top, y1: r.y1 * h - INSET.bottom }]),
@@ -218,12 +217,17 @@ export function layout(nodes: { id: string; label: string; area: Area }[], links
   }
   // Final pass: nudge apart any two labels in the same area that still overlap.
   // Each node takes up its shape plus the label hanging below it, so compare those whole areas.
-  const lbox = (n: { label: string }) => {
+  // Shapes grow with their links (as drawn on the map page), and the label hangs below the shape.
+  const degree = new Map<string, number>();
+  for (const l of links) for (const id of [l.a, l.b]) degree.set(id, (degree.get(id) ?? 0) + 1);
+  const lbox = (n: { id: string; label: string }) => {
     const lines = wrap(n.label, 18);
-    const h = 30 + lines.length * 19 + 14;
-    return { w: Math.max(...lines.map((l) => l.length)) * 8.2 + 24, h, dy: h / 2 - 16 };
+    const r = (n.id.startsWith('future/') ? 6 : 8) + (degree.get(n.id) ?? 0) * 1.6;
+    const top = r + 6, bottom = r + 20 + lines.length * 19 + 4;
+    const w = Math.max(Math.max(...lines.map((l) => l.length)) * 8.2 + 24, r * 2 + 12);
+    return { w, h: top + bottom, dy: (bottom - top) / 2 };
   };
-  for (let round = 0; round < 600; round++) {
+  for (let round = 0; round < 3000; round++) {
     let moved = false;
     for (const a of nodes)
       for (const b of nodes) {
@@ -234,9 +238,13 @@ export function layout(nodes: { id: string; label: string; area: Area }[], links
         const oy = (ba.h + bb.h) / 2 - Math.abs(ya - yb);
         if (ox > 0 && oy > 0) {
           moved = true;
-          if (ox < oy) { const s = (pa.x < pb.x ? -1 : 1) * (ox / 2 + 1); pa.x += s; pb.x -= s; }
-          else { const s = (ya < yb ? -1 : 1) * (oy / 2 + 1); pa.y += s; pb.y -= s; }
-          clamp(pa, a.area); clamp(pb, b.area);
+          const vertical = () => { const s = (ya < yb ? -1 : 1) * (oy / 2 + 1); pa.y += s; pb.y -= s; clamp(pa, a.area); clamp(pb, b.area); };
+          if (ox < oy) {
+            const s = (pa.x < pb.x ? -1 : 1) * (ox / 2 + 1); pa.x += s; pb.x -= s;
+            clamp(pa, a.area); clamp(pb, b.area);
+            // Against a wall, a sideways push can't work: move them apart up and down instead.
+            if ((ba.w + bb.w) / 2 - Math.abs(pa.x - pb.x) > 1) vertical();
+          } else vertical();
         }
       }
     if (!moved) break;

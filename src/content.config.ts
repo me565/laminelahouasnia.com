@@ -26,7 +26,8 @@ const glossary = defineCollection({
     term: z.string(), // as shown in the list, e.g. "RAG"
     fullName: z.string().optional(), // e.g. "Retrieval-augmented generation"
     summary: z.string(), // one plain sentence for the list and search results
-    group: z.enum(['how-ai-works', 'where-it-goes-wrong', 'building-trust', 'ai-at-work', 'ideas-ive-named']), // see GLOSSARY_GROUPS in src/lib/site.ts
+    group: z.enum(['how-ai-works', 'where-it-goes-wrong', 'building-trust', 'ai-at-work']), // the topic; see GLOSSARY_GROUPS in src/lib/site.ts
+    named: z.boolean().default(false), // one of his own named ideas: a tag, not a topic (his call, 5 Dec 2026)
     pubDate: z.coerce.date(),
     updated: z.coerce.date().optional(),
     related: z.array(z.string()).default([]), // slugs of articles in src/content/writing

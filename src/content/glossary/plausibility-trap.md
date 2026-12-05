@@ -1,7 +1,8 @@
 ---
 term: "The Plausibility Trap"
 summary: "An AI answer with a polished, well-researched look and nothing solid underneath. The more convincing it looks, the less likely anyone is to check."
-group: ideas-ive-named
+group: where-it-goes-wrong
+named: true                                 # one of his own named ideas (shown under Ideas I've named)
 pubDate: "2026-12-04"
 related: []
 visual:

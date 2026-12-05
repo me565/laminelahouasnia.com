@@ -50,8 +50,10 @@ export const GLOSSARY_GROUPS = [
   { id: 'where-it-goes-wrong', name: 'Where it goes wrong', intro: 'The ways AI fails, and why they’re so easy to miss.' },
   { id: 'building-trust', name: 'Building trust', intro: 'How to check AI’s work so people can rely on the answer.' },
   { id: 'ai-at-work', name: 'AI at work', intro: 'What changes for people and businesses once everyone has AI.' },
-  { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' },
 ] as const;
+// His own named ideas are a tag (`named: true`), not a topic: each also has a topic group above, which
+// places it on the concept map. The Glossary page still lists them together in this section.
+export const NAMED_SECTION = { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' };
 export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
 
 export async function getGlossary() {

@@ -1,7 +1,8 @@
 ---
 term: "The Symmetry Tax"
 summary: "AI's habit of squeezing messy reality into tidy lists of three. It drops the outliers where insight often hides, and pads out minor points to complete the set."
-group: ideas-ive-named
+group: where-it-goes-wrong
+named: true                                 # one of his own named ideas (shown under Ideas I've named)
 pubDate: "2026-12-04"
 related: []
 visual:

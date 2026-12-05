@@ -3,13 +3,14 @@
 // Laid out at build time; scripts add dragging and highlighting.
 import Base from '../layouts/Base.astro';
 import { getGraph, layout, wrap, regions, zone, AREA_PULL, CROSS_PULL } from '../lib/graph';
-import { GLOSSARY_GROUPS } from '../lib/site';
+import { GLOSSARY_GROUPS, NAMED_SECTION, getGlossary } from '../lib/site';
 
 const { nodes, links, future, futureLinks } = await getGraph();
 // Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
 const everyNode = [...nodes, ...future];
 const everyLink = [...links, ...futureLinks];
-const W = 1500, H = 1200;
+const W = 1550, H = 1600;
+const named = new Set((await getGlossary()).filter((t) => t.data.named).map((t) => `glossary/${t.id}`));
 const pos = layout(everyNode, everyLink, W, H);
 const degree = (id: string) => everyLink.filter((l) => l.a === id || l.b === id).length;
 const mentions = (id: string) => futureLinks.filter((l) => l.b === id && !l.a.startsWith('future/')).map((l) => nodes.find((n) => n.id === l.a)!);
@@ -19,7 +20,7 @@ const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id
 // Each area's shaded zone, worked out at build time so the page draws complete before any script runs.
 const zones = GLOSSARY_GROUPS.map((g) => ({ ...g, ...zone(everyNode.filter((n) => n.area === g.id).map((n) => pos.get(n.id)!)) }));
 const data = JSON.stringify({
-  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, area: n.area, ...pos.get(n.id)! })),
+  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, area: n.area, named: named.has(n.id), ...pos.get(n.id)! })),
   regions: regions(W, H),
   pull: AREA_PULL,
   cross: CROSS_PULL,
@@ -40,7 +41,7 @@ const data = JSON.stringify({
       <p class="standfirst">
         Everything I've written here, and how it connects, plus the ideas I haven't written about yet, grouped by topic.
         Hover or tap an idea to see its links, and click a name to read it. To zoom, pinch, hold Ctrl (or Cmd) and scroll,
-        or use the buttons. On a computer, the full-screen button gives the map the whole screen.
+        or use the buttons. The full-screen button gives the map the whole screen.
       </p>
     </header>
 
@@ -101,6 +102,7 @@ const data = JSON.stringify({
             <option value="all">Everything</option>
             <option value="glossary">Glossary entries</option>
             <option value="writing">Articles</option>
+            <option value="named">{NAMED_SECTION.name}</option>
             <optgroup label="Area">
               {GLOSSARY_GROUPS.map((g) => <option value={`section:${g.id}`}>{g.name}</option>)}
             </optgroup>
@@ -204,6 +206,7 @@ const data = JSON.stringify({
     const o = settings.only;
     if (o === 'all') return true;
     if (o === 'glossary' || o === 'writing') return n.kind === o;
+    if (o === 'named') return n.named; // his named ideas: a tag, shown in whichever topic area each sits
     return n.area === o.slice(8); // "section:<area>": one area, glossary entries and articles alike
   }
   function applyFilter() {
@@ -230,6 +233,7 @@ const data = JSON.stringify({
   // links pull them together, and a gentle pull keeps everything near the middle. Spacing scales the push.
   // Each area's push strength comes from its region's size and how many of its ideas are showing.
   let alpha = 0, running = false, pinned = null;
+  let following = null; // while dragging: only the dragged idea's direct neighbours move, so the rest of the map stays put
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (p, a) => { const r = regions[a]; p.x = Math.min(r.x1, Math.max(r.x0, p.x)); p.y = Math.min(r.y1, Math.max(r.y0, p.y)); };
   function tick() {
@@ -263,7 +267,7 @@ const data = JSON.stringify({
     }
     const temp = Math.max((W / 10) * alpha, 0.5);
     for (const id of ids) {
-      if (id === pinned) continue;
+      if (id === pinned || (following && !following.has(id))) continue;
       const p = pos[id], d = disp[id], r = regions[info[id].area];
       d.x += ((r.x0 + r.x1) / 2 - p.x) * pull;
       d.y += ((r.y0 + r.y1) / 2 - p.y) * pull;
@@ -423,7 +427,8 @@ const data = JSON.stringify({
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => hintEl.classList.remove('show'), 1500);
   }
-  const isFull = () => document.fullscreenElement === frame;
+  const native = Boolean(document.fullscreenEnabled && frame.requestFullscreen);
+  const isFull = () => document.fullscreenElement === frame || frame.classList.contains('is-expanded');
   svg.addEventListener('wheel', (e) => {
     if (!isFull() && !e.ctrlKey && !e.metaKey) { if (Math.abs(e.deltaY) > 0) hint(); return; }
     e.preventDefault();
@@ -435,19 +440,29 @@ const data = JSON.stringify({
   }, { passive: false });
 
   // Full screen, for computers: the map takes the whole screen, and Esc leaves.
+  // Phones too: browsers with a full-screen mode use it; others (iPhone Safari) get the map filling the window.
   const fsBtn = document.getElementById('fullscreen-toggle');
-  if (document.fullscreenEnabled && frame.requestFullscreen) fsBtn.hidden = false;
+  fsBtn.hidden = false;
+  const expand = (on) => {
+    frame.classList.toggle('is-expanded', on);
+    document.documentElement.classList.toggle('map-expanded', on);
+    changed();
+  };
   fsBtn.addEventListener('click', () => {
-    if (isFull()) document.exitFullscreen();
-    else frame.requestFullscreen().catch(() => {});
+    if (document.fullscreenElement === frame) document.exitFullscreen();
+    else if (frame.classList.contains('is-expanded')) expand(false);
+    else if (native) frame.requestFullscreen().catch(() => expand(true));
+    else expand(true);
   });
-  document.addEventListener('fullscreenchange', () => {
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && frame.classList.contains('is-expanded')) expand(false); });
+  document.addEventListener('fullscreenchange', changed);
+  function changed() {
     const on = isFull();
     fsBtn.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
     fsBtn.title = on ? 'Leave full screen (Esc)' : 'Full screen';
     fsBtn.classList.toggle('on', on);
     requestAnimationFrame(() => { size(false); view(); });
-  });
+  }
   for (const b of document.querySelectorAll('.zoom button')) {
     b.addEventListener('click', () => {
       if (b.dataset.zoom === 'fit') return fit();
@@ -455,20 +470,28 @@ const data = JSON.stringify({
     });
   }
 
-  let drag = null, moved = false;
+  // Dragging a shape. A tap, or a finger that wobbles a few pixels, only highlights the idea: the drag starts
+  // once the pointer has really moved. While dragging, only its direct neighbours follow, gently.
+  let drag = null, dragFrom = null, moved = false;
   const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(world.getScreenCTM().inverse()); };
   for (const g of groups) {
     const shape = g.querySelector('.dot, .doc, .ghost');
-    shape.addEventListener('pointerdown', (e) => { drag = g.dataset.id; moved = false; shape.setPointerCapture(e.pointerId); focus(drag); });
+    shape.addEventListener('pointerdown', (e) => { drag = g.dataset.id; dragFrom = { x: e.clientX, y: e.clientY }; moved = false; shape.setPointerCapture(e.pointerId); focus(drag); });
     shape.addEventListener('pointermove', (e) => {
       if (drag !== g.dataset.id) return;
-      const q = toSvg(e); moved = true;
+      if (!moved && Math.hypot(e.clientX - dragFrom.x, e.clientY - dragFrom.y) < 10) return;
+      if (!moved) { moved = true; following = new Set(links.filter((l) => l.a === drag || l.b === drag).map((l) => (l.a === drag ? l.b : l.a))); }
+      const q = toSvg(e);
       pos[drag].x = q.x; pos[drag].y = q.y; clamp(pos[drag], info[drag].area); // a shape stays in its own area
-      // Like Obsidian, the neighbours follow while you drag, then everything settles.
-      if (!still) { pinned = drag; settle(0.3); } else draw();
+      if (!still) { pinned = drag; settle(0.08); } else draw();
     });
-    shape.addEventListener('pointerup', () => { drag = null; pinned = null; });
-    shape.addEventListener('pointercancel', () => { drag = null; pinned = null; });
+    const release = () => {
+      if (drag !== g.dataset.id) return;
+      drag = null; pinned = null;
+      if (moved) settle(0.05, () => { following = null; }); else following = null;
+    };
+    shape.addEventListener('pointerup', release);
+    shape.addEventListener('pointercancel', release);
     g.addEventListener('mouseenter', () => { if (!drag) focus(g.dataset.id); });
     g.addEventListener('mouseleave', () => { if (!drag) focus(null); });
     const target = g.querySelector('a') ?? g;
@@ -560,7 +583,6 @@ const data = JSON.stringify({
   .zoom button:hover, .zoom button:focus-visible { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 700px) {
     .frame { padding: 0.5rem; }
-    #fullscreen-toggle { display: none; }
     svg { aspect-ratio: auto; height: 65vh; }
   }
   .zones { pointer-events: none; }
@@ -579,9 +601,11 @@ const data = JSON.stringify({
   #fullscreen-toggle .leave, #fullscreen-toggle.on .enter { display: none; }
   #fullscreen-toggle.on .leave { display: inline; }
   #fullscreen-toggle[hidden] { display: none; }
-  .frame:fullscreen { display: flex; flex-direction: column; border: none; border-radius: 0; padding: 1rem 1.25rem; background: var(--paper-raised); }
-  .frame:fullscreen .stage { flex: 1; min-height: 0; }
-  .frame:fullscreen svg { height: 100%; aspect-ratio: auto; max-height: none; }
+  .frame.is-expanded { position: fixed; inset: 0; z-index: 1000; padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left)); }
+  :global(html.map-expanded), :global(html.map-expanded body) { overflow: hidden; }
+  .frame.is-expanded, .frame:fullscreen { display: flex; flex-direction: column; border: none; border-radius: 0; padding: 1rem 1.25rem; background: var(--paper-raised); }
+  .frame.is-expanded .stage, .frame:fullscreen .stage { flex: 1; min-height: 0; }
+  .frame.is-expanded svg#map, .frame:fullscreen svg#map { height: 100%; aspect-ratio: auto; max-height: none; }
   .frame::backdrop { background: var(--paper-raised); }
   .edges line { stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, opacity 0.2s; }
   .dot { fill: var(--accent); cursor: grab; }

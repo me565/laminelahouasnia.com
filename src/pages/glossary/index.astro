@@ -1,10 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import { getGlossary, url, formatDate, GLOSSARY_GROUPS } from '../../lib/site';
+import { getGlossary, url, formatDate, GLOSSARY_GROUPS, NAMED_SECTION } from '../../lib/site';
 
 const terms = await getGlossary();
-const groups = GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id) })).filter((g) => g.terms.length);
+// Topic sections, then his named ideas together in their own section at the end (they're tagged, not a topic).
+const groups = [
+  ...GLOSSARY_GROUPS.map((g) => ({ ...g, terms: terms.filter((t) => t.data.group === g.id && !t.data.named) })),
+  { ...NAMED_SECTION, terms: terms.filter((t) => t.data.named) },
+].filter((g) => g.terms.length);
 const site = Astro.site!;
 const pageUrl = new URL(url('/glossary/'), site).href;
 const termSetSchema = {

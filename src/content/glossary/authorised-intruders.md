@@ -1,7 +1,8 @@
 ---
 term: "Authorised intruders"
 summary: "AI agents that log into paywalled sites and subscription platforms with your credentials, as if you were at the screen. Hugely efficient, and on shaky legal ground."
-group: ideas-ive-named
+group: ai-at-work
+named: true                                 # one of his own named ideas (shown under Ideas I've named)
 pubDate: "2026-12-04"
 related: []
 visual:
