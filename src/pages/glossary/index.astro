@@ -115,7 +115,7 @@ const termSetSchema = {
   let start = location.hash.slice(1);
   if (!valid.includes(start)) {
     // A jump link like #how-ai-works opens the view that holds that section.
-    const target = start && document.getElementById(start);
+    const target = start ? document.getElementById(start) : null;
     const holder = target?.closest<HTMLElement>('.view')?.dataset.view;
     if (holder) start = holder;
     else { try { start = localStorage.getItem('glossary-view') ?? 'path'; } catch { start = 'path'; } }
