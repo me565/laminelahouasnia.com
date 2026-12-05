@@ -61,7 +61,8 @@
     "glossary/memory": "e002634ee65b",
     "glossary/progressive-disclosure": "8243e7420a6d",
     "glossary/skills": "e6ef27d42463",
-    "glossary/plugins": "553f2f4200e3"
+    "glossary/plugins": "553f2f4200e3",
+    "glossary/context-engineering": "d866ebf6ba4a"
   },
   "links": [
     {
@@ -281,7 +282,7 @@
     },
     {
       "a": "glossary/ai-slop",
-      "b": "future/context-engineering",
+      "b": "glossary/context-engineering",
       "why": "The fix: give the AI your taste"
     },
     {
@@ -541,7 +542,7 @@
     },
     {
       "a": "glossary/memory",
-      "b": "future/context-engineering",
+      "b": "glossary/context-engineering",
       "why": "Choosing what the AI carries into each chat"
     },
     {
@@ -680,7 +681,7 @@
       "why": "Testing a prompt by eye"
     },
     {
-      "a": "future/context-engineering",
+      "a": "glossary/context-engineering",
       "b": "future/prompt-engineering",
       "why": "Beyond the prompt to everything the AI sees"
     },
@@ -780,7 +781,7 @@
       "why": "The next level out"
     },
     {
-      "a": "future/context-engineering",
+      "a": "glossary/context-engineering",
       "b": "future/harness-engineering",
       "why": "From what it sees to what wraps it"
     },
@@ -896,7 +897,7 @@
     },
     {
       "a": "glossary/progressive-disclosure",
-      "b": "future/context-engineering",
+      "b": "glossary/context-engineering",
       "why": "Deciding what goes into the context, and when"
     },
     {
@@ -918,6 +919,31 @@
       "a": "glossary/plugins",
       "b": "future/hooks",
       "why": "The one part of a plugin that runs every time"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "glossary/context-window",
+      "why": "Deciding what goes into the window"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "glossary/rag",
+      "why": "Retrieval is one way to bring the right source in"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "future/tokenomics",
+      "why": "Every extra token in the context costs money"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "future/context-rot",
+      "why": "Load in too much and the detail rots"
+    },
+    {
+      "a": "glossary/context-window",
+      "b": "future/context-rot",
+      "why": "Less reliable as the board gets crowded"
     }
   ],
   "future": [
@@ -992,12 +1018,6 @@
       "label": "Vigilance decrement",
       "source": "mentioned",
       "area": "building-trust"
-    },
-    {
-      "id": "future/context-engineering",
-      "label": "Context engineering",
-      "source": "mentioned",
-      "area": "how-ai-works"
     },
     {
       "id": "future/confirmation-bias",
@@ -1274,6 +1294,12 @@
       "label": "Hooks",
       "source": "mentioned",
       "area": "how-ai-works"
+    },
+    {
+      "id": "future/context-rot",
+      "label": "Context rot",
+      "source": "mentioned",
+      "area": "where-it-goes-wrong"
     }
   ]
 }
