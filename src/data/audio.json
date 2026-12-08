@@ -107,6 +107,12 @@
     "seconds": 135,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/prompt-engineering": {
+    "file": "glossary-prompt-engineering",
+    "hash": "a6ad3f9ac9ff",
+    "seconds": 115,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/prompt-injection": {
     "file": "glossary-prompt-injection",
     "hash": "24d37a45b59a",
