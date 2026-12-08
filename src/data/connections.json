@@ -57,13 +57,14 @@
     "glossary/plausibility-trap": "708c09fb8d7d",
     "glossary/slot-machine-effect": "f9a6935ebe10",
     "glossary/symmetry-tax": "11fd7270a96f",
-    "glossary/loop-engineering": "9088eeec3286",
+    "glossary/loop-engineering": "a4c4bba4d11b",
     "glossary/memory": "12b982796a0e",
     "glossary/progressive-disclosure": "3dcfe92261a2",
     "glossary/skills": "e6ef27d42463",
     "glossary/plugins": "553f2f4200e3",
     "glossary/context-engineering": "d866ebf6ba4a",
-    "glossary/prompt-engineering": "05ba9c81d512"
+    "glossary/prompt-engineering": "05ba9c81d512",
+    "glossary/harness-engineering": "57924db78f10"
   },
   "links": [
     {
@@ -742,16 +743,6 @@
       "why": "A network of checks around the workflow"
     },
     {
-      "a": "future/harness-engineering",
-      "b": "future/graph-engineering",
-      "why": "The next level out"
-    },
-    {
-      "a": "glossary/context-engineering",
-      "b": "future/harness-engineering",
-      "why": "From what it sees to what wraps it"
-    },
-    {
       "a": "future/frontier-models",
       "b": "future/agi",
       "why": "How close the leading models are"
@@ -775,11 +766,6 @@
       "a": "future/mcp",
       "b": "future/tool-calling",
       "why": "A standard way to offer tools"
-    },
-    {
-      "a": "future/tool-calling",
-      "b": "future/harness-engineering",
-      "why": "The harness hands the model its tools"
     },
     {
       "a": "glossary/action-layer",
@@ -893,11 +879,6 @@
     },
     {
       "a": "glossary/context-engineering",
-      "b": "glossary/rag",
-      "why": "Retrieval is one way to bring the right source in"
-    },
-    {
-      "a": "glossary/context-engineering",
       "b": "future/tokenomics",
       "why": "Every extra token in the context costs money"
     },
@@ -940,6 +921,51 @@
       "a": "glossary/prompt-engineering",
       "b": "future/meta-prompting",
       "why": "Asking the AI to write the prompt for you"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "glossary/harness-engineering",
+      "why": "The harness is the ring around the context"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "glossary/harness-engineering",
+      "why": "Loop engineering wraps around the harness"
+    },
+    {
+      "a": "glossary/plugins",
+      "b": "glossary/harness-engineering",
+      "why": "Skills, connectors and hooks are harness parts"
+    },
+    {
+      "a": "glossary/memory",
+      "b": "glossary/harness-engineering",
+      "why": "The harness owns where memories are kept"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "glossary/harness-engineering",
+      "why": "Every tool it adds is another way in"
+    },
+    {
+      "a": "glossary/harness-engineering",
+      "b": "future/tool-calling",
+      "why": "The harness hands the model its tools"
+    },
+    {
+      "a": "glossary/harness-engineering",
+      "b": "future/agent-loop",
+      "why": "The cycle the harness keeps running"
+    },
+    {
+      "a": "glossary/loop-engineering",
+      "b": "future/agent-loop",
+      "why": "The inner loop inside every agent"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/agent-loop",
+      "why": "Choosing each next step until the job is done"
     }
   ],
   "future": [
@@ -1226,12 +1252,6 @@
       "area": "how-ai-works"
     },
     {
-      "id": "future/harness-engineering",
-      "label": "Harness engineering",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
       "id": "future/agentic-commerce",
       "label": "Agentic commerce",
       "source": "named",
@@ -1300,6 +1320,12 @@
     {
       "id": "future/meta-prompting",
       "label": "Meta-prompting",
+      "source": "mentioned",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/agent-loop",
+      "label": "Agent loop",
       "source": "mentioned",
       "area": "how-ai-works"
     }
