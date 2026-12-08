@@ -64,7 +64,8 @@
     "glossary/plugins": "553f2f4200e3",
     "glossary/context-engineering": "d866ebf6ba4a",
     "glossary/prompt-engineering": "05ba9c81d512",
-    "glossary/harness-engineering": "91b3a89bc07a"
+    "glossary/harness-engineering": "91b3a89bc07a",
+    "glossary/synthetic-respondents": "843f0984cb68"
   },
   "links": [
     {
@@ -966,6 +967,26 @@
       "a": "glossary/agentic-ai",
       "b": "future/agent-loop",
       "why": "Choosing each next step until the job is done"
+    },
+    {
+      "a": "glossary/plausibility-trap",
+      "b": "glossary/synthetic-respondents",
+      "why": "A confident answer can still be invented"
+    },
+    {
+      "a": "glossary/prompt-engineering",
+      "b": "glossary/synthetic-respondents",
+      "why": "Role prompts are the same lever"
+    },
+    {
+      "a": "glossary/synthetic-respondents",
+      "b": "future/synthetic-data",
+      "why": "The wider idea this is one use of"
+    },
+    {
+      "a": "glossary/synthetic-respondents",
+      "b": "future/digital-twins",
+      "why": "The grounded kind, built from one person"
     }
   ],
   "future": [
