@@ -53,6 +53,8 @@ export const GLOSSARY_GROUPS = [
 ] as const;
 // His own named ideas are a tag (`named: true`), not a topic: each also has a topic group above, which
 // places it on the concept map. The Glossary page still lists them together in this section.
+// Market research tag (his pick, 8 Dec 2026): entries about AI in market research specifically keep their topic and carry a badge.
+export const MARKET_RESEARCH = { id: 'market-research', name: 'Market research', note: 'marks entries about AI in market research specifically, the field I work in.' };
 export const NAMED_SECTION = { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' };
 export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
 

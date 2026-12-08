@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GlossaryCard from '../../components/GlossaryCard.astro';
-import { getGlossary, url, GLOSSARY_GROUPS, LEARNING_PATH } from '../../lib/site';
+import { getGlossary, url, GLOSSARY_GROUPS, LEARNING_PATH, MARKET_RESEARCH } from '../../lib/site';
 
 const terms = await getGlossary();
 // One section per topic. His named ideas sit in their topic like any other entry, with a "Named by me" badge
@@ -24,6 +24,7 @@ let stepNo = 0;
 const levels = LEARNING_PATH.map((l) => ({ ...l, terms: (l.slugs as readonly string[]).filter((s) => bySlug.has(s)).map((s) => ({ t: bySlug.get(s)!, step: ++stepNo })) }));
 const newest = [...terms].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.term.localeCompare(b.data.term));
 const namedCount = terms.filter((t) => t.data.named).length;
+const researchCount = terms.filter((t) => t.data.marketResearch).length;
 const site = Astro.site!;
 const pageUrl = new URL(url('/glossary/'), site).href;
 const termSetSchema = {
@@ -83,6 +84,7 @@ const termSetSchema = {
         ))}
       </nav>
       {namedCount > 0 && <p class="named-note"><span class="badge">Named by me</span> marks the {namedCount} ideas I gave a name to, after running into them with no name yet.</p>}
+      {researchCount > 0 && <p class="named-note"><span class="badge">{MARKET_RESEARCH.name}</span> {MARKET_RESEARCH.note}</p>}
       {groups.map((g) => (
         <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
           <h2 id={`${g.id}-h`}>{g.name}</h2>

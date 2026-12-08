@@ -11,6 +11,7 @@ visual:
   src: ../../assets/glossary/synthetic-respondents.png
   alt: "Seen from behind, a woman stands with her arms folded, facing a jury box. Every seat in it is filled by an identical violet cardboard cut-out of a head and shoulders, all turned towards her."
   caption: "A mock jury: useful for rehearsing the case, but every stand-in is cut from the same template, and none of them gives the verdict."
+marketResearch: true
 draft: false
 ---
 

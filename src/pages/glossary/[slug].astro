@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import GlossaryVisual from '../../components/GlossaryVisual.astro';
 import ConnectedIdeas from '../../components/ConnectedIdeas.astro';
 import ListenPlayer from '../../components/ListenPlayer.astro';
-import { formatDate, getGlossary, url } from '../../lib/site';
+import { formatDate, getGlossary, url, MARKET_RESEARCH } from '../../lib/site';
 
 export async function getStaticPaths() {
   const terms = await getGlossary();
@@ -40,7 +40,7 @@ const changed = entry.data.updated ?? entry.data.pubDate;
   schema={[termSchema]}
 >
   <article class="wrap page">
-    <p class="crumb"><a href={url('/glossary/')}>Glossary</a></p>
+    <p class="crumb"><a href={url('/glossary/')}>Glossary</a>{entry.data.marketResearch && <span class="tag">{MARKET_RESEARCH.name}</span>}</p>
     <header class="head">
       <h1>{entry.data.term}</h1>
       {entry.data.fullName && <p class="full">{entry.data.fullName}</p>}
@@ -69,6 +69,10 @@ const changed = entry.data.updated ?? entry.data.pubDate;
   .crumb { font-family: var(--display); font-size: 0.95rem; margin-bottom: 1rem; }
   .crumb a { color: var(--ink-faint); text-decoration: none; }
   .crumb a:hover { color: var(--accent); text-decoration: underline; }
+  .crumb .tag {
+    display: inline-block; margin-left: 0.6rem; padding: 0.05rem 0.55rem; border: 1px solid var(--accent); border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; color: var(--accent); vertical-align: 0.1em; white-space: nowrap;
+  }
   .head { max-width: 46rem; margin-bottom: 2.5rem; }
   h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
   .full { font-family: var(--display); font-size: 1.2rem; color: var(--ink-faint); margin: 0.6rem 0 0; }

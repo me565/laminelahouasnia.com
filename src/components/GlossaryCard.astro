@@ -2,7 +2,7 @@
 // One glossary card, used by every view of the Glossary page.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { url, formatDate } from '../lib/site';
+import { url, formatDate, MARKET_RESEARCH } from '../lib/site';
 
 interface Props { t: CollectionEntry<'glossary'>; step?: number }
 const { t, step } = Astro.props;
@@ -27,7 +27,12 @@ const when = t.data.updated ?? t.data.pubDate;
       <span class="term">{t.data.term}</span>
       {t.data.fullName && <span class="full">{t.data.fullName}</span>}
     </a>
-    {t.data.named && <span class="badge">Named by me</span>}
+    {(t.data.named || t.data.marketResearch) && (
+      <span class="badges">
+        {t.data.named && <span class="badge">Named by me</span>}
+        {t.data.marketResearch && <span class="badge">{MARKET_RESEARCH.name}</span>}
+      </span>
+    )}
     <p>{t.data.summary}</p>
     <time datetime={when.toISOString()}>{formatDate(when)}</time>
   </div>
@@ -80,6 +85,7 @@ const when = t.data.updated ?? t.data.pubDate;
     font-size: 0.85rem;
     color: var(--ink-faint);
   }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .badge {
     display: inline-block; width: fit-content; margin-top: 0.45rem;
     padding: 0.1rem 0.55rem; border: 1px solid var(--accent); border-radius: 999px;

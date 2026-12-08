@@ -3,7 +3,7 @@
 // Laid out at build time; scripts add dragging and highlighting.
 import Base from '../layouts/Base.astro';
 import { getGraph, layout, wrap, regions, zone, AREA_PULL, CROSS_PULL } from '../lib/graph';
-import { GLOSSARY_GROUPS, NAMED_SECTION, getGlossary } from '../lib/site';
+import { GLOSSARY_GROUPS, NAMED_SECTION, MARKET_RESEARCH, getGlossary } from '../lib/site';
 
 const { nodes, links, future, futureLinks } = await getGraph();
 // Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
@@ -11,6 +11,7 @@ const everyNode = [...nodes, ...future];
 const everyLink = [...links, ...futureLinks];
 const W = 1550, H = 1600;
 const named = new Set((await getGlossary()).filter((t) => t.data.named).map((t) => `glossary/${t.id}`));
+const research = new Set((await getGlossary()).filter((t) => t.data.marketResearch).map((t) => `glossary/${t.id}`));
 const pos = layout(everyNode, everyLink, W, H);
 const degree = (id: string) => everyLink.filter((l) => l.a === id || l.b === id).length;
 const mentions = (id: string) => futureLinks.filter((l) => l.b === id && !l.a.startsWith('future/')).map((l) => nodes.find((n) => n.id === l.a)!);
@@ -20,7 +21,7 @@ const toWrite = [...future].sort((a, b) => mentions(b.id).length - mentions(a.id
 // Each area's shaded zone, worked out at build time so the page draws complete before any script runs.
 const zones = GLOSSARY_GROUPS.map((g) => ({ ...g, ...zone(everyNode.filter((n) => n.area === g.id).map((n) => pos.get(n.id)!)) }));
 const data = JSON.stringify({
-  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, area: n.area, named: named.has(n.id), ...pos.get(n.id)! })),
+  nodes: everyNode.map((n) => ({ id: n.id, kind: n.kind, area: n.area, named: named.has(n.id), research: research.has(n.id), ...pos.get(n.id)! })),
   regions: regions(W, H),
   pull: AREA_PULL,
   cross: CROSS_PULL,
@@ -103,6 +104,7 @@ const data = JSON.stringify({
             <option value="glossary">Glossary entries</option>
             <option value="writing">Articles</option>
             <option value="named">{NAMED_SECTION.name}</option>
+            {research.size > 0 && <option value={MARKET_RESEARCH.id}>{MARKET_RESEARCH.name}</option>}
             <optgroup label="Area">
               {GLOSSARY_GROUPS.map((g) => <option value={`section:${g.id}`}>{g.name}</option>)}
             </optgroup>
@@ -209,6 +211,7 @@ const data = JSON.stringify({
     if (o === 'all') return true;
     if (o === 'glossary' || o === 'writing') return n.kind === o;
     if (o === 'named') return n.named; // his named ideas: a tag, shown in whichever topic area each sits
+    if (o === 'market-research') return n.research; // market research entries: also a tag, in their own topic areas
     return n.area === o.slice(8); // "section:<area>": one area, glossary entries and articles alike
   }
   function applyFilter() {
