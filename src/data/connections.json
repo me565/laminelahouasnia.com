@@ -62,7 +62,8 @@
     "glossary/progressive-disclosure": "3dcfe92261a2",
     "glossary/skills": "e6ef27d42463",
     "glossary/plugins": "553f2f4200e3",
-    "glossary/context-engineering": "d866ebf6ba4a"
+    "glossary/context-engineering": "d866ebf6ba4a",
+    "glossary/prompt-engineering": "05ba9c81d512"
   },
   "links": [
     {
@@ -279,11 +280,6 @@
       "a": "glossary/ai-slop",
       "b": "glossary/model-collapse",
       "why": "Both drift towards the bland average"
-    },
-    {
-      "a": "glossary/ai-slop",
-      "b": "glossary/context-engineering",
-      "why": "The fix: give the AI your taste"
     },
     {
       "a": "glossary/sycophancy",
@@ -641,19 +637,9 @@
       "why": "Codifying expertise as reusable skills"
     },
     {
-      "a": "glossary/action-layer",
-      "b": "glossary/skills",
-      "why": "Part of the tooling that lets AI act"
-    },
-    {
       "a": "glossary/progressive-disclosure",
       "b": "glossary/skills",
       "why": "Loaded only when a task needs them"
-    },
-    {
-      "a": "glossary/skills",
-      "b": "future/prompt-engineering",
-      "why": "A skill is built from prompts"
     },
     {
       "a": "glossary/skills",
@@ -664,26 +650,6 @@
       "a": "glossary/plugins",
       "b": "future/mcp",
       "why": "Connectors are the supplier accounts in the pack"
-    },
-    {
-      "a": "glossary/prompt-injection",
-      "b": "future/prompt-engineering",
-      "why": "Hidden instructions posing as a prompt"
-    },
-    {
-      "a": "writing/crisis-of-consistency",
-      "b": "future/prompt-engineering",
-      "why": "A prompt that worked in February may not now"
-    },
-    {
-      "a": "glossary/vibe-check",
-      "b": "future/prompt-engineering",
-      "why": "Testing a prompt by eye"
-    },
-    {
-      "a": "glossary/context-engineering",
-      "b": "future/prompt-engineering",
-      "why": "Beyond the prompt to everything the AI sees"
     },
     {
       "a": "writing/reliability-gap-ai-knowledge-architect",
@@ -944,6 +910,36 @@
       "a": "glossary/context-window",
       "b": "future/context-rot",
       "why": "Less reliable as the board gets crowded"
+    },
+    {
+      "a": "glossary/skills",
+      "b": "glossary/prompt-engineering",
+      "why": "A brief that keeps working becomes a skill"
+    },
+    {
+      "a": "glossary/context-engineering",
+      "b": "glossary/prompt-engineering",
+      "why": "The prompt is one part of what the AI sees"
+    },
+    {
+      "a": "glossary/prompt-injection",
+      "b": "glossary/prompt-engineering",
+      "why": "Hidden instructions posing as your prompt"
+    },
+    {
+      "a": "writing/crisis-of-consistency",
+      "b": "glossary/prompt-engineering",
+      "why": "The same brief can still give different answers"
+    },
+    {
+      "a": "glossary/prompt-engineering",
+      "b": "future/few-shot-prompting",
+      "why": "Showing examples of good and poor"
+    },
+    {
+      "a": "glossary/prompt-engineering",
+      "b": "future/meta-prompting",
+      "why": "Asking the AI to write the prompt for you"
     }
   ],
   "future": [
@@ -1134,12 +1130,6 @@
       "area": "how-ai-works"
     },
     {
-      "id": "future/prompt-engineering",
-      "label": "Prompt engineering",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
       "id": "future/open-and-closed-models",
       "label": "Open versus closed models",
       "source": "named",
@@ -1300,6 +1290,18 @@
       "label": "Context rot",
       "source": "mentioned",
       "area": "where-it-goes-wrong"
+    },
+    {
+      "id": "future/few-shot-prompting",
+      "label": "Few-shot prompting",
+      "source": "mentioned",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/meta-prompting",
+      "label": "Meta-prompting",
+      "source": "mentioned",
+      "area": "how-ai-works"
     }
   ]
 }
