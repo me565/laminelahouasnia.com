@@ -59,6 +59,12 @@
     "seconds": 93,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/harness-engineering": {
+    "file": "glossary-harness-engineering",
+    "hash": "2b2631216822",
+    "seconds": 146,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/human-in-the-loop": {
     "file": "glossary-human-in-the-loop",
     "hash": "fad0572b3291",
@@ -73,8 +79,8 @@
   },
   "glossary/loop-engineering": {
     "file": "glossary-loop-engineering",
-    "hash": "e58c76729e83",
-    "seconds": 149,
+    "hash": "674031e1b2db",
+    "seconds": 178,
     "model": "fish-audio/s2.1-pro"
   },
   "glossary/memory": {
