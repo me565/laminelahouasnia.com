@@ -4,6 +4,7 @@ summary: "Domain experts fluent enough in AI to build their own tools, test them
 aka: ["Insight Engineer", "insight engineering"]
 group: ai-at-work
 named: true                                 # one of his own named ideas (shown under Ideas I've named)
+marketResearch: true
 pubDate: "2026-12-04"
 related: []
 visual:
