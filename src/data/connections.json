@@ -987,6 +987,21 @@
       "a": "glossary/synthetic-respondents",
       "b": "future/digital-twins",
       "why": "The grounded kind, built from one person"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/agent-swarms",
+      "why": "One agent first, then many working together"
+    },
+    {
+      "a": "glossary/data-as-a-moat",
+      "b": "future/agent-swarms",
+      "why": "Could a cheap swarm of agents rebuild your data?"
+    },
+    {
+      "a": "future/agent-sprawl",
+      "b": "future/agent-swarms",
+      "why": "A fleet nobody manages turns into sprawl"
     }
   ],
   "future": [
@@ -1348,6 +1363,12 @@
       "id": "future/agent-loop",
       "label": "Agent loop",
       "source": "mentioned",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/agent-swarms",
+      "label": "Agent swarms and fleets",
+      "source": "named",
       "area": "how-ai-works"
     }
   ]
