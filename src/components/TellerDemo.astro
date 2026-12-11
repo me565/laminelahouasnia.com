@@ -1,0 +1,209 @@
+---
+// Interactive: text-to-SQL as a bank teller (his analogy, 11 Dec 2026). The same question goes to
+// a drawer of old statements (like RAG over published reports) and to the teller (text-to-SQL).
+// The drawer grabs whichever statements come to hand, so its answer moves and is often out of date.
+// The teller runs one query on the live account, so the sum is always right, but without the bank's
+// rulebook (a semantic layer) it can hear "eating out" two ways. The savings question shows the
+// teller sticking to what you're allowed to see and saying so. Violet (--accent) is the drawer and
+// the teller; teal (--accent-2) is the rulebook. All figures are made up for illustration.
+---
+
+<figure class="demo tlr" aria-label="Interactive demo: asking a drawer of old statements or the bank teller">
+  <div class="app">
+    <div class="bar">
+      <div class="qs" role="group" aria-label="Your question">
+        <button type="button" data-q="balance" aria-pressed="true">What's my balance?</button>
+        <button type="button" data-q="eating" aria-pressed="false">What did I spend eating out last year?</button>
+        <button type="button" data-q="savings" aria-pressed="false">What are our family's savings?</button>
+      </div>
+      <div class="acts">
+        <button type="button" class="rule" aria-pressed="false">Rulebook <span class="state">off</span></button>
+        <button type="button" class="again">Ask again</button>
+      </div>
+    </div>
+
+    <div class="sides">
+      <section class="side drawer" aria-label="The drawer of old statements">
+        <p class="who">The drawer <span>like RAG</span></p>
+        <p class="lbl">What came to hand</p>
+        <p class="pulled"></p>
+        <p class="ans"></p>
+        <p class="why"></p>
+      </section>
+      <section class="side teller" aria-label="The teller">
+        <p class="who">The teller <span>like text-to-SQL</span></p>
+        <p class="lbl">What they heard</p>
+        <p class="heard"></p>
+        <p class="lbl">What they typed in</p>
+        <code class="sql"></code>
+        <p class="ans"></p>
+        <p class="why"></p>
+      </section>
+    </div>
+    <p class="status" aria-live="polite"></p>
+  </div>
+  <figcaption class="note">The rulebook stands in for a semantic layer: business terms defined once, so every teller reads them the same way. Figures made up for illustration.</figcaption>
+</figure>
+
+<script>
+  const money = (n: number) => '$' + n.toLocaleString('en-GB');
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Last year, month by month.
+  const REST = [120, 135, 150, 180, 140, 165, 210, 155, 130, 145, 160, 170]; // restaurants, 1,860
+  const TAKE = [55, 60, 70, 50, 65, 60, 75, 55, 60, 65, 60, 65]; // takeaways, 740
+  const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+  // Statements in the drawer this year, oldest first. The live account has moved on since November.
+  const STATEMENTS = [
+    { m: 'March', bal: 2140, w: 0.15 },
+    { m: 'June', bal: 3410, w: 0.2 },
+    { m: 'September', bal: 1980, w: 0.25 },
+    { m: 'November', bal: 2760, w: 0.4 },
+  ];
+  const LIVE = 2915;
+  const LY = new Date().getFullYear() - 1;
+
+  type Out = { pulled: string; ans: string; why: string };
+  type TellerOut = Out & { heard: string; sql: string; def?: boolean };
+
+  function drawer(q: string): Out {
+    if (q === 'balance') {
+      let r = Math.random(), s = STATEMENTS[STATEMENTS.length - 1];
+      for (const x of STATEMENTS) { if ((r -= x.w) < 0) { s = x; break; } }
+      const latest = s === STATEMENTS[STATEMENTS.length - 1];
+      return {
+        pulled: `Your ${s.m} statement`,
+        ans: money(s.bal),
+        why: latest ? 'The newest statement in the drawer, but the account has moved since it was printed.' : `Right at the end of ${s.m}. There are newer statements in the drawer.`,
+      };
+    }
+    if (q === 'eating') {
+      const found = MONTHS.map((_, i) => i).filter(() => Math.random() < 0.8);
+      if (found.length < 6) found.push(...[0, 5, 11].filter((i) => !found.includes(i)));
+      const counts = Math.random() < 0.5;
+      const total = sum(found.map((i) => REST[i] + (counts ? TAKE[i] : 0)));
+      return {
+        pulled: `${found.length} of last year\u2019s 12 statements`,
+        ans: money(total),
+        why: `Added up the ${counts ? 'restaurant and takeaway' : 'restaurant'} lines it spotted on them, by eye.`,
+      };
+    }
+    const sav = pick([{ m: 'June', v: 7400 }, { m: 'September', v: 8050 }]);
+    return {
+      pulled: `Your ${sav.m} savings statement and your deposit statement`,
+      ans: money(sav.v + 5500),
+      why: 'Adds up whatever is in the drawer. Nothing tells you an account is missing.',
+    };
+  }
+
+  function teller(q: string, rule: boolean): TellerOut {
+    if (q === 'balance')
+      return { pulled: '', heard: 'Your current account balance, right now', sql: "SELECT balance FROM accounts WHERE owner = 'you' AND type = 'current';", ans: money(LIVE), why: 'Read from the live account. Same answer every time you ask.' };
+    if (q === 'eating') {
+      if (rule)
+        return { pulled: '', def: true, heard: 'Eating out, as the rulebook defines it: restaurants and takeaways, January to December', sql: `SELECT eating_out FROM agreed_measures WHERE year = ${LY};`, ans: money(sum(REST) + sum(TAKE)), why: 'Every teller uses the same definition, so the answer never changes.' };
+      const both = Math.random() < 0.5;
+      return {
+        pulled: '',
+        heard: both ? 'Restaurants and takeaways, January to December' : 'Restaurants only, January to December',
+        sql: both ? `SELECT SUM(amount) FROM transactions WHERE category IN ('Restaurants', 'Takeaways') AND year = ${LY};` : `SELECT SUM(amount) FROM transactions WHERE category = 'Restaurants' AND year = ${LY};`,
+        ans: money(sum(REST) + (both ? sum(TAKE) : 0)),
+        why: 'The sum is exact. What \u201ceating out\u201d covers was the teller’s guess.',
+      };
+    }
+    return { pulled: '', heard: 'Savings across the family. You can only open your own two accounts', sql: "SELECT SUM(balance) FROM accounts WHERE owner = 'you' AND type IN ('savings', 'deposit');", ans: money(13700), why: 'Your two accounts only. Your partner’s account isn’t yours to open, so this isn’t the family total.' };
+  }
+
+  document.querySelectorAll<HTMLElement>('figure.tlr').forEach((fig) => {
+    const $ = <T extends HTMLElement>(s: string) => fig.querySelector<T>(s)!;
+    let q = 'balance', rule = false, asks = 0;
+    let seenD = new Set<string>(), seenT = new Set<string>();
+
+    function reset() { asks = 0; seenD = new Set(); seenT = new Set(); }
+
+    function ask() {
+      fig.querySelectorAll<HTMLButtonElement>('.qs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === q)));
+      $('.rule').setAttribute('aria-pressed', String(rule));
+      $('.rule .state').textContent = rule ? 'on' : 'off';
+      const d = drawer(q), t = teller(q, rule);
+      asks++; seenD.add(d.ans); seenT.add(t.ans);
+
+      $('.drawer .pulled').textContent = d.pulled;
+      $('.drawer .ans').textContent = d.ans;
+      $('.drawer .why').textContent = d.why;
+      $('.teller .heard').textContent = t.heard;
+      $('.teller .heard').classList.toggle('def', !!t.def);
+      $('.teller .sql').textContent = t.sql;
+      $('.teller .ans').textContent = t.ans;
+      $('.teller .why').textContent = t.why;
+      fig.classList.remove('flash'); void fig.offsetWidth; fig.classList.add('flash');
+
+      const n = (k: number) => (k === 1 ? '1 answer' : `${k} different answers`);
+      let msg = `Asked ${asks} time${asks === 1 ? '' : 's'}. The drawer has given ${n(seenD.size)}, the teller ${n(seenT.size)}.`;
+      if (q === 'balance') msg += rule ? ' The rulebook makes no difference here: \u201cbalance\u201d can only mean one thing.' : ' Even the newest statement is out of date. The teller reads the live account.';
+      else if (q === 'eating') msg += rule ? ' With the rulebook on, eating out always means restaurants and takeaways.' : seenT.size > 1 ? ' The teller never gets a sum wrong, but it has heard \u201ceating out\u201d two ways. Switch on the rulebook.' : ' The teller can hear \u201ceating out\u201d more than one way. Ask again, or switch on the rulebook.';
+      else msg += ' The teller says what the total leaves out. The drawer doesn’t know.';
+      $('.status').textContent = msg;
+    }
+
+    fig.querySelectorAll<HTMLButtonElement>('.qs button').forEach((b) =>
+      b.addEventListener('click', () => { if (b.dataset.q === q) return; q = b.dataset.q!; reset(); ask(); })
+    );
+    $('.rule').addEventListener('click', () => { rule = !rule; reset(); ask(); });
+    $('.again').addEventListener('click', ask);
+    ask();
+  });
+</script>
+
+<style>
+  .tlr {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  .bar { display: grid; gap: 0.6rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .qs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .qs button, .rule, .again { font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-radius: 999px; padding: 0.35rem 0.8rem; background: none; }
+  .qs button { border: 1px solid var(--accent); color: var(--accent); text-align: left; }
+  .qs button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: space-between; }
+  .rule { border: 1px solid var(--accent-2); color: var(--accent-2); }
+  .rule[aria-pressed='true'] { background: var(--accent-2); color: var(--paper-raised); }
+  .again { border: 1px solid var(--accent); color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .sides { display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0; }
+  .side { border: 1px solid var(--rule); border-radius: 12px; padding: 0.75rem 0.85rem 0.8rem; background: var(--paper); min-width: 0; }
+  .drawer { border-style: dashed; }
+  .teller { border-left: 4px solid var(--accent); }
+  .who { margin: 0 0 0.5rem; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .who span { font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); }
+  .lbl { margin: 0.35rem 0 0.1rem; font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); }
+  .pulled, .heard { margin: 0; font-family: var(--serif); font-size: 0.92rem; color: var(--ink); }
+  .heard.def { color: var(--accent-2); font-weight: 600; }
+  .sql {
+    display: block; margin: 0; padding: 0.4rem 0.5rem; border-radius: 6px; background: var(--paper-raised);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; line-height: 1.4;
+    color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .ans { margin: 0.6rem 0 0.15rem; font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .why { margin: 0; font-family: var(--serif); font-size: 0.86rem; line-height: 1.4; color: var(--ink-soft); }
+  .status { margin: 0.8rem 0.9rem 0.95rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  .flash .ans { animation: pop 0.35s ease-out; }
+  @keyframes pop { from { opacity: 0.25; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .flash .ans { animation: none; } }
+
+  @container (min-width: 560px) {
+    .bar, .sides { padding-inline: 1.25rem; }
+    .status { margin-inline: 1.25rem; }
+    .sides { grid-template-columns: 1fr 1fr; }
+  }
+</style>

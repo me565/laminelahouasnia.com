@@ -65,7 +65,8 @@
     "glossary/context-engineering": "d866ebf6ba4a",
     "glossary/prompt-engineering": "05ba9c81d512",
     "glossary/harness-engineering": "91b3a89bc07a",
-    "glossary/synthetic-respondents": "843f0984cb68"
+    "glossary/synthetic-respondents": "843f0984cb68",
+    "glossary/text-to-sql": "8ad79fb903aa"
   },
   "links": [
     {
@@ -454,11 +455,6 @@
       "why": "My prediction that it would arrive in 2026"
     },
     {
-      "a": "glossary/action-layer",
-      "b": "glossary/slot-machine-effect",
-      "why": "Inconsistent answers scale once agents act"
-    },
-    {
       "a": "glossary/authorised-intruders",
       "b": "writing/three-ai-predictions-2026",
       "why": "The prediction where I named them"
@@ -485,7 +481,7 @@
     },
     {
       "a": "glossary/slot-machine-effect",
-      "b": "future/text-to-sql",
+      "b": "glossary/text-to-sql",
       "why": "A fixed tool for facts instead of a dice roll"
     },
     {
@@ -502,11 +498,6 @@
       "a": "glossary/loop-engineering",
       "b": "glossary/evals",
       "why": "Evals are the scores that drive the loop"
-    },
-    {
-      "a": "glossary/loop-engineering",
-      "b": "writing/economics-of-agentic-ai",
-      "why": "A loop with no stop keeps burning tokens"
     },
     {
       "a": "glossary/loop-engineering",
@@ -619,18 +610,18 @@
       "why": "Answers from your own sources are safer"
     },
     {
-      "a": "future/text-to-sql",
+      "a": "glossary/text-to-sql",
       "b": "future/grounding",
       "why": "Grounding numbers in the database itself"
     },
     {
       "a": "glossary/rag",
-      "b": "future/text-to-sql",
+      "b": "glossary/text-to-sql",
       "why": "Words from search, numbers from a query"
     },
     {
       "a": "writing/economics-of-agentic-ai",
-      "b": "future/text-to-sql",
+      "b": "glossary/text-to-sql",
       "why": "Plain English straight to a database query"
     },
     {
@@ -1002,6 +993,51 @@
       "a": "future/agent-sprawl",
       "b": "future/agent-swarms",
       "why": "A fleet nobody manages turns into sprawl"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/semantic-layer",
+      "why": "Terms defined once, so every answer agrees"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/semantic-caching",
+      "why": "Reuse a checked query for the same question"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/entity-extraction",
+      "why": "Spotting the market, category and year asked for"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/golden-sets",
+      "why": "Known answers, rerun whenever anything changes"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/least-privilege",
+      "why": "Answer only from data the person can see"
+    },
+    {
+      "a": "glossary/text-to-sql",
+      "b": "future/data-readiness",
+      "why": "Fix the data foundations first"
+    },
+    {
+      "a": "future/semantic-layer",
+      "b": "future/entity-extraction",
+      "why": "Matching words in a question to defined terms"
+    },
+    {
+      "a": "future/semantic-caching",
+      "b": "future/prompt-caching",
+      "why": "Two kinds of caching, easily confused"
+    },
+    {
+      "a": "future/prompt-caching",
+      "b": "future/tokenomics",
+      "why": "Paying less for the part that repeats"
     }
   ],
   "future": [
@@ -1148,12 +1184,6 @@
       "label": "AI forecasting",
       "source": "mentioned",
       "area": "ai-at-work"
-    },
-    {
-      "id": "future/text-to-sql",
-      "label": "Text-to-SQL",
-      "source": "named",
-      "area": "how-ai-works"
     },
     {
       "id": "future/goodharts-law",
@@ -1369,6 +1399,30 @@
       "id": "future/agent-swarms",
       "label": "Agent swarms and fleets",
       "source": "named",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/semantic-layer",
+      "label": "Semantic layer",
+      "source": "mentioned",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/semantic-caching",
+      "label": "Semantic caching",
+      "source": "named",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/prompt-caching",
+      "label": "Prompt caching",
+      "source": "named",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/entity-extraction",
+      "label": "Entity extraction",
+      "source": "mentioned",
       "area": "how-ai-works"
     }
   ]

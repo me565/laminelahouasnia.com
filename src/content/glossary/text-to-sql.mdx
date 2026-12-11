@@ -1,0 +1,32 @@
+---
+term: "Text-to-SQL"
+summary: "Letting AI turn a question in plain words into a database query, so the number comes straight from the data and comes out the same every time. It's only as good as the data underneath."
+aka: ["NL2SQL", "natural language to SQL", "text2SQL"]
+group: how-ai-works
+marketResearch: true
+pubDate: "2026-12-11"
+related: []
+draft: false
+---
+
+import TellerDemo from '../../components/TellerDemo.astro';
+
+Text-to-SQL does what it says. You ask a question in plain words, the AI turns it into SQL, the language most databases are queried in, and the database runs it. You get the number back far more deterministically than from a model reading figures out of documents.
+
+It exists because of numbers. RAG is great at fetching chunks of text and reasoning over them, but numbers pulled from chunks aren't reliable. Different chunks come back on different runs, and two can disagree with nothing to say which is right. It's the Slot Machine Effect again. Take a business that publishes a quarterly report on the latest GDP figures. Each one was true when it came out, and clients still want the old ones. Ask RAG for the latest figure and it may quote either of the last two reports. Usually it picks the newer one, but you can't enforce it. And for a total, you're trusting the model to find the right figures and do the sums, when a database would just add them up.
+
+The picture I use is a bank. RAG is working out your balance from a drawer of old statements. Each was correct the day it was printed, but you might pull out March's, or find two that disagree. Text-to-SQL is asking the teller, who turns your question into a precise lookup on the live system and reads you one current figure. Ask what you spent eating out last year and the system totals it for them.
+
+Try it below. Ask the <span class="ctl">drawer</span> and the <span class="ctl">teller</span> the same question a few times, then switch on the bank's <span class="ctl-2">rulebook</span>.
+
+<TellerDemo />
+
+Only half of that is deterministic, though. Writing the query is still a language model predicting words, so the same question can come out two slightly different ways. Running it is exact: the same query on the same data always gives the same number. The teller might mishear you, but once the request is typed in, the system never gets your balance wrong. For common questions you can take even that step out. Keep the checked query for "how big is fragrance in Brazil?" and reuse it for any question that means the same, however it's worded. That's called semantic caching, and because it's the query that's kept, each run still picks up the latest figures.
+
+Most of the trouble starts underneath. If the data isn't held somewhere structured that SQL can query, there's nothing to look up, and that comes down to the architecture you inherit. Many answers need several tables joined, and the model has to be told how they fit. Some questions are really two: "How big is coffee in Vietnam, and why is it growing?" needs the database for the number and RAG for the why. And people don't ask in the database's terms. Someone asks for the market size of food and drink when no category has that name. Is it one category, or several added together? That call is still probabilistic, and when it's wrong you get a precise answer to the wrong question.
+
+So good systems show their working: the market, category and year they used, and a "did you mean food?" when someone typed it with a zero. They stick to what each person is allowed to see, so a subscriber with only France and Germany who asks about Europe gets a total labelled "France and Germany only", which nobody will mistake for all of Europe. And they're checked with evals: a set of questions with known answers, rerun whenever the model or the data changes.
+
+The bigger shift since I first worked on this is the semantic layer: business terms and measures, each defined once by people, which the AI picks from instead of writing raw SQL across dozens of tables. It's the bank's rulebook, so every teller defines "eating out" the same way, and the AI's job shrinks to entity extraction: spotting the market, category, year and measure in a question and matching each to a defined term. dbt Labs, which sells one, [reran its benchmark in April 2026](https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026) and found it more accurate than raw text-to-SQL. When it couldn't answer, it said so instead of guessing. The catch is that it only covers what's been defined.
+
+If I were starting today, I'd fix the data foundations first. Without a structure that can answer the questions people ask, you end up building workarounds in the AI for flaws that could be fixed properly in the layer underneath.
