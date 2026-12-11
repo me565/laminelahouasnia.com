@@ -173,6 +173,12 @@
     "seconds": 121,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/text-to-sql": {
+    "file": "glossary-text-to-sql",
+    "hash": "c5f56403f009",
+    "seconds": 221,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/velocity-sickness": {
     "file": "glossary-velocity-sickness",
     "hash": "3cb8c4186a9e",
