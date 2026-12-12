@@ -66,7 +66,8 @@
     "glossary/prompt-engineering": "05ba9c81d512",
     "glossary/harness-engineering": "91b3a89bc07a",
     "glossary/synthetic-respondents": "843f0984cb68",
-    "glossary/text-to-sql": "8ad79fb903aa"
+    "glossary/text-to-sql": "8ad79fb903aa",
+    "glossary/embeddings": "e7651594f9cd"
   },
   "links": [
     {
@@ -83,11 +84,6 @@
       "a": "glossary/rag",
       "b": "writing/economics-of-agentic-ai",
       "why": "Retrieval versus research, and what each costs"
-    },
-    {
-      "a": "glossary/rag",
-      "b": "writing/humans-are-terrible-fact-checkers",
-      "why": "Answers you can check against a source"
     },
     {
       "a": "glossary/hallucination",
@@ -561,13 +557,8 @@
     },
     {
       "a": "glossary/rag",
-      "b": "future/embeddings",
-      "why": "How it finds passages with a similar meaning"
-    },
-    {
-      "a": "writing/economics-of-agentic-ai",
-      "b": "future/embeddings",
-      "why": "Vector search behind retrieval"
+      "b": "glossary/embeddings",
+      "why": "How RAG finds the nearest passages"
     },
     {
       "a": "writing/neither-artificial-nor-intelligent",
@@ -1038,6 +1029,11 @@
       "a": "future/prompt-caching",
       "b": "future/tokenomics",
       "why": "Paying less for the part that repeats"
+    },
+    {
+      "a": "glossary/embeddings",
+      "b": "future/hybrid-search",
+      "why": "Keywords and embeddings searched together"
     }
   ],
   "future": [
@@ -1200,12 +1196,6 @@
     {
       "id": "future/knowledge-cutoff",
       "label": "Knowledge cutoff",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
-      "id": "future/embeddings",
-      "label": "Embeddings",
       "source": "named",
       "area": "how-ai-works"
     },
@@ -1422,6 +1412,12 @@
     {
       "id": "future/entity-extraction",
       "label": "Entity extraction",
+      "source": "mentioned",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/hybrid-search",
+      "label": "Hybrid search",
       "source": "mentioned",
       "area": "how-ai-works"
     }

@@ -1,0 +1,34 @@
+---
+term: "Embeddings"
+summary: "A map of association: AI gives every piece of text an address, and things that keep the same company end up close together, even with no words in common. It's how AI searches beyond keywords, and why it can mix up opposites."
+aka: ["embedding", "vector embeddings", "word embeddings", "vector search", "semantic search"]
+group: how-ai-works
+pubDate: "2026-12-12"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/embeddings.png
+  alt: "A large unfolded paper map with three groups of cut-paper pictures far apart: an aeroplane, a suitcase and a ticket in the middle, a staircase and a stepladder in the bottom left, and a tap and a wrench on the right. A violet map pin sits among the travel group, which is circled in navy marker."
+  caption: "Things that keep the same company sit close together. A search for flights lands among the travel things, far from the flight of stairs."
+draft: false
+---
+
+import EmbeddingsDemo from '../../components/EmbeddingsDemo.astro';
+
+Old-style search matches letters. Search for "how to fix a leaking tap" and it never finds a page called "repairing a dripping faucet", because the two don't share a single word, even though they're about the same job.
+
+Embeddings close that gap. An embedding turns a piece of text into a long list of numbers that works like an address, and the picture I use is a map of association. Things that keep turning up in the same company end up close together, and it works on a scale, from near neighbours to complete strangers. It's tempting to call it a bigger thesaurus, but a thesaurus is sorted by meaning, with synonyms and antonyms labelled. The map has no labels. Synonyms land close, but so do opposites, and so do words that simply travel together, like doctor and hospital.
+
+The map is learned from patterns in huge amounts of text. "Cheap" and "budget" both turn up next to "flights", "hotels" and "deals", so they land side by side despite sharing no letters. The linguist [J.R. Firth](https://en.wikipedia.org/wiki/John_Rupert_Firth) put it in one line in 1957: "you shall know a word by the company it keeps". Today's models read whole phrases and passages, so the "flight" in "a flight of stairs" gets an address far from "cheap flights".
+
+Try it below. Pick a search and compare what comes back by <span class="ctl">embeddings</span>, by <span class="ctl-2">keywords</span> and with both together.
+
+<EmbeddingsDemo />
+
+Embeddings are older than most people think. Google researchers published [word2vec](https://arxiv.org/abs/1301.3781), one of the first widely used embedding models, in 2013, and Google was using the approach in search by 2015 with [RankBrain](https://en.wikipedia.org/wiki/RankBrain), years before ChatGPT.
+
+In my own work, embeddings sit at the start of RAG. Every chunk of every report gets its address ahead of time, kept in a vector database. When someone asks for the top three trends in pet care in Germany, the question gets an address too, and the search pulls back the nearest chunks, usually alongside keyword search (hybrid search) so exact terms still count. The model reasons over those chunks to write its answer.
+
+The keywords stay because they still win on exact strings. Search for invoice 4417 and embeddings may hand you invoice 4471, since the two sit almost on top of each other on the map.
+
+The bigger trap is opposites. "Allow" and "don't allow" keep the same company, so "flights that allow pets" and "flights that don't" sit side by side. I've seen this happen: a question about where something exists pulling back passages saying where it doesn't. Nothing on the map flags it, so it has to be caught further down, before it reaches an answer.

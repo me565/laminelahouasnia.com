@@ -66,7 +66,7 @@ export const LEARNING_PATH = [
     id: 'foundations',
     name: 'Foundations',
     intro: 'Start here. How an AI reads, picks its words and gets things wrong, in the order I’d explain them.',
-    slugs: ['context-window', 'temperature-and-top-p', 'hallucination', 'sycophancy', 'rag', 'memory', 'prompt-engineering'],
+    slugs: ['context-window', 'temperature-and-top-p', 'hallucination', 'sycophancy', 'embeddings', 'rag', 'memory', 'prompt-engineering'],
   },
   {
     id: 'building',
