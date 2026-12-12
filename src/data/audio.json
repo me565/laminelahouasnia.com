@@ -95,6 +95,12 @@
     "seconds": 178,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/mcp": {
+    "file": "glossary-mcp",
+    "hash": "af1ae9d2bb61",
+    "seconds": 152,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/memory": {
     "file": "glossary-memory",
     "hash": "b1be7e291291",
