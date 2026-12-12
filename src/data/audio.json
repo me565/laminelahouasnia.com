@@ -41,6 +41,12 @@
     "seconds": 141,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/embeddings": {
+    "file": "glossary-embeddings",
+    "hash": "386b49cccd94",
+    "seconds": 140,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/evals": {
     "file": "glossary-evals",
     "hash": "64ff2134f797",
