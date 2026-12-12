@@ -67,7 +67,8 @@
     "glossary/harness-engineering": "91b3a89bc07a",
     "glossary/synthetic-respondents": "843f0984cb68",
     "glossary/text-to-sql": "8ad79fb903aa",
-    "glossary/embeddings": "e7651594f9cd"
+    "glossary/embeddings": "e7651594f9cd",
+    "glossary/llm-as-a-judge": "0fe3b5b5e40c"
   },
   "links": [
     {
@@ -337,8 +338,8 @@
     },
     {
       "a": "glossary/evals",
-      "b": "future/llm-as-a-judge",
-      "why": "A second AI scores what code can't"
+      "b": "glossary/llm-as-a-judge",
+      "why": "The judge marks what code can't check"
     },
     {
       "a": "glossary/evals",
@@ -471,11 +472,6 @@
       "why": "The invited alternative"
     },
     {
-      "a": "glossary/plausibility-trap",
-      "b": "glossary/evals",
-      "why": "Safeguards that catch it without line-by-line checks"
-    },
-    {
       "a": "glossary/slot-machine-effect",
       "b": "glossary/text-to-sql",
       "why": "A fixed tool for facts instead of a dice roll"
@@ -502,7 +498,7 @@
     },
     {
       "a": "glossary/loop-engineering",
-      "b": "future/llm-as-a-judge",
+      "b": "glossary/llm-as-a-judge",
       "why": "The judge that scores each round"
     },
     {
@@ -1034,6 +1030,31 @@
       "a": "glossary/embeddings",
       "b": "future/hybrid-search",
       "why": "Keywords and embeddings searched together"
+    },
+    {
+      "a": "glossary/llm-as-a-judge",
+      "b": "future/position-bias",
+      "why": "Judges often prefer whichever answer comes first"
+    },
+    {
+      "a": "glossary/llm-as-a-judge",
+      "b": "future/ai-council",
+      "why": "A panel of judges from different models"
+    },
+    {
+      "a": "glossary/llm-as-a-judge",
+      "b": "future/golden-sets",
+      "why": "Human-marked answers to check the judge against"
+    },
+    {
+      "a": "glossary/llm-as-a-judge",
+      "b": "future/human-on-the-loop",
+      "why": "Sampling the judge's marks instead of all of them"
+    },
+    {
+      "a": "future/bot-respondents",
+      "b": "future/ai-disclosure",
+      "why": "The rules cover the researcher's AI, not the bot answering"
     }
   ],
   "future": [
@@ -1125,12 +1146,6 @@
       "id": "future/wise-spouse-test",
       "label": "Wise spouse test",
       "source": "named",
-      "area": "building-trust"
-    },
-    {
-      "id": "future/llm-as-a-judge",
-      "label": "LLM as a judge",
-      "source": "mentioned",
       "area": "building-trust"
     },
     {
@@ -1420,6 +1435,30 @@
       "label": "Hybrid search",
       "source": "mentioned",
       "area": "how-ai-works"
+    },
+    {
+      "id": "future/position-bias",
+      "label": "Position bias",
+      "source": "named",
+      "area": "where-it-goes-wrong"
+    },
+    {
+      "id": "future/ai-council",
+      "label": "AI council of experts",
+      "source": "named",
+      "area": "building-trust"
+    },
+    {
+      "id": "future/bot-respondents",
+      "label": "Bot respondents",
+      "source": "named",
+      "area": "where-it-goes-wrong"
+    },
+    {
+      "id": "future/ai-disclosure",
+      "label": "AI disclosure",
+      "source": "named",
+      "area": "building-trust"
     }
   ]
 }
