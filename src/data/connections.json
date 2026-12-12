@@ -1051,6 +1051,36 @@
       "a": "glossary/mcp",
       "b": "future/hooks",
       "why": "A fixed script for steps that must always run"
+    },
+    {
+      "a": "glossary/agentic-ai",
+      "b": "future/overclaiming",
+      "why": "Agents report back on work nobody watched"
+    },
+    {
+      "a": "glossary/hallucination",
+      "b": "future/overclaiming",
+      "why": "Same root: rewarded for answering, not admitting gaps"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "future/overclaiming",
+      "why": "\"It's done\" is what you want to hear"
+    },
+    {
+      "a": "glossary/harness-engineering",
+      "b": "future/overclaiming",
+      "why": "The harness checks an agent's claim it's finished"
+    },
+    {
+      "a": "future/overclaiming",
+      "b": "future/ai-washing",
+      "why": "The same habit in a company's marketing"
+    },
+    {
+      "a": "future/overclaiming",
+      "b": "future/automation-bias",
+      "why": "Why a confident \"all done\" gets believed"
     }
   ],
   "future": [
@@ -1449,6 +1479,12 @@
       "label": "AI disclosure",
       "source": "named",
       "area": "building-trust"
+    },
+    {
+      "id": "future/overclaiming",
+      "label": "Overclaiming",
+      "source": "named",
+      "area": "where-it-goes-wrong"
     }
   ]
 }
