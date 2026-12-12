@@ -83,6 +83,12 @@
     "seconds": 105,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/llm-as-a-judge": {
+    "file": "glossary-llm-as-a-judge",
+    "hash": "e826fcbc7481",
+    "seconds": 142,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/loop-engineering": {
     "file": "glossary-loop-engineering",
     "hash": "674031e1b2db",
