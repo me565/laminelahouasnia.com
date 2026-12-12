@@ -68,7 +68,8 @@
     "glossary/synthetic-respondents": "843f0984cb68",
     "glossary/text-to-sql": "8ad79fb903aa",
     "glossary/embeddings": "e7651594f9cd",
-    "glossary/llm-as-a-judge": "0fe3b5b5e40c"
+    "glossary/llm-as-a-judge": "0fe3b5b5e40c",
+    "glossary/mcp": "aa4eb0d144f8"
   },
   "links": [
     {
@@ -378,11 +379,6 @@
     },
     {
       "a": "glossary/agentic-ai",
-      "b": "future/mcp",
-      "why": "How an agent finds the right connector"
-    },
-    {
-      "a": "glossary/agentic-ai",
       "b": "future/agent-sprawl",
       "why": "A hundred agents doing the same job"
     },
@@ -468,7 +464,7 @@
     },
     {
       "a": "glossary/authorised-intruders",
-      "b": "future/mcp",
+      "b": "glossary/mcp",
       "why": "The invited alternative"
     },
     {
@@ -628,7 +624,7 @@
     },
     {
       "a": "glossary/plugins",
-      "b": "future/mcp",
+      "b": "glossary/mcp",
       "why": "Connectors are the supplier accounts in the pack"
     },
     {
@@ -742,7 +738,7 @@
       "why": "How an agent uses its tools"
     },
     {
-      "a": "future/mcp",
+      "a": "glossary/mcp",
       "b": "future/tool-calling",
       "why": "A standard way to offer tools"
     },
@@ -808,13 +804,8 @@
     },
     {
       "a": "glossary/progressive-disclosure",
-      "b": "glossary/context-window",
-      "why": "Keeps the context window for what the task needs"
-    },
-    {
-      "a": "glossary/progressive-disclosure",
-      "b": "future/mcp",
-      "why": "Connectors load a tool’s detail only once it’s picked"
+      "b": "glossary/mcp",
+      "why": "Tool descriptions first, full detail once picked"
     },
     {
       "a": "glossary/progressive-disclosure",
@@ -840,11 +831,6 @@
       "a": "glossary/skills",
       "b": "future/hooks",
       "why": "For the steps that must run every single time"
-    },
-    {
-      "a": "glossary/skills",
-      "b": "future/mcp",
-      "why": "Skills reach tools through connectors"
     },
     {
       "a": "glossary/plugins",
@@ -1055,6 +1041,16 @@
       "a": "future/bot-respondents",
       "b": "future/ai-disclosure",
       "why": "The rules cover the researcher's AI, not the bot answering"
+    },
+    {
+      "a": "writing/three-ai-predictions-2026",
+      "b": "glossary/mcp",
+      "why": "My case for offering data through MCP"
+    },
+    {
+      "a": "glossary/mcp",
+      "b": "future/hooks",
+      "why": "A fixed script for steps that must always run"
     }
   ],
   "future": [
@@ -1097,12 +1093,6 @@
     {
       "id": "future/fine-tuning",
       "label": "Fine-tuning",
-      "source": "named",
-      "area": "how-ai-works"
-    },
-    {
-      "id": "future/mcp",
-      "label": "MCP",
       "source": "named",
       "area": "how-ai-works"
     },

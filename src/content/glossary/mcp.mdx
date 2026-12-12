@@ -1,0 +1,33 @@
+---
+term: "MCP"
+fullName: "Model Context Protocol"
+summary: "One standard way to plug an AI into the tools and data it doesn't hold itself, so a connection built once works with any AI app. The AI still has to pick the right tool."
+aka: ["MCP server", "MCP servers", "MCP connector", "MCP connectors"]
+group: how-ai-works
+pubDate: "2026-12-12"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/mcp.png
+  alt: "A patient with a sore throat sits across a desk from a doctor wearing a stethoscope. A violet request form lies on the desk between them. Dashed lines run from it up to three different lab hatches on the wall, marked with a test-tube rack, a microscope and a chest X-ray, each with an opening the same shape as the form."
+  caption: "You describe the problem, the AI decides which tests to order, and one standard form works at every lab."
+draft: false
+---
+
+import WiringDemo from '../../components/WiringDemo.astro';
+
+MCP, short for Model Context Protocol, is a standard way to connect an AI to things it doesn't hold itself: your email, a database, files on a laptop, a whole app. Anthropic [released it in November 2024](https://www.anthropic.com/news/model-context-protocol), and in December 2025 [handed it to a new foundation under the Linux Foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation), so it's now an open standard.
+
+Before it, every AI app needed its own custom connection to every service. With a standard, each service builds one MCP server and each AI app learns MCP once. The engineering doesn't disappear, but it's done once instead of over and over.
+
+The picture I use is a doctor and a hospital lab. A patient comes in with a scratchy throat. They don't know what they have, let alone which tests they need. The doctor is the AI and does the judging: asks questions, remembers last month's tonsillitis, and decides which tests would rule something in or out. The lab is the MCP server. It runs the test it's asked for, the same way every time, and decides nothing. MCP is the request form. Real hospitals are famously not standardised, so imagine every lab in the country accepted one form, each with a menu of its tests and a line on what each one does. Any doctor could then order from any lab.
+
+That menu is what the AI reads. Each server lists its tools with a name and a short description, like "search emails" or "create draft", and the AI loads the full detail only once a request needs it, which is [progressive disclosure](/glossary/progressive-disclosure/) at work. For anything risky, like sending an email, the app running the AI should ask you first.
+
+Try it below. Add AI apps and services, and compare the connections needed <span class="ctl">with MCP</span> and without it.
+
+<WiringDemo />
+
+This site is a good example. Its illustrations come through MCP: an image service is connected as an MCP server, and the AI picks the model and sends the request. My cloned voice comes from the same service, but through a fixed script that runs on every publish, with no AI deciding anything. MCP is for when judgement is needed, and a script for a step that must happen every time.
+
+The weak spot is choosing between tools. I once had a recruitment tool and my work email connected at the same time and asked for the latest on a colleague. The AI searched the recruitment tool. In a chat I could see the wrong turn straight away. In an unattended pipeline nobody would, and the wrong information, or someone's personal details, could flow straight into whatever comes out. Every connected tool's description also takes up room in the context window, so connecting everything just in case makes the AI worse. And only connect servers you trust, because a server can feed the AI instructions you never see, a form of prompt injection.
