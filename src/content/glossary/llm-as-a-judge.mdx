@@ -1,0 +1,32 @@
+---
+term: "LLM as a judge"
+summary: "Using one AI to mark another AI's work against a marking scheme you've written, so evals can run at scale. It's only as good as the scheme, and only trustworthy once it agrees with people."
+aka: ["AI judge", "LLM judge", "LLM-as-judge"]
+group: building-trust
+pubDate: "2026-12-12"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/llm-as-a-judge.png
+  alt: "A conveyor belt carries white exam scripts from a tall blank stack on the left, under a stamping arm that marks each one with a small circle, to a stack of marked scripts on the right. A marking scheme with five boxes and two sample-answer cards hangs on the wall above. In front, on a small side table, one violet script lies apart with a magnifying glass on it."
+  caption: "One marking scheme applied to every script, and one pulled out so a person can check the marker."
+draft: false
+---
+
+import MarkingDemo from '../../components/MarkingDemo.astro';
+
+The summer after I graduated, I marked A-level exam papers. Very few answers were simply right or wrong, especially in subjects like economics. So the exam board wrote the marking scheme once: what an A* answer looks like, what an A looks like, sample answers, and what to look for. Hundreds of markers then applied it to tens of thousands of scripts, and senior examiners pulled out samples and re-marked them, to check nobody was marking too high or too low.
+
+LLM as a judge is that system with an AI doing the marking. One model reads another model's output and scores it against criteria you've written. It's how [evals](/glossary/evals/) get marked at scale: a person can check fifty answers, but not fifty thousand every time you change a prompt. The name took off with [a 2023 paper by Lianmin Zheng and colleagues](https://arxiv.org/abs/2306.05685), which tested how often AI judges agree with people.
+
+Everything rests on the marking scheme. Without one, each run is a roll of the dice, and the judge brings its own idea of what good looks like. So say what you're marking for, define every point on the scale and give examples of each. Many teams swap the one-to-five scale for yes-or-no questions, since judges struggle to tell a three from a four. Asked once of a whole report, though, a yes or no hides how bad things are. Ask it of each citation in turn and you get a percentage instead. Some checks need no judge at all: whether a citation has a link is something a simple script can count exactly.
+
+Try it below. Mark ten answers with <span class="ctl">no scheme</span>, then with grade descriptors and sample answers, and compare the judge with the <span class="ctl-2">senior examiner</span>.
+
+<MarkingDemo />
+
+I use one on this site. Every illustration goes past an AI judge, checking meaning, then anatomy, then style, before it reaches me.
+
+Judges have habits of their own. Asked to compare two answers, they often prefer whichever comes first, so you run every comparison both ways and call it a tie when the verdict flips. They lean towards longer answers, and towards writing that sounds like their own. Using a different model as the judge only partly helps, since models from the same family share tastes. A panel of judges from different families, which [Cohere's researchers tested in 2024](https://arxiv.org/abs/2404.18796), is an idea I want to come back to. If every answer comes back a four or a five, be suspicious. Feed it answers you've broken on purpose and see whether it notices.
+
+That's why the exam board's last step matters most. Have people mark a sample, see how often the judge agrees, and only trust it at scale once it does. Then keep sampling, because the model behind the judge gets updated too.

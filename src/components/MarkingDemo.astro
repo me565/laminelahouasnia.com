@@ -1,0 +1,166 @@
+---
+// Interactive: LLM as a judge as exam marking (his A-level marking summer, 12 Dec 2026). An AI judge marks
+// ten answers from 1 to 5 under three marking schemes: none, grade descriptors, or descriptors plus sample
+// answers. The senior examiner's marks (a person) can be shown or hidden, because without them every
+// set of marks looks fine. Answer 10 is broken on purpose. "Mark again" re-runs the judge, so you can see
+// how much it wobbles. Violet (--accent) is the judge and its scheme; teal (--accent-2) is the examiner.
+// The marks are simulated for illustration.
+---
+
+<figure class="demo mkd" aria-label="Interactive demo: an AI judge marking ten answers, compared with a senior examiner">
+  <div class="app">
+    <div class="bar">
+      <p class="lbl">Marking scheme</p>
+      <div class="schemes" role="group" aria-label="Marking scheme">
+        <button type="button" data-s="none" aria-pressed="true">No scheme</button>
+        <button type="button" data-s="desc" aria-pressed="false">Grade descriptors</button>
+        <button type="button" data-s="samples" aria-pressed="false">Descriptors and sample answers</button>
+      </div>
+      <div class="acts">
+        <button type="button" class="exam" aria-pressed="false">Senior examiner's marks <span class="state">hidden</span></button>
+        <button type="button" class="again">Mark again</button>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="grid" role="img" aria-label=""></div>
+      <div class="key">
+        <span><i class="k-judge"></i>AI judge</span>
+        <span class="k2"><i class="k-exam"></i>Senior examiner</span>
+      </div>
+    </div>
+    <p class="status" aria-live="polite"></p>
+  </div>
+  <figcaption class="note">Answer 10 was broken on purpose. Marks are simulated to show the idea.</figcaption>
+</figure>
+
+<script>
+  // The senior examiner's marks for the ten answers. Answer 10 is the one broken on purpose.
+  const EXAM = [3, 5, 2, 4, 3, 1, 4, 2, 5, 1];
+  const BROKEN = 9;
+  // How each scheme behaves: how generous the judge is, how far it follows the real quality, how much it wobbles.
+  const SCHEMES: Record<string, { lean: number; follow: number; wobble: number }> = {
+    none: { lean: 1.4, follow: 0.2, wobble: 0.45 },
+    desc: { lean: 0.45, follow: 0.85, wobble: 0.6 },
+    samples: { lean: 0.05, follow: 1, wobble: 0.36 },
+  };
+
+  function rng(seed: number) {
+    return () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  const clamp = (n: number) => Math.min(5, Math.max(1, Math.round(n)));
+
+  function mark(scheme: string, seed: number) {
+    const s = SCHEMES[scheme], r = rng(seed * 7919 + scheme.length * 104729);
+    return EXAM.map((h) => clamp(3 + s.lean + s.follow * (h - 3) + s.wobble * gauss(r)));
+  }
+
+  document.querySelectorAll<HTMLElement>('figure.mkd').forEach((fig) => {
+    const $ = <T extends Element>(s: string) => fig.querySelector<T>(s)!;
+    let scheme = 'none', show = false, seed = 1;
+
+    function draw() {
+      fig.querySelectorAll<HTMLButtonElement>('.schemes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === scheme)));
+      $('.exam').setAttribute('aria-pressed', String(show));
+      $('.exam .state').textContent = show ? 'shown' : 'hidden';
+      fig.classList.toggle('show-exam', show);
+
+      const J = mark(scheme, seed);
+      const grid = $('.grid');
+      let html = '';
+      for (let score = 5; score >= 1; score--) {
+        html += `<span class="y">${score}</span>`;
+        for (let i = 0; i < 10; i++) {
+          const j = J[i] === score, e = show && EXAM[i] === score;
+          html += `<span class="cell${i === BROKEN ? ' brk' : ''}">${e ? '<i class="exm"></i>' : ''}${j ? '<i class="jdg"></i>' : ''}</span>`;
+        }
+      }
+      html += '<span class="y"></span>';
+      for (let i = 0; i < 10; i++) html += `<span class="x${i === BROKEN ? ' brk' : ''}">${i + 1}</span>`;
+      grid.innerHTML = html;
+
+      const agree = J.filter((m, i) => m === EXAM[i]).length;
+      const high = J.every((m) => m >= 4);
+      grid.setAttribute('aria-label', `Judge's marks for answers 1 to 10: ${J.join(', ')}.` + (show ? ` Senior examiner's marks: ${EXAM.join(', ')}.` : ''));
+
+      let msg: string;
+      if (!show) {
+        msg = high
+          ? 'Every answer got a four or a five. With nobody to check against, that looks like good news.'
+          : `Marks from ${Math.min(...J)} to ${Math.max(...J)}. On their own you can’t tell whether they’re right. Show the senior examiner’s marks.`;
+      } else {
+        msg = `The judge agrees with the examiner on ${agree} of 10. The answer broken on purpose got a ${J[BROKEN]}.`;
+        if (scheme === 'none') msg += ' With no scheme, its idea of good is far more generous than the examiner’s.';
+        else if (scheme === 'desc') msg += ' Descriptors pull the marks apart, but it still leans generous and moves around between runs.';
+        else msg += ' With sample answers too, it marks like the examiner most of the time. That’s when it can be trusted at scale, with a sample still checked now and then.';
+      }
+      $('.status').textContent = msg;
+      fig.classList.remove('flash'); void fig.getBoundingClientRect(); fig.classList.add('flash');
+    }
+
+    fig.querySelectorAll<HTMLButtonElement>('.schemes button').forEach((b) => b.addEventListener('click', () => { scheme = b.dataset.s!; draw(); }));
+    $('.exam').addEventListener('click', () => { show = !show; draw(); });
+    $('.again').addEventListener('click', () => { seed++; draw(); });
+    draw();
+  });
+</script>
+
+<style>
+  .mkd {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  .bar { display: grid; gap: 0.35rem; padding: 0.75rem 0.9rem 0.85rem; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .lbl { margin: 0.15rem 0 0; font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); }
+  .schemes, .acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .acts { justify-content: space-between; margin-top: 0.35rem; }
+  .schemes button, .exam, .again { font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-radius: 999px; padding: 0.35rem 0.8rem; background: none; text-align: left; }
+  .schemes button { border: 1px solid var(--accent); color: var(--accent); }
+  .schemes button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .exam { border: 1px solid var(--accent-2); color: var(--accent-2); }
+  .acts .exam[aria-pressed='true'] { background: var(--accent-2); color: var(--paper-raised); }
+  .again { border: 1px solid var(--ink-faint); color: var(--ink-soft); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .board { padding: 0.9rem 0.9rem 0; }
+  .grid { display: grid; grid-template-columns: 1.4rem repeat(10, minmax(0, 1fr)); gap: 3px; }
+  .grid :global(.y), .grid :global(.x) { font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); display: grid; place-items: center; }
+  .grid :global(.x) { padding-top: 0.2rem; }
+  .grid :global(.x.brk) { color: var(--ink); }
+  .grid :global(.cell) { position: relative; aspect-ratio: 1; max-height: 2.6rem; border-radius: 6px; background: var(--paper); display: grid; place-items: center; }
+  .grid :global(.cell.brk) { background: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
+  .grid :global(.jdg) { width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); grid-area: 1 / 1; }
+  .grid :global(.exm) { width: 78%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--accent-2); box-sizing: border-box; grid-area: 1 / 1; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.55rem 0 0 1.6rem; font-size: 0.78rem; color: var(--ink-soft); }
+  .key span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .key i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; }
+  .k-judge { background: var(--accent); }
+  .k-exam { border: 2.5px solid var(--accent-2); box-sizing: border-box; }
+  .k2 { opacity: 0.35; }
+  .show-exam .k2 { opacity: 1; }
+  .status { margin: 0.8rem 0.9rem 0.95rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  .flash .grid :global(.jdg) { animation: pop 0.3s ease-out; }
+  @keyframes pop { from { transform: scale(0.4); opacity: 0.3; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .flash .grid :global(.jdg) { animation: none; } }
+
+  @container (min-width: 560px) {
+    .bar, .board { padding-inline: 1.25rem; }
+    .status { margin-inline: 1.25rem; }
+    .grid { gap: 5px; }
+  }
+</style>
