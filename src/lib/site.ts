@@ -73,7 +73,7 @@ export const LEARNING_PATH = [
     name: 'Building with AI',
     intro: 'Putting AI to work: agents, the set-ups that make them reliable, and how to check what they do.',
     slugs: [
-      'agentic-ai', 'action-layer', 'text-to-sql', 'context-engineering', 'progressive-disclosure', 'skills', 'plugins', 'harness-engineering',
+      'agentic-ai', 'action-layer', 'text-to-sql', 'context-engineering', 'progressive-disclosure', 'mcp', 'skills', 'plugins', 'harness-engineering',
       'vibe-check', 'evals', 'llm-as-a-judge', 'loop-engineering', 'guardrails', 'human-in-the-loop', 'prompt-injection',
     ],
   },

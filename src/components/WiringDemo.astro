@@ -1,0 +1,159 @@
+---
+// Interactive: why MCP matters, in his doctor-and-lab framing (12 Dec 2026). AI apps (the doctors) on
+// the left, services (the labs) on the right. Without a standard, every app needs its own connection to
+// every service (apps x services). With MCP, each app learns the standard once and each service builds
+// one server (apps + services). Add or remove apps and services to see the gap grow. Violet (--accent)
+// is MCP. The names are generic examples.
+---
+
+<figure class="demo wire" aria-label="Interactive demo: connecting AI apps to services with and without a standard">
+  <div class="app">
+    <div class="bar">
+      <div class="modes" role="group" aria-label="How they connect">
+        <button type="button" class="m-none" data-m="none" aria-pressed="true">Without a standard</button>
+        <button type="button" class="m-mcp" data-m="mcp" aria-pressed="false">With MCP</button>
+      </div>
+      <div class="steppers">
+        <span class="step" role="group" aria-label="AI apps">
+          <button type="button" data-k="apps" data-d="-1" aria-label="One fewer AI app">−</button>
+          <span class="n" data-n="apps"></span> AI apps
+          <button type="button" data-k="apps" data-d="1" aria-label="One more AI app">+</button>
+        </span>
+        <span class="step" role="group" aria-label="Services">
+          <button type="button" data-k="svc" data-d="-1" aria-label="One fewer service">−</button>
+          <span class="n" data-n="svc"></span> services
+          <button type="button" data-k="svc" data-d="1" aria-label="One more service">+</button>
+        </span>
+      </div>
+    </div>
+    <div class="body">
+      <svg class="map" viewBox="0 0 600 340" aria-hidden="true"></svg>
+      <p class="count"><span class="big"></span> <span class="what"></span></p>
+    </div>
+    <p class="status" aria-live="polite"></p>
+  </div>
+  <figcaption class="note">AI apps are the doctors, services are the labs, and MCP is the one request form every lab accepts.</figcaption>
+</figure>
+
+<script>
+  const APPS = ['Chat assistant', 'Coding agent', 'Research agent', 'Browser agent', 'Office assistant', 'Phone assistant'];
+  const SVC = ['Email', 'Calendar', 'Files', 'Database', 'Images', 'CRM', 'Payments', 'Maps'];
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag: string, a: Record<string, string | number>, text?: string) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in a) n.setAttribute(k, String(a[k]));
+    if (text) n.textContent = text;
+    return n;
+  };
+
+  document.querySelectorAll<HTMLElement>('figure.wire').forEach((fig) => {
+    const $ = <T extends Element>(s: string) => fig.querySelector<T>(s)!;
+    const svg = $<SVGSVGElement>('.map');
+    let mode = 'none', apps = 3, svc = 5;
+
+    function ys(n: number) {
+      const top = 40, bottom = 320, gap = n > 1 ? (bottom - top) / (n - 1) : 0;
+      return Array.from({ length: n }, (_, i) => (n > 1 ? top + i * gap : 180));
+    }
+
+    function draw() {
+      fig.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+      fig.dataset.mode = mode;
+      $('[data-n="apps"]').textContent = String(apps);
+      $('[data-n="svc"]').textContent = String(svc);
+      fig.querySelector<HTMLButtonElement>('[data-k="apps"][data-d="-1"]')!.disabled = apps <= 1;
+      fig.querySelector<HTMLButtonElement>('[data-k="apps"][data-d="1"]')!.disabled = apps >= APPS.length;
+      fig.querySelector<HTMLButtonElement>('[data-k="svc"][data-d="-1"]')!.disabled = svc <= 1;
+      fig.querySelector<HTMLButtonElement>('[data-k="svc"][data-d="1"]')!.disabled = svc >= SVC.length;
+
+      const LX = 150, RX = 450, MX = 300;
+      const ay = ys(apps), sy = ys(svc);
+      svg.replaceChildren();
+      svg.append(el('text', { class: 'hd', x: LX, y: 14, 'text-anchor': 'end' }, 'AI apps (the doctors)'));
+      svg.append(el('text', { class: 'hd', x: RX, y: 14 }, 'Services (the labs)'));
+      if (mode === 'none') {
+        for (const a of ay) for (const s of sy) svg.append(el('line', { class: 'ln', x1: LX, y1: a, x2: RX, y2: s }));
+      } else {
+        for (const a of ay) svg.append(el('line', { class: 'ln mcp', x1: LX, y1: a, x2: MX, y2: 180 }));
+        for (const s of sy) svg.append(el('line', { class: 'ln mcp', x1: MX, y1: 180, x2: RX, y2: s }));
+        svg.append(el('rect', { class: 'hub', x: MX - 34, y: 158, width: 68, height: 44, rx: 8 }));
+        svg.append(el('text', { class: 'hubt', x: MX, y: 185, 'text-anchor': 'middle' }, 'MCP'));
+      }
+      ay.forEach((y, i) => {
+        svg.append(el('circle', { class: 'node', cx: LX, cy: y, r: 7 }));
+        svg.append(el('text', { class: 'lab', x: LX - 14, y: y + 4.5, 'text-anchor': 'end' }, APPS[i]));
+      });
+      sy.forEach((y, i) => {
+        svg.append(el('rect', { class: 'node', x: RX - 7, y: y - 7, width: 14, height: 14, rx: 3 }));
+        svg.append(el('text', { class: 'lab', x: RX + 14, y: y + 4.5 }, SVC[i]));
+      });
+
+      const n = mode === 'none' ? apps * svc : apps + svc;
+      $('.count .big').textContent = String(n);
+      $('.count .what').textContent = mode === 'none' ? 'custom connections to build and keep working' : 'pieces, each built once';
+      $('.status').textContent =
+        mode === 'none'
+          ? `Every AI app needs its own connection to every service: ${apps} × ${svc}. Adding one more service means ${apps} new connection${apps === 1 ? '' : 's'}, one per app.`
+          : `Each AI app learns MCP once and each service builds one MCP server: ${apps} + ${svc}. Adding one more service means one new server, and every app can use it straight away.`;
+    }
+
+    fig.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.m!; draw(); }));
+    fig.querySelectorAll<HTMLButtonElement>('.steppers button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const d = Number(b.dataset.d);
+        if (b.dataset.k === 'apps') apps = Math.min(APPS.length, Math.max(1, apps + d));
+        else svc = Math.min(SVC.length, Math.max(1, svc + d));
+        draw();
+      })
+    );
+    draw();
+  });
+</script>
+
+<style>
+  .wire {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; justify-content: space-between; align-items: center; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .modes, .steppers { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .modes button { font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-radius: 999px; padding: 0.35rem 0.8rem; background: none; }
+  .m-none { border: 1px solid var(--ink-faint); color: var(--ink-soft); }
+  .modes .m-none[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper-raised); }
+  .m-mcp { border: 1px solid var(--accent); color: var(--accent); }
+  .modes .m-mcp[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .step { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .step button { font: inherit; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid var(--ink-faint); background: none; color: var(--ink); cursor: pointer; line-height: 1; }
+  .step button:disabled { opacity: 0.35; cursor: default; }
+  .n { font-variant-numeric: tabular-nums; color: var(--ink); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .body { padding: 0.6rem 0.9rem 0; }
+  .map { width: 100%; height: auto; display: block; }
+  .map :global(.hd) { font-family: var(--display); font-size: 12px; font-weight: 700; fill: var(--ink-faint); }
+  .map :global(.ln) { stroke: var(--ink-faint); stroke-width: 1.2; opacity: 0.55; }
+  .map :global(.ln.mcp) { stroke: var(--accent); stroke-width: 2; opacity: 0.85; }
+  .map :global(.node) { fill: var(--ink); }
+  .wire[data-mode='mcp'] .map :global(.node) { fill: var(--accent); }
+  .map :global(.lab) { font-family: var(--display); font-size: 14px; fill: var(--ink-soft); }
+  .map :global(.hub) { fill: var(--accent); }
+  .map :global(.hubt) { font-family: var(--display); font-size: 15px; font-weight: 700; fill: var(--paper-raised); }
+  .count { margin: 0.4rem 0 0; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+  .count .big { font-size: 2rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wire[data-mode='mcp'] .count .big { color: var(--accent); }
+  .count .what { font-family: var(--serif); font-size: 0.95rem; color: var(--ink-soft); }
+  .status { margin: 0.6rem 0.9rem 0.95rem; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+  .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  @container (min-width: 560px) {
+    .bar, .body { padding-inline: 1.25rem; }
+    .status { margin-inline: 1.25rem; }
+  }
+</style>
