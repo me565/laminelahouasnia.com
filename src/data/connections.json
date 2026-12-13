@@ -454,11 +454,6 @@
     },
     {
       "a": "glossary/authorised-intruders",
-      "b": "glossary/action-layer",
-      "why": "What agents do once they can log in"
-    },
-    {
-      "a": "glossary/authorised-intruders",
       "b": "glossary/prompt-injection",
       "why": "Agents holding your logins are a target"
     },
@@ -1038,7 +1033,7 @@
       "why": "Sampling the judge's marks instead of all of them"
     },
     {
-      "a": "future/bot-respondents",
+      "a": "glossary/bot-respondents",
       "b": "future/ai-disclosure",
       "why": "The rules cover the researcher's AI, not the bot answering"
     },
@@ -1089,7 +1084,7 @@
     },
     {
       "a": "future/ai-moderated-interviews",
-      "b": "future/bot-respondents",
+      "b": "glossary/bot-respondents",
       "why": "An AI asking, and maybe a bot answering"
     },
     {
@@ -1111,6 +1106,26 @@
       "a": "future/nowcasting",
       "b": "future/ai-forecasting",
       "why": "Estimating now, before predicting next"
+    },
+    {
+      "a": "glossary/synthetic-respondents",
+      "b": "glossary/bot-respondents",
+      "why": "The invited version, used on purpose and in the open"
+    },
+    {
+      "a": "glossary/bot-respondents",
+      "b": "glossary/authorised-intruders",
+      "why": "Agents doing what the platform never approved"
+    },
+    {
+      "a": "glossary/bot-respondents",
+      "b": "future/defence-in-depth",
+      "why": "Layered checks until faking stops paying"
+    },
+    {
+      "a": "glossary/bot-respondents",
+      "b": "future/synthetic-data",
+      "why": "If surveys lose trust, buyers make their own"
     }
   ],
   "future": [
@@ -1497,12 +1512,6 @@
       "label": "AI council of experts",
       "source": "named",
       "area": "building-trust"
-    },
-    {
-      "id": "future/bot-respondents",
-      "label": "Bot respondents",
-      "source": "named",
-      "area": "where-it-goes-wrong"
     },
     {
       "id": "future/ai-disclosure",
