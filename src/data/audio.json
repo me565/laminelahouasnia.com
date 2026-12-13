@@ -119,6 +119,12 @@
     "seconds": 95,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/nowcasting": {
+    "file": "glossary-nowcasting",
+    "hash": "ba5069e96339",
+    "seconds": 153,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/plausibility-trap": {
     "file": "glossary-plausibility-trap",
     "hash": "cc3255f24fe4",
