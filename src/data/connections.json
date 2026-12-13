@@ -1081,6 +1081,36 @@
       "a": "future/overclaiming",
       "b": "future/automation-bias",
       "why": "Why a confident \"all done\" gets believed"
+    },
+    {
+      "a": "future/ai-moderated-interviews",
+      "b": "future/ai-disclosure",
+      "why": "Telling people they're talking to an AI"
+    },
+    {
+      "a": "future/ai-moderated-interviews",
+      "b": "future/bot-respondents",
+      "why": "An AI asking, and maybe a bot answering"
+    },
+    {
+      "a": "future/entity-resolution",
+      "b": "future/entity-extraction",
+      "why": "Spotting a name, then knowing which one it is"
+    },
+    {
+      "a": "future/entity-resolution",
+      "b": "future/data-readiness",
+      "why": "Messy records merged into one clean view"
+    },
+    {
+      "a": "glossary/data-as-a-moat",
+      "b": "future/nowcasting",
+      "why": "Buyers want fresh data over long history"
+    },
+    {
+      "a": "future/nowcasting",
+      "b": "future/ai-forecasting",
+      "why": "Estimating now, before predicting next"
     }
   ],
   "future": [
@@ -1485,6 +1515,24 @@
       "label": "Overclaiming",
       "source": "named",
       "area": "where-it-goes-wrong"
+    },
+    {
+      "id": "future/ai-moderated-interviews",
+      "label": "AI-moderated interviews",
+      "source": "named",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/entity-resolution",
+      "label": "Entity resolution",
+      "source": "named",
+      "area": "how-ai-works"
+    },
+    {
+      "id": "future/nowcasting",
+      "label": "Nowcasting",
+      "source": "named",
+      "area": "ai-at-work"
     }
   ]
 }
