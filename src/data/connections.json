@@ -1100,11 +1100,11 @@
     },
     {
       "a": "glossary/data-as-a-moat",
-      "b": "future/nowcasting",
+      "b": "glossary/nowcasting",
       "why": "Buyers want fresh data over long history"
     },
     {
-      "a": "future/nowcasting",
+      "a": "glossary/nowcasting",
       "b": "future/ai-forecasting",
       "why": "Estimating now, before predicting next"
     },
@@ -1127,6 +1127,31 @@
       "a": "glossary/bot-respondents",
       "b": "future/synthetic-data",
       "why": "If surveys lose trust, buyers make their own"
+    },
+    {
+      "a": "writing/insight-engineers",
+      "b": "glossary/nowcasting",
+      "why": "Pulling data points out of reports and reviews"
+    },
+    {
+      "a": "glossary/nowcasting",
+      "b": "future/model-drift",
+      "why": "When a signal stops tracking sales"
+    },
+    {
+      "a": "glossary/nowcasting",
+      "b": "future/multimodal",
+      "why": "Reading shelf photos with a general model"
+    },
+    {
+      "a": "glossary/nowcasting",
+      "b": "future/entity-extraction",
+      "why": "Pulling mentions out of annual reports"
+    },
+    {
+      "a": "glossary/nowcasting",
+      "b": "future/alternative-data",
+      "why": "Footfall, car parks and web traffic as signals"
     }
   ],
   "future": [
@@ -1539,9 +1564,9 @@
       "area": "how-ai-works"
     },
     {
-      "id": "future/nowcasting",
-      "label": "Nowcasting",
-      "source": "named",
+      "id": "future/alternative-data",
+      "label": "Alternative data",
+      "source": "mentioned",
       "area": "ai-at-work"
     }
   ]
