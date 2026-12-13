@@ -9,7 +9,7 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/nowcasting.png
-  alt: "A supermarket and its car park seen from straight above, about two thirds full of paper cars. A violet viewfinder frame marks one block of bays, as if a satellite were counting them."
+  alt: "A supermarket roof and its car park seen from straight above, three rows of bays mostly filled with paper cars. A violet viewfinder frame picks out two of them, as if a satellite were counting."
   caption: "The car park fills up long before the sales figures arrive."
 draft: false
 ---
