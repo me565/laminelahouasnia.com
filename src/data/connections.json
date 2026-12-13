@@ -71,7 +71,7 @@
     "glossary/llm-as-a-judge": "0fe3b5b5e40c",
     "glossary/mcp": "aa4eb0d144f8",
     "glossary/bot-respondents": "65adc6711722",
-    "glossary/nowcasting": "6307f77f3c39"
+    "glossary/nowcasting": "2ec94cf5a214"
   },
   "links": [
     {
@@ -1153,6 +1153,16 @@
       "a": "glossary/nowcasting",
       "b": "future/alternative-data",
       "why": "Footfall, car parks and web traffic as signals"
+    },
+    {
+      "a": "future/wishcasting",
+      "b": "future/ai-forecasting",
+      "why": "Forecasting what you hope will happen"
+    },
+    {
+      "a": "future/wishcasting",
+      "b": "future/confirmation-bias",
+      "why": "Seeing the answer you wanted to see"
     }
   ],
   "future": [
@@ -1569,6 +1579,12 @@
       "label": "Alternative data",
       "source": "mentioned",
       "area": "ai-at-work"
+    },
+    {
+      "id": "future/wishcasting",
+      "label": "Wishcasting",
+      "source": "named",
+      "area": "where-it-goes-wrong"
     }
   ]
 }
