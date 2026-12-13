@@ -9,7 +9,7 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/bot-respondents.png
-  alt: "Five identical paper banknotes lie in a row on a glowing light panel. Four show a fingerprint in their watermark window. The fourth, in violet, has the same print but an empty window."
+  alt: "Six identical paper banknotes lie in two rows on a glowing light panel. Five show a fingerprint in their oval watermark window. The violet one in the bottom row has the same print but an empty window."
   caption: "The print is perfect. Only the watermark shows which one no person stands behind."
 draft: false
 ---

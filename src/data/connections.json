@@ -69,7 +69,8 @@
     "glossary/text-to-sql": "8ad79fb903aa",
     "glossary/embeddings": "e7651594f9cd",
     "glossary/llm-as-a-judge": "0fe3b5b5e40c",
-    "glossary/mcp": "aa4eb0d144f8"
+    "glossary/mcp": "aa4eb0d144f8",
+    "glossary/bot-respondents": "65adc6711722"
   },
   "links": [
     {
@@ -1083,8 +1084,8 @@
       "why": "Telling people they're talking to an AI"
     },
     {
-      "a": "future/ai-moderated-interviews",
-      "b": "glossary/bot-respondents",
+      "a": "glossary/bot-respondents",
+      "b": "future/ai-moderated-interviews",
       "why": "An AI asking, and maybe a bot answering"
     },
     {
