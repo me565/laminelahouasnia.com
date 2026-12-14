@@ -1194,6 +1194,26 @@
       "a": "future/full-stack-builder",
       "b": "future/one-person-companies",
       "why": "The same builder, working for themselves"
+    },
+    {
+      "a": "glossary/plausibility-trap",
+      "b": "glossary/search-smuggling",
+      "why": "Rigged sources make a weak answer look solid"
+    },
+    {
+      "a": "glossary/sycophancy",
+      "b": "glossary/search-smuggling",
+      "why": "Backing a view instead of testing it"
+    },
+    {
+      "a": "glossary/search-smuggling",
+      "b": "future/confirmation-bias",
+      "why": "The old human bias, now in the AI's searches"
+    },
+    {
+      "a": "glossary/search-smuggling",
+      "b": "future/deep-research",
+      "why": "Research agents are where guesses get smuggled"
     }
   ],
   "future": [
