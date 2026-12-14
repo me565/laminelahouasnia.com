@@ -1184,6 +1184,16 @@
       "a": "future/ai-pilled",
       "b": "future/ai-native",
       "why": "Going all in on AI, as a person or a company"
+    },
+    {
+      "a": "glossary/insight-engineers",
+      "b": "future/full-stack-builder",
+      "why": "Building the whole thing yourself, no hand-off"
+    },
+    {
+      "a": "future/full-stack-builder",
+      "b": "future/one-person-companies",
+      "why": "The same builder, working for themselves"
     }
   ],
   "future": [
@@ -1616,6 +1626,12 @@
     {
       "id": "future/ai-pilled",
       "label": "AI-pilled",
+      "source": "named",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/full-stack-builder",
+      "label": "Full stack builder",
       "source": "named",
       "area": "ai-at-work"
     }
