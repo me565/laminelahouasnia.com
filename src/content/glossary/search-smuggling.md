@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/search-smuggling.png
-  alt: "PLACEHOLDER"
-  caption: "PLACEHOLDER"
+  alt: "A lawyer, seen from behind with his hands in his pockets, leans towards a witness in a witness box. His speech bubble holds a violet price tag, and her answering bubble holds the identical tag."
+  caption: "Leading the witness: the answer is already in the question. Search smuggling does the same, with the AI's own guess typed into its searches."
 draft: false
 ---
 
