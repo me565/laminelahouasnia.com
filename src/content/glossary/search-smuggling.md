@@ -16,7 +16,7 @@ draft: false
 
 Search smuggling is when an AI guesses the answer before it looks, then searches for evidence that backs the guess, instead of searching first and seeing what the evidence says. The name comes from [Dan Shapiro](https://www.danshapiro.com/blog/2026/12/search-smuggling/), CEO of Glowforge and a senior fellow at Wharton's Generative AI Lab, in a December 2026 post that someone in my team sent me.
 
-His example: asked what the priciest therapists in Seattle charge an hour, ChatGPT answered $250, and the searches it ran had $250 and $275 typed into them. Of course the results agreed. Across 1,075 runs of 11 models, 54% smuggled a price into their searches, and the longer the models were allowed to think, the more they did it. Their average answer of $274 sat well below the $447 he found in Medicare data.
+His example: asked what the priciest therapists in Seattle charge an hour, ChatGPT answered $250, and the searches it ran had $250 and $275 typed into them. Of course the results agreed. Across 1,075 runs of 11 models, 54% smuggled a price into at least one search. Turning up the thinking doesn't protect you: the models searched far more, which gave them more chances to smuggle. Their average answer of $274 sat well below the $447 he found in Medicare data.
 
 It takes me back to a Google Power Searching course I did in 2012. One of the first lessons was that if you lead the search engine, you get results that agree with you. This is the same confirmation bias, running at machine speed, and you rarely see the query.
 
