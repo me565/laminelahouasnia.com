@@ -1080,13 +1080,13 @@
       "why": "Why a confident \"all done\" gets believed"
     },
     {
-      "a": "future/ai-moderated-interviews",
+      "a": "glossary/ai-moderated-interviews",
       "b": "future/ai-disclosure",
       "why": "Telling people they're talking to an AI"
     },
     {
       "a": "glossary/bot-respondents",
-      "b": "future/ai-moderated-interviews",
+      "b": "glossary/ai-moderated-interviews",
       "why": "An AI asking, and maybe a bot answering"
     },
     {
@@ -1163,6 +1163,16 @@
       "a": "future/wishcasting",
       "b": "future/confirmation-bias",
       "why": "Seeing the answer you wanted to see"
+    },
+    {
+      "a": "glossary/synthetic-respondents",
+      "b": "glossary/ai-moderated-interviews",
+      "why": "The AI answers there; here it asks"
+    },
+    {
+      "a": "glossary/ai-moderated-interviews",
+      "b": "future/social-desirability-bias",
+      "why": "People say more with no face to judge them"
     }
   ],
   "future": [
@@ -1563,12 +1573,6 @@
       "area": "where-it-goes-wrong"
     },
     {
-      "id": "future/ai-moderated-interviews",
-      "label": "AI-moderated interviews",
-      "source": "named",
-      "area": "market-research"
-    },
-    {
       "id": "future/entity-resolution",
       "label": "Entity resolution",
       "source": "named",
@@ -1584,6 +1588,12 @@
       "id": "future/wishcasting",
       "label": "Wishcasting",
       "source": "named",
+      "area": "market-research"
+    },
+    {
+      "id": "future/social-desirability-bias",
+      "label": "Social desirability bias",
+      "source": "mentioned",
       "area": "market-research"
     }
   ]
