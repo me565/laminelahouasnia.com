@@ -1174,6 +1174,16 @@
       "a": "glossary/ai-moderated-interviews",
       "b": "future/social-desirability-bias",
       "why": "People say more with no face to judge them"
+    },
+    {
+      "a": "future/one-person-companies",
+      "b": "future/agent-swarms",
+      "why": "One person running a fleet of agents"
+    },
+    {
+      "a": "future/ai-pilled",
+      "b": "future/ai-native",
+      "why": "Going all in on AI, as a person or a company"
     }
   ],
   "future": [
@@ -1596,6 +1606,18 @@
       "label": "Social desirability bias",
       "source": "mentioned",
       "area": "market-research"
+    },
+    {
+      "id": "future/one-person-companies",
+      "label": "One-person companies",
+      "source": "named",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/ai-pilled",
+      "label": "AI-pilled",
+      "source": "named",
+      "area": "ai-at-work"
     }
   ]
 }
