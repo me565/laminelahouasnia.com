@@ -11,6 +11,12 @@
     "seconds": 126,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/ai-moderated-interviews": {
+    "file": "glossary-ai-moderated-interviews",
+    "hash": "a9e1b299adf1",
+    "seconds": 134,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/ai-slop": {
     "file": "glossary-ai-slop",
     "hash": "005d3c7122a1",
