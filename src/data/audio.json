@@ -167,6 +167,12 @@
     "seconds": 99,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/search-smuggling": {
+    "file": "glossary-search-smuggling",
+    "hash": "41171ea47392",
+    "seconds": 125,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/secret-cyborgs": {
     "file": "glossary-secret-cyborgs",
     "hash": "208c1e5cb77a",
