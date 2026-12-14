@@ -14,7 +14,7 @@
   },
   "areas": {
     "writing/crisis-of-consistency": "where-it-goes-wrong",
-    "writing/economics-of-agentic-ai": "ai-at-work",
+    "writing/economics-of-agentic-ai": "agents",
     "writing/feel-right-versus-be-right": "where-it-goes-wrong",
     "writing/humans-are-terrible-fact-checkers": "building-trust",
     "writing/insight-engineers": "ai-at-work",
@@ -1188,7 +1188,7 @@
       "id": "future/deep-research",
       "label": "Deep research",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/automation-bias",
@@ -1296,7 +1296,7 @@
       "id": "future/ai-forecasting",
       "label": "AI forecasting",
       "source": "mentioned",
-      "area": "ai-at-work"
+      "area": "market-research"
     },
     {
       "id": "future/goodharts-law",
@@ -1326,7 +1326,7 @@
       "id": "future/grounding",
       "label": "Grounding",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/open-and-closed-models",
@@ -1344,7 +1344,7 @@
       "id": "future/ai-workflows",
       "label": "AI workflows",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/multimodal",
@@ -1356,13 +1356,13 @@
       "id": "future/vibe-coding",
       "label": "Vibe coding",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/agentic-engineering",
       "label": "Agentic engineering",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/ai-governance",
@@ -1392,7 +1392,7 @@
       "id": "future/digital-twins",
       "label": "Digital twins",
       "source": "named",
-      "area": "ai-at-work"
+      "area": "market-research"
     },
     {
       "id": "future/recursive-self-improvement",
@@ -1404,7 +1404,7 @@
       "id": "future/graph-engineering",
       "label": "Graph engineering",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/agi",
@@ -1422,7 +1422,7 @@
       "id": "future/tool-calling",
       "label": "Tool calling",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/agentic-commerce",
@@ -1476,7 +1476,7 @@
       "id": "future/hooks",
       "label": "Hooks",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/context-rot",
@@ -1488,55 +1488,55 @@
       "id": "future/few-shot-prompting",
       "label": "Few-shot prompting",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/meta-prompting",
       "label": "Meta-prompting",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/agent-loop",
       "label": "Agent loop",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/agent-swarms",
       "label": "Agent swarms and fleets",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "agents"
     },
     {
       "id": "future/semantic-layer",
       "label": "Semantic layer",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/semantic-caching",
       "label": "Semantic caching",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/prompt-caching",
       "label": "Prompt caching",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/entity-extraction",
       "label": "Entity extraction",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/hybrid-search",
       "label": "Hybrid search",
       "source": "mentioned",
-      "area": "how-ai-works"
+      "area": "right-information"
     },
     {
       "id": "future/position-bias",
@@ -1566,25 +1566,25 @@
       "id": "future/ai-moderated-interviews",
       "label": "AI-moderated interviews",
       "source": "named",
-      "area": "ai-at-work"
+      "area": "market-research"
     },
     {
       "id": "future/entity-resolution",
       "label": "Entity resolution",
       "source": "named",
-      "area": "how-ai-works"
+      "area": "market-research"
     },
     {
       "id": "future/alternative-data",
       "label": "Alternative data",
       "source": "mentioned",
-      "area": "ai-at-work"
+      "area": "market-research"
     },
     {
       "id": "future/wishcasting",
       "label": "Wishcasting",
       "source": "named",
-      "area": "where-it-goes-wrong"
+      "area": "market-research"
     }
   ]
 }

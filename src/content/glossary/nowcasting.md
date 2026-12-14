@@ -2,7 +2,7 @@
 term: "Nowcasting"
 summary: "Estimating where a market stands right now from fast signals, before the slower figures land. Gen AI speeds up an old approach and opens up signals that were trapped in text and images."
 aka: ["nowcast", "nowcasts", "now-casting"]
-group: ai-at-work
+group: market-research
 marketResearch: true
 pubDate: "2026-12-13"
 related: []

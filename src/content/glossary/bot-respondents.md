@@ -2,7 +2,7 @@
 term: "Bot respondents"
 summary: "Fake participants, more and more often AI agents, that fill in online surveys posing as real people, to collect the payment or to tilt the result. Once the answers look perfect, the only defence left is checking who's answering."
 aka: ["bot respondent", "survey bots", "survey bot", "fake respondents", "AI survey fraud"]
-group: where-it-goes-wrong
+group: market-research
 marketResearch: true
 pubDate: "2026-12-13"
 related: []

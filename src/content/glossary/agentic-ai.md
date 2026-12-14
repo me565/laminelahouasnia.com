@@ -2,7 +2,7 @@
 term: "Agentic AI"
 summary: "AI that takes a job, works out the steps and carries them out for you, choosing each next action itself. Building agents is now easy; getting value from them safely is the hard part."
 aka: ["agentic", "AI agent", "AI agents"]
-group: how-ai-works
+group: agents
 pubDate: "2026-12-03"
 related: []
 visual:

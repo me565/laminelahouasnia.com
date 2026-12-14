@@ -3,7 +3,7 @@ term: "Prompt engineering"
 summary: "Writing the brief an AI works from, so it gets the job right more often than not. The AI can now write most of the wording itself; what good looks like still has to come from you."
 aka: ["prompting", "prompt engineer", "prompt engineers", "prompt design", "prompt writing"]
 noLink: []
-group: how-ai-works
+group: right-information
 pubDate: "2026-12-08"
 related: []
 visual:

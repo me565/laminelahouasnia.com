@@ -3,13 +3,13 @@
 // Laid out at build time; scripts add dragging and highlighting.
 import Base from '../layouts/Base.astro';
 import { getGraph, layout, wrap, regions, zone, AREA_PULL, CROSS_PULL } from '../lib/graph';
-import { GLOSSARY_GROUPS, NAMED_SECTION, MARKET_RESEARCH, getGlossary } from '../lib/site';
+import { GLOSSARY_GROUPS, NAMED_SECTION, getGlossary } from '../lib/site';
 
 const { nodes, links, future, futureLinks } = await getGraph();
 // Future topics (no page yet) sit on the map as hollow dots, sized by how many pieces discuss them.
 const everyNode = [...nodes, ...future];
 const everyLink = [...links, ...futureLinks];
-const W = 1550, H = 1600;
+const W = 1800, H = 1700;
 const named = new Set((await getGlossary()).filter((t) => t.data.named).map((t) => `glossary/${t.id}`));
 const research = new Set((await getGlossary()).filter((t) => t.data.marketResearch).map((t) => `glossary/${t.id}`));
 const pos = layout(everyNode, everyLink, W, H);
@@ -104,7 +104,6 @@ const data = JSON.stringify({
             <option value="glossary">Glossary entries</option>
             <option value="writing">Articles</option>
             <option value="named">{NAMED_SECTION.name}</option>
-            {research.size > 0 && <option value={MARKET_RESEARCH.id}>{MARKET_RESEARCH.name}</option>}
             <optgroup label="Area">
               {GLOSSARY_GROUPS.map((g) => <option value={`section:${g.id}`}>{g.name}</option>)}
             </optgroup>
@@ -202,6 +201,7 @@ const data = JSON.stringify({
   let settings = { ...DEFAULTS };
   try { settings = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('map-settings') || '{}') }; } catch {}
   settings.spacing = Math.min(2.5, Math.max(1, Number(settings.spacing) || 1)); // older saved values could go below 1
+  if (settings.only === 'market-research') settings.only = 'section:market-research'; // the old tag option, now the Market research area
   const save = () => { try { localStorage.setItem('map-settings', JSON.stringify(settings)); } catch {} };
 
   let visible = new Set(nodes.map((n) => n.id));
@@ -211,7 +211,9 @@ const data = JSON.stringify({
     if (o === 'all') return true;
     if (o === 'glossary' || o === 'writing') return n.kind === o;
     if (o === 'named') return n.named; // his named ideas: a tag, shown in whichever topic area each sits
-    if (o === 'market-research') return n.research; // market research entries: also a tag, in their own topic areas
+    // Market research is an area and a tag (14 Dec 2026): picking it shows its own area plus the tagged entries
+    // that sit in other areas, under one option.
+    if (o === 'section:market-research') return n.area === 'market-research' || n.research;
     return n.area === o.slice(8); // "section:<area>": one area, glossary entries and articles alike
   }
   function applyFilter() {
@@ -407,13 +409,14 @@ const data = JSON.stringify({
   }
   function fit() {
     const b = bounds();
-    const room = cw >= 700 ? 56 : 0; // keep the map clear of the buttons on the right
+    const room = 56; // keep the map clear of the buttons on the right, phones included now views start fitted
     fitK = Math.min((cw - room) / (b.x1 - b.x0), ch / (b.y1 - b.y0));
     k = fitK; tx = (cw - room - (b.x1 - b.x0) * k) / 2 - b.x0 * k; ty = (ch - (b.y1 - b.y0) * k) / 2 - b.y0 * k; apply();
   }
   function zoomAt(nk, cx, cy) { nk = clampK(nk); tx = cx - (cx - tx) * (nk / k); ty = cy - (cy - ty) * (nk / k); k = nk; apply(); }
-  // On phones the whole map is too small to read, so views start closer in, centred.
-  function view() { fit(); if (cw < 700) zoomAt(Math.max(fitK, 0.7), cw / 2, ch / 2); }
+  // Every view starts with the whole map fitted to the frame, phones included (his call, 14 Dec 2026;
+  // phones used to start zoomed in). Pinch or the + button zooms in from there.
+  function view() { fit(); }
   function size(first) {
     const r = svg.getBoundingClientRect();
     const [ow, oh] = [cw, ch];

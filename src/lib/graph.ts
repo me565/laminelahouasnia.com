@@ -140,12 +140,16 @@ export function wrap(label: string, width = 16) {
 
 // Each area gets its own region of the map, sized roughly by how many ideas it holds, so the shaded
 // zones never overlap (his pick, Dec 2026). Fractions of the width and height; the browser uses the same.
-// Neighbouring regions are the areas with the most links between them.
+// Neighbouring regions are the areas with the most links between them: the model beside where it goes wrong,
+// agents beside building trust, information between the model and agents, market research under AI at work.
 export const REGIONS: Record<Area, { x0: number; y0: number; x1: number; y1: number }> = {
-  'how-ai-works': { x0: 0, y0: 0, x1: 0.33, y1: 1 },
-  'where-it-goes-wrong': { x0: 0.34, y0: 0, x1: 0.69, y1: 0.52 },
-  'building-trust': { x0: 0.34, y0: 0.565, x1: 0.69, y1: 1 },
-  'ai-at-work': { x0: 0.70, y0: 0, x1: 1, y1: 1 },
+  'how-ai-works': { x0: 0, y0: 0, x1: 0.355, y1: 0.315 },
+  'right-information': { x0: 0, y0: 0.33, x1: 0.355, y1: 0.645 },
+  'agents': { x0: 0, y0: 0.66, x1: 0.355, y1: 1 },
+  'where-it-goes-wrong': { x0: 0.365, y0: 0, x1: 0.68, y1: 0.515 },
+  'building-trust': { x0: 0.365, y0: 0.53, x1: 0.68, y1: 1 },
+  'ai-at-work': { x0: 0.69, y0: 0, x1: 1, y1: 0.66 },
+  'market-research': { x0: 0.69, y0: 0.675, x1: 1, y1: 1 },
 };
 // Inside a region, ideas keep clear of its edges: room for labels beside and under each shape,
 // and for the area's name above its zone.

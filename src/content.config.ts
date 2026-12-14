@@ -38,7 +38,7 @@ const glossary = defineCollection({
     aka: z.array(z.string()),
     // Phrases where the word means something else and must not link here, e.g. "institutional memory".
     noLink: z.array(z.string()).default([]),
-    group: z.enum(['how-ai-works', 'where-it-goes-wrong', 'building-trust', 'ai-at-work']), // the topic; see GLOSSARY_GROUPS in src/lib/site.ts
+    group: z.enum(['how-ai-works', 'right-information', 'agents', 'where-it-goes-wrong', 'building-trust', 'ai-at-work', 'market-research']), // the topic; see GLOSSARY_GROUPS in src/lib/site.ts
     named: z.boolean().default(false), // one of his own named ideas: a tag, not a topic (his call, 5 Dec 2026)
     marketResearch: z.boolean().default(false), // about AI in market research specifically: a tag, not a topic (his call, 8 Dec 2026)
     pubDate: z.coerce.date(),

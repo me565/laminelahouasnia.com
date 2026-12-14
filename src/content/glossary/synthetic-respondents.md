@@ -3,7 +3,7 @@ term: "Synthetic respondents"
 summary: "AI personas that answer research questions in place of real people. Useful for screening ideas, like a mock jury before the real one, but no substitute for the verdict."
 aka: ["synthetic respondent", "synthetic panel", "synthetic panels", "AI panel", "AI panels", "silicon sample", "silicon samples", "synthetic consumers"]
 noLink: []
-group: ai-at-work
+group: market-research
 pubDate: "2026-12-08"
 related: []
 visual:

@@ -43,18 +43,24 @@ export async function getPosts() {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-// Glossary groups (his picks, 4 Dec 2026). Order here is the order on the Glossary page.
+// Glossary groups (his picks, 4 Dec 2026; regrouped 14 Dec 2026 into seven: How AI works split into the model,
+// information and agents, and Market research became a group as well as a tag). Order here is the order on the Glossary page.
 // Every entry names one in its front matter as `group: <id>`.
 export const GLOSSARY_GROUPS = [
-  { id: 'how-ai-works', name: 'How AI works', intro: 'The machinery underneath: what an AI can see, how it picks its words and how it gets things done.' },
+  { id: 'how-ai-works', name: 'How AI works', intro: 'The model itself: what it can hold in mind, how it picks its words and how it finds meaning.' },
+  { id: 'right-information', name: 'Giving AI the right information', intro: 'What an AI gets to see for a task, and how it gets there: sources, memory, data and the brief.' },
+  { id: 'agents', name: 'Agents and their kit', intro: 'AI that takes action, and the tools, skills and set-ups that make it reliable.' },
   { id: 'where-it-goes-wrong', name: 'Where it goes wrong', intro: 'The ways AI fails, and why they’re so easy to miss.' },
   { id: 'building-trust', name: 'Building trust', intro: 'How to check AI’s work so people can rely on the answer.' },
   { id: 'ai-at-work', name: 'AI at work', intro: 'What changes for people and businesses once everyone has AI.' },
+  { id: 'market-research', name: 'Market research', intro: 'What AI changes in the field I work in: how research gets done, and the new ways it can go wrong.' },
 ] as const;
 // His own named ideas are a tag (`named: true`), not a topic: each also has a topic group above, which
 // places it on the concept map. The Glossary page still lists them together in this section.
-// Market research tag (his pick, 8 Dec 2026): entries about AI in market research specifically keep their topic and carry a badge.
-export const MARKET_RESEARCH = { id: 'market-research', name: 'Market research', note: 'marks entries about AI in market research specifically, the field I work in.' };
+// Market research tag (his pick, 8 Dec 2026): entries about AI in market research specifically carry a badge.
+// Since 14 Dec 2026 there's also a Market research group for entries whose main point is research itself;
+// tagged entries elsewhere (text-to-SQL, Insight Engineers, data as a moat) keep their own topic.
+export const MARKET_RESEARCH = { id: 'market-research', name: 'Market research', note: 'marks every entry about AI in market research, the field I work in, including the ones that sit under other topics.' };
 export const NAMED_SECTION = { id: 'ideas-ive-named', name: 'Ideas I’ve named', intro: 'Patterns I kept running into that didn’t have a name yet, so I gave them one.' };
 export type GlossaryGroupId = (typeof GLOSSARY_GROUPS)[number]['id'];
 

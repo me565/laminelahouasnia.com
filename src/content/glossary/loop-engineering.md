@@ -2,7 +2,7 @@
 term: "Loop engineering"
 summary: "Designing an automated cycle where AI does the work, scores it, fixes what fell short and scores it again, until it's good enough. It only works with a way out and scores you can trust."
 aka: []
-group: how-ai-works
+group: agents
 pubDate: "2026-12-04"
 updated: "2026-12-08"
 related: []
