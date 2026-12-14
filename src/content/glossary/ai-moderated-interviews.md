@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/ai-moderated-interviews.png
-  alt: "PLACEHOLDER"
-  caption: "PLACEHOLDER"
+  alt: "Four paper cut-outs in a row on pale paper, with a marker arrow underneath running left to right: a clipboard with two speech bubbles above it, a telephone handset with two smaller bubbles, a tablet showing a tick-box form with no bubbles at all, and a smartphone with two large bubbles again, the one rising from the phone in violet."
+  caption: "Doorstep, phone, online form: each step reached more people and lost more of the conversation. The AI interviewer brings it back."
 draft: false
 ---
 
