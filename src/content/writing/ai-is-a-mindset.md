@@ -45,6 +45,8 @@ The skills still matter. Knowing how to give AI the right context and check what
 
 ## Never write it off
 
-One line I use a lot: AI isn't capable of doing that... yet. Plenty of people have said AI will never do a particular job as well as a person, and a year later it's matching people at it, sometimes beating them. For most things it's only a matter of time. (Mollick makes a similar point in his [advice](https://bigthink.com/plus/ethan-mollicks-four-guiding-principles-for-using-ai-at-work/) to assume today's AI is the worst you'll ever use.)
+One line I use a lot: AI isn't capable of doing that... yet. For most things it's only a matter of time. (Mollick makes a similar point in his [advice](https://bigthink.com/plus/ethan-mollicks-four-guiding-principles-for-using-ai-at-work/) to assume today's AI is the worst you'll ever use.)
+
+Memory is a good example. A year ago, Claude's memory of me was one summary, rewritten once a day. Now it's a set of separate entries, filed by category and updated while I talk. From what I can see, it also works more like progressive disclosure: Claude scans short descriptions and only opens what's relevant, which seems to let it hold far more.
 
 The limit I'd worked around for months had already gone, and I only found out because I was paying attention.
