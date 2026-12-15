@@ -25,7 +25,9 @@ So I asked for the logging to be rebuilt around it.
 
 [![A message asking Claude to name each nutrition logging chat consistently by its date, with an indicator of whether the day is open, closed or provisionally closed, and noting that there was no renaming function in Claude when the logging was first set up.](/writing/ai-is-a-mindset/chat-naming-request.png)](/writing/ai-is-a-mindset/chat-naming-request.png)
 
-Each day's chat now names itself the moment I start it, with the date in one standard format and a coloured dot showing whether the day is still open or closed. I don't rename anything any more. That one observation then got me to rebuild a whole set of other skills and workflows that had relied on browser workarounds or on me.
+Each day's chat now names itself the moment I start it, with the date in one standard format and a coloured dot showing whether the day is still open or closed. I don't rename anything any more.
+
+Renaming a chat only ever took a few seconds, so I haven't saved much time. What I've gained is consistency, with every day named the same way, and one less pointless moment of human in the loop. People should be in the loop where they add something: knowledge, skill or taste. Typing a date into a chat title needs none of those. That one observation then got me to rebuild a whole set of other skills and workflows that had relied on browser workarounds or on me.
 
 [![A list of chats. The top three are named by Claude in one format with a coloured dot, such as "Tue 15 Dec 2026 · Open" with an orange dot and "Mon 14 Dec 2026 · Closed" with a green one. Below them sit older names typed by hand, like "12th December 2026" and "9th December 2026". There is no chat for the 10th.](/writing/ai-is-a-mindset/chat-list-before-and-after.png)](/writing/ai-is-a-mindset/chat-list-before-and-after.png)
 
