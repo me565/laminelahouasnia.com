@@ -31,7 +31,11 @@ function speakable(body) {
   s = s.replace(/<[A-Z]\w*Demo\s*\/>/g, '\n\nAt this point on the page there\'s an interactive you can try for yourself.\n\n');
   s = s.replace(/<[A-Z]\w*[^>]*\/>/g, '');
   s = s.replace(/<[^>]+>/g, '');
+  // Pictures in the text are skipped, including ones wrapped in a link to open them full size
+  // ([![alt](src)](src)); otherwise the leftover empty link read the file path aloud (15 Dec 2026).
+  s = s.replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '');
   s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '');
+  s = s.replace(/\[\]\([^)]*\)/g, '');
   s = s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   s = s.replace(/^#{1,6}\s*(.+?)\s*$/gm, (_, h) => `\n${h.replace(/[.:]$/, '')}.\n`);
   s = s.replace(/^\s*[-*]\s+(.+)$/gm, (_, t) => (/[.!?]$/.test(t) ? t : `${t}.`));
