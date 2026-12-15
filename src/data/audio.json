@@ -233,6 +233,12 @@
     "seconds": 101,
     "model": "fish-audio/s2.1-pro"
   },
+  "writing/ai-is-a-mindset": {
+    "file": "writing-ai-is-a-mindset",
+    "hash": "a316c8115f05",
+    "seconds": 269,
+    "model": "fish-audio/s2.1-pro"
+  },
   "writing/crisis-of-consistency": {
     "file": "writing-crisis-of-consistency",
     "hash": "c7077f8ebacc",
