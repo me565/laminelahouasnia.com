@@ -37,9 +37,11 @@ It isn't perfect. A chat can only rename itself, so if I close off yesterday in 
 
 ## Watching AI the way I watch markets
 
-I've spent 17 years in market research. Nobody in my field waits for a company to announce that shoppers have changed their habits; we watch for the signals. I now watch AI the same way. What it can do changes from month to month, and the small changes rarely get a launch post or a line in the release notes.
+I've spent 17 years in market research. Nobody in my field waits for a company to announce that shoppers have changed their habits; we watch for the signals. I now watch AI the same way. What it can do changes from month to month, often with no announcement at all.
 
-Ethan Mollick has written about [the overhang](https://www.oneusefulthing.org/p/the-overhang): the gap between what these models can do and what almost anyone is doing with them. He's mostly talking about abilities that are already there and go unused. The part I'd add is that new ones keep arriving quietly, and you only catch them if you use AI every day, keep asking whether there's a better way to do something, and stay curious when it surprises you.
+Ethan Mollick has written about [the overhang](https://www.oneusefulthing.org/p/the-overhang): the gap between what these models can do and what almost anyone is doing with them. He's mostly talking about abilities that are already there and go unused. The part I'd add is that new ones keep arriving quietly. The rename came with no new model, no release notes and no reviews.
+
+The most useful habit I have is opening up the AI's working. Most tools let you expand the steps behind an answer: what it searched for, which tools it called, how it reasoned. I started doing it to catch search smuggling, [Dan Shapiro's](https://www.danshapiro.com/blog/2026/12/search-smuggling/) name for an AI that guesses an answer and then searches for pages that back up the guess. It also shows when the steps start to change, or when the AI does something it couldn't do before. Beyond that, it comes down to using AI every day and staying curious about how it works. Accepting the answer, or even testing it with evals, wouldn't have caught the rename.
 
 The skills still matter. Knowing how to give AI the right context and check what it gives back is what turns a change you've noticed into something that works. But you can learn those skills in weeks, and a training course can't keep up with a tool that changes every month. The habit of looking is what keeps them current.
 

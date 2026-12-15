@@ -76,7 +76,7 @@
     "glossary/nowcasting": "2ec94cf5a214",
     "glossary/ai-moderated-interviews": "d4d746b2cfaa",
     "glossary/search-smuggling": "7e5dd74f0599",
-    "writing/ai-is-a-mindset": "8056b4e57247"
+    "writing/ai-is-a-mindset": "ddaf35304b2e"
   },
   "links": [
     {
@@ -1243,6 +1243,11 @@
       "a": "writing/ai-is-a-mindset",
       "b": "future/capability-overhang",
       "why": "What AI can do versus what we use it for"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "glossary/search-smuggling",
+      "why": "Opening the steps to see what the AI did"
     }
   ],
   "future": [
