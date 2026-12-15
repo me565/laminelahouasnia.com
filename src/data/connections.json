@@ -10,7 +10,8 @@
     "writing/reliability-gap-ai-knowledge-architect": "The Reliability Gap",
     "writing/the-plausibility-trap": "A dangerously wrong answer",
     "writing/the-symmetry-tax": "AI's rule of three",
-    "writing/three-ai-predictions-2026": "3 AI Predictions for 2026"
+    "writing/three-ai-predictions-2026": "3 AI Predictions for 2026",
+    "writing/ai-is-a-mindset": "Noticing what AI can do"
   },
   "areas": {
     "writing/crisis-of-consistency": "where-it-goes-wrong",
@@ -22,7 +23,8 @@
     "writing/reliability-gap-ai-knowledge-architect": "ai-at-work",
     "writing/the-plausibility-trap": "where-it-goes-wrong",
     "writing/the-symmetry-tax": "where-it-goes-wrong",
-    "writing/three-ai-predictions-2026": "ai-at-work"
+    "writing/three-ai-predictions-2026": "ai-at-work",
+    "writing/ai-is-a-mindset": "ai-at-work"
   },
   "reviewed": {
     "glossary/context-window": "daa68ca5f86e",
@@ -73,7 +75,8 @@
     "glossary/bot-respondents": "65adc6711722",
     "glossary/nowcasting": "2ec94cf5a214",
     "glossary/ai-moderated-interviews": "d4d746b2cfaa",
-    "glossary/search-smuggling": "7e5dd74f0599"
+    "glossary/search-smuggling": "7e5dd74f0599",
+    "writing/ai-is-a-mindset": "ddaf35304b2e"
   },
   "links": [
     {
@@ -1215,6 +1218,36 @@
       "a": "glossary/search-smuggling",
       "b": "future/deep-research",
       "why": "Research agents are where guesses get smuggled"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "writing/insight-engineers",
+      "why": "Fluency gets you started; the habit keeps you going"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "future/ai-literacy-and-fluency",
+      "why": "The skill set side of the argument"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "future/ai-pilled",
+      "why": "Using AI every day, and staying curious"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "future/jagged-frontier",
+      "why": "What AI can't do yet keeps moving"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "future/capability-overhang",
+      "why": "What AI can do versus what we use it for"
+    },
+    {
+      "a": "writing/ai-is-a-mindset",
+      "b": "glossary/search-smuggling",
+      "why": "Opening the steps to see what the AI did"
     }
   ],
   "future": [
@@ -1654,6 +1687,12 @@
       "id": "future/full-stack-builder",
       "label": "Full stack builder",
       "source": "named",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/capability-overhang",
+      "label": "Capability overhang",
+      "source": "mentioned",
       "area": "ai-at-work"
     }
   ]
