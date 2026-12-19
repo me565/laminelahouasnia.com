@@ -76,7 +76,8 @@
     "glossary/nowcasting": "2ec94cf5a214",
     "glossary/ai-moderated-interviews": "d4d746b2cfaa",
     "glossary/search-smuggling": "7e5dd74f0599",
-    "writing/ai-is-a-mindset": "ddaf35304b2e"
+    "writing/ai-is-a-mindset": "ddaf35304b2e",
+    "glossary/ai-brain-fry": "404000bb47a9"
   },
   "links": [
     {
@@ -1251,13 +1252,8 @@
     },
     {
       "a": "glossary/velocity-sickness",
-      "b": "future/ai-brain-fry",
+      "b": "glossary/ai-brain-fry",
       "why": "Both name the toll of keeping up with AI"
-    },
-    {
-      "a": "glossary/human-in-the-loop",
-      "b": "future/ai-brain-fry",
-      "why": "Overseeing AI is what wears people out"
     },
     {
       "a": "glossary/ai-slop",
@@ -1270,9 +1266,14 @@
       "why": "Workslop is what fills the review pile"
     },
     {
-      "a": "future/ai-brain-fry",
+      "a": "glossary/ai-brain-fry",
       "b": "future/workslop",
       "why": "Checking hollow AI work wears people out"
+    },
+    {
+      "a": "glossary/ai-brain-fry",
+      "b": "future/prompt-caching",
+      "why": "Switching tasks is a cache miss for people too"
     }
   ],
   "future": [
@@ -1718,12 +1719,6 @@
       "id": "future/capability-overhang",
       "label": "Capability overhang",
       "source": "mentioned",
-      "area": "ai-at-work"
-    },
-    {
-      "id": "future/ai-brain-fry",
-      "label": "AI brain fry",
-      "source": "named",
       "area": "ai-at-work"
     },
     {
