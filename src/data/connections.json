@@ -1258,6 +1258,21 @@
       "a": "glossary/human-in-the-loop",
       "b": "future/ai-brain-fry",
       "why": "Overseeing AI is what wears people out"
+    },
+    {
+      "a": "glossary/ai-slop",
+      "b": "future/workslop",
+      "why": "Slop passed to a colleague, who pays to fix it"
+    },
+    {
+      "a": "glossary/velocity-sickness",
+      "b": "future/workslop",
+      "why": "Workslop is what fills the review pile"
+    },
+    {
+      "a": "future/ai-brain-fry",
+      "b": "future/workslop",
+      "why": "Checking hollow AI work wears people out"
     }
   ],
   "future": [
@@ -1708,6 +1723,12 @@
     {
       "id": "future/ai-brain-fry",
       "label": "AI brain fry",
+      "source": "named",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/workslop",
+      "label": "Workslop",
       "source": "named",
       "area": "ai-at-work"
     }
