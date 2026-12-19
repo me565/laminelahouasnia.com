@@ -5,6 +5,11 @@ aka: ["brain fry"]
 group: ai-at-work
 pubDate: "2026-12-20"
 related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/ai-brain-fry.png
+  alt: "A worn-out man sits on a stool in the middle of a curved desk with four open laptops, each with a different-sized pile of paper beside it. Dizzy lines rise from his bowed head. He carries a violet folder towards the next laptop, and loose sheets have dropped to the floor under his stool."
+  caption: "Four tasks at four different stages. Every switch means carrying the whole folder across again."
 ---
 
 AI brain fry is the mental fatigue that comes from using or overseeing more AI than your head can handle. The name comes from a 2026 [Harvard Business Review article](https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry) by Julie Bedard, Gabriella Rosen Kellerman and colleagues at BCG, who surveyed nearly 1,500 workers and linked it to more mistakes, decision fatigue and people wanting to quit.
