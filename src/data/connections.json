@@ -1248,6 +1248,16 @@
       "a": "writing/ai-is-a-mindset",
       "b": "glossary/search-smuggling",
       "why": "Opening the steps to see what the AI did"
+    },
+    {
+      "a": "glossary/velocity-sickness",
+      "b": "future/ai-brain-fry",
+      "why": "Both name the toll of keeping up with AI"
+    },
+    {
+      "a": "glossary/human-in-the-loop",
+      "b": "future/ai-brain-fry",
+      "why": "Overseeing AI is what wears people out"
     }
   ],
   "future": [
@@ -1693,6 +1703,12 @@
       "id": "future/capability-overhang",
       "label": "Capability overhang",
       "source": "mentioned",
+      "area": "ai-at-work"
+    },
+    {
+      "id": "future/ai-brain-fry",
+      "label": "AI brain fry",
+      "source": "named",
       "area": "ai-at-work"
     }
   ]
