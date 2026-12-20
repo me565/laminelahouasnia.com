@@ -65,6 +65,12 @@
     "seconds": 140,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/entity-resolution": {
+    "file": "glossary-entity-resolution",
+    "hash": "9d54fde3e642",
+    "seconds": 201,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/evals": {
     "file": "glossary-evals",
     "hash": "64ff2134f797",
