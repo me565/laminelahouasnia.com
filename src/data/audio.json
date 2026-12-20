@@ -11,6 +11,12 @@
     "seconds": 126,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/ai-brain-fry": {
+    "file": "glossary-ai-brain-fry",
+    "hash": "fe0da4395a01",
+    "seconds": 124,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/ai-moderated-interviews": {
     "file": "glossary-ai-moderated-interviews",
     "hash": "a9e1b299adf1",
