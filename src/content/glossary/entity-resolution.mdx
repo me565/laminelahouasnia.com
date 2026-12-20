@@ -1,0 +1,35 @@
+---
+term: "Entity resolution"
+summary: "Working out which records that read differently belong to the same brand, product or claim. Merge too much and you blend two things together; merge too little and you undercount a market."
+aka: ["record linkage", "entity matching", "data matching"]
+group: market-research
+marketResearch: true
+pubDate: "2026-12-20"
+related: []
+visual:
+  kind: image
+  src: ../../assets/glossary/entity-resolution.png
+  alt: "Four identical paper drinks cans. Three, labelled zero sugar, no sugar and sugar free, stand together in one violet box. The fourth, labelled reduced sugar, stands apart on its own."
+  caption: "Three wordings, one claim, one box. The lookalike stays out."
+draft: false
+---
+
+import MatchDemo from '../../components/MatchDemo.astro';
+
+Entity resolution is working out when records that don't read the same belong to one real thing. That thing might be a brand, a company, a category, a claim or a single SKU. "Coca-Cola", "Coke" and "The Coca-Cola Company" are three entries to a computer and one company to anyone reading them. The job is to catch the typos, abbreviations and different spellings, and use what surrounds each record to decide what it really is. The idea is older than AI: Halbert Dunn wrote about [record linkage](https://en.wikipedia.org/wiki/Record_linkage), joining up records that belong to the same person, back in 1946.
+
+It goes wrong in two directions. Over-merging blends things that should stay apart. Coke and Coke Zero are a good test, because a caffeine-free vanilla Coke and a caffeine-free vanilla Coke Zero match on almost every detail except the one that matters. Fold them together and sooner or later someone asks why a number looks too big, digs in and finds out why. That's the embarrassing failure, and it's painful to unpick. Under-merging is quieter. Packs say "zero sugar", "no sugar" and "sugar free", and if those aren't combined, the no-sugar market comes out smaller than it is. Nobody notices, sometimes for years.
+
+Picture three cans with those three labels going into one box, and a "reduced sugar" can that looks almost the same kept to one side. <span class="ctl">Sort them yourself</span> below, then see what an AI does with and without the <span class="ctl-2">rulebook</span>.
+
+<MatchDemo />
+
+Under the hood it works like a funnel. You can't compare every record with every other one: a million records makes about 500 billion pairs. So a cheap step called blocking builds a shortlist first, pairing only records that share something, like a country or a category. Embeddings then compare meaning, so "Coke Zero" lands close to "Coca-Cola zero sugar" even though the letters barely overlap. The obvious matches and misses get settled there, and the murky middle goes to a language model acting as a judge, with the context to hand. Two records both say Dove, but one is chocolate owned by Mars and the other is soap owned by Unilever. On a good shortlist, a small and cheap model can handle most of it.
+
+Ownership needs care, because it isn't a fixed fact. KitKat is Nestlé's almost everywhere but Hershey's in the US, so the brand resolves to one thing while its owner depends on the country. Keep ownership as a separate link and each client gets the view they need: every KitKat added together to rank the world's biggest brands, or sales following the owner in each country for company reporting. Bake the owner into the brand and you only ever get one of those.
+
+The harder question is where the line sits. Is "reduced sugar" the same claim as "less sugar"? Is "no added sugar" the same as "no sugar"? A purely semantic view can be right about the words and wrong about how the industry and its clients use them, so someone with domain expertise has to decide, and write it down with examples. In my experience that's the weak spot. Most organisations have definitions, but many haven't been looked at in years, nobody has checked them against each other across every category, and they were written for people to read. A person fills the gaps with common sense. An agent takes the words literally, or guesses.
+
+Then you check the matching against pairs where you already know the answer, counting both the wrong merges and the missed ones, and have someone re-check a sample of live calls. Brands get bought, renamed and relaunched, so that checking never really finishes.
+
+If a team asked me where to start, I'd say the definitions. A model can only match as well as the rulebook it's given.

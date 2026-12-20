@@ -1,0 +1,215 @@
+---
+// Interactive: entity resolution on sugar claims (his example, 20 Dec 2026). Ten ways a pack can
+// word a sugar claim, each with a count of products in a made-up category of 200. The reader sorts
+// them into three agreed claims, then compares an AI with no rulebook (it matches on how alike the
+// words look, so "no added sugar" lands with "sugar free" and "unsweetened" gets left out, and
+// a rerun can differ) with an AI given the expert's rulebook (teal, --accent-2). The point: the
+// sugar-free share of the category moves with the matching, and only the rulebook makes it stable.
+// Violet is you and the AI; teal is the rulebook. All figures are made up for illustration.
+---
+
+<figure class="demo mtc" aria-label="Interactive demo: matching sugar claims with and without a rulebook">
+  <div class="app">
+    <div class="bar">
+      <div class="modes" role="group" aria-label="Who sorts the claims">
+        <button type="button" data-m="you" aria-pressed="true">You sort</button>
+        <button type="button" data-m="ai" aria-pressed="false">AI, no rulebook</button>
+        <button type="button" data-m="rule" aria-pressed="false" class="r">AI with the rulebook</button>
+      </div>
+      <button type="button" class="again" hidden>Run again</button>
+    </div>
+    <p class="hint"></p>
+    <div class="pool" aria-label="Not sorted yet"></div>
+    <div class="boxes"></div>
+    <div class="result">
+      <p class="lbl">Sugar free share of the category</p>
+      <p class="big"></p>
+      <p class="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <figcaption class="note">Ten wordings found on 200 drinks in a made-up category. The rulebook is an expert’s definition, written once. Figures made up for illustration.</figcaption>
+</figure>
+
+<script>
+  type Box = 'free' | 'less' | 'added' | null;
+  const BOXES: { id: Exclude<Box, null>; name: string }[] = [
+    { id: 'free', name: 'Sugar free' },
+    { id: 'less', name: 'Less sugar' },
+    { id: 'added', name: 'No added sugar' },
+  ];
+  const TOTAL = 200;
+  // label, products, the rulebook's box, and what an AI matching on look-alike words does with it
+  const CLAIMS: { t: string; n: number; rule: Box; ai: () => Box; note?: string }[] = [
+    { t: 'Zero sugar', n: 24, rule: 'free', ai: () => 'free' },
+    { t: 'No sugar', n: 9, rule: 'free', ai: () => 'free' },
+    { t: 'Sugar free', n: 15, rule: 'free', ai: () => 'free' },
+    { t: '0g sugar', n: 4, rule: 'free', ai: () => (Math.random() < 0.6 ? 'free' : null) },
+    { t: 'No added sugar', n: 21, rule: 'added', ai: () => (Math.random() < 0.75 ? 'free' : 'added') },
+    { t: 'Unsweetened', n: 11, rule: 'added', ai: () => (Math.random() < 0.7 ? null : 'added') },
+    { t: 'Reduced sugar', n: 14, rule: 'less', ai: () => 'less' },
+    { t: 'Less sugar', n: 8, rule: 'less', ai: () => 'less' },
+    { t: '30% less sugar', n: 6, rule: 'less', ai: () => 'less' },
+    { t: 'Low sugar', n: 7, rule: 'less', ai: () => (Math.random() < 0.3 ? 'free' : 'less') },
+  ];
+  const RULE_FREE = CLAIMS.filter((c) => c.rule === 'free').reduce((s, c) => s + c.n, 0);
+  const pct = (n: number) => Math.round((n / TOTAL) * 100) + '%';
+
+  document.querySelectorAll<HTMLElement>('figure.mtc').forEach((fig) => {
+    const $ = <T extends HTMLElement>(s: string) => fig.querySelector<T>(s)!;
+    let mode = 'you';
+    const mine: Box[] = CLAIMS.map(() => null);
+    let ai: Box[] = CLAIMS.map((c) => c.ai());
+    let runs = 1;
+    const seen = new Set<number>();
+
+    const place = (): Box[] => (mode === 'you' ? mine : mode === 'ai' ? ai : CLAIMS.map((c) => c.rule));
+
+    function tile(i: number, at: Box) {
+      const c = CLAIMS[i];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile';
+      const wrong = mode !== 'rule' && at !== c.rule && (mode === 'ai' || at !== null);
+      if (mode === 'rule') b.classList.add('def');
+      if (wrong && mode === 'ai') b.classList.add('off');
+      b.innerHTML = `<span class="t"></span><span class="n">${c.n}</span>`;
+      b.querySelector('.t')!.textContent = c.t;
+      if (mode === 'you') {
+        const next = at === null ? 'Sugar free' : at === 'free' ? 'Less sugar' : at === 'less' ? 'No added sugar' : 'not sorted';
+        b.setAttribute('aria-label', `${c.t}, ${c.n} products. Tap to move to ${next}`);
+        b.addEventListener('click', () => {
+          const order: Box[] = [null, 'free', 'less', 'added'];
+          mine[i] = order[(order.indexOf(at) + 1) % order.length];
+          draw();
+        });
+      } else {
+        b.classList.add('static');
+        b.tabIndex = -1;
+        b.setAttribute('aria-disabled', 'true');
+        b.setAttribute('aria-label', `${c.t}, ${c.n} products`);
+      }
+      return b;
+    }
+
+    function draw() {
+      fig.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+      $('.again').hidden = mode !== 'ai';
+      fig.classList.toggle('is-rule', mode === 'rule');
+      const at = place();
+
+      const pool = $('.pool');
+      pool.replaceChildren();
+      const unsorted = CLAIMS.map((_, i) => i).filter((i) => at[i] === null);
+      if (unsorted.length) {
+        const h = document.createElement('p');
+        h.className = 'lbl';
+        h.textContent = mode === 'you' ? 'Not sorted yet' : 'Left out: no match found';
+        pool.append(h);
+        const row = document.createElement('div');
+        row.className = 'tiles';
+        unsorted.forEach((i) => row.append(tile(i, null)));
+        pool.append(row);
+      }
+      pool.hidden = !unsorted.length;
+
+      const boxes = $('.boxes');
+      boxes.replaceChildren();
+      for (const bx of BOXES) {
+        const idx = CLAIMS.map((_, i) => i).filter((i) => at[i] === bx.id);
+        const sec = document.createElement('section');
+        sec.className = 'box' + (bx.id === 'free' ? ' key' : '');
+        const n = idx.reduce((s, i) => s + CLAIMS[i].n, 0);
+        sec.innerHTML = `<p class="bn"><span></span><span class="c">${n} products</span></p><div class="tiles"></div>`;
+        sec.querySelector('.bn span')!.textContent = bx.name;
+        idx.forEach((i) => sec.querySelector('.tiles')!.append(tile(i, bx.id)));
+        boxes.append(sec);
+      }
+
+      const free = CLAIMS.reduce((s, c, i) => s + (at[i] === 'free' ? c.n : 0), 0);
+      $('.big').textContent = `${pct(free)} (${free} of ${TOTAL})`;
+
+      let hint = '', msg = '';
+      if (mode === 'you') {
+        hint = 'Tap a claim to move it: Sugar free, then Less sugar, then No added sugar, then back.';
+        const done = mine.filter((b) => b !== null).length;
+        const agree = CLAIMS.filter((c, i) => mine[i] === c.rule).length;
+        msg = done < CLAIMS.length
+          ? `${CLAIMS.length - done} still to sort.`
+          : `You agree with the rulebook on ${agree} of ${CLAIMS.length}.` + (agree < CLAIMS.length ? ' Switch to the rulebook to see where you differ.' : ' Try the AI with no rulebook.');
+      } else if (mode === 'ai') {
+        hint = 'The AI groups claims whose words look alike. Dashed claims are where it differs from the rulebook. Run it again and the answer can change.';
+        seen.add(free);
+        const extra = free - RULE_FREE;
+        msg = `Run ${runs}: ${extra > 0 ? `${extra} products too many counted as sugar free, so the market looks bigger than it is.` : extra < 0 ? `${-extra} products missed, so the market looks smaller.` : 'Sugar free matches the rulebook this time.'}`;
+        msg += seen.size > 1 ? ` It has given ${seen.size} different answers so far.` : ' Run it again.';
+      } else {
+        hint = 'An expert wrote down once which wordings count as which claim. The AI applies it.';
+        msg = `Same answer every run: ${RULE_FREE} products, ${pct(RULE_FREE)}. \u201cNo added sugar\u201d stays apart, because the drink can still contain sugar from fruit.`;
+      }
+      $('.hint').textContent = hint;
+      $('.status').textContent = msg;
+      fig.classList.remove('flash'); void fig.offsetWidth; fig.classList.add('flash');
+    }
+
+    fig.querySelectorAll<HTMLButtonElement>('.modes button').forEach((b) =>
+      b.addEventListener('click', () => { mode = b.dataset.m!; draw(); })
+    );
+    $('.again').addEventListener('click', () => { ai = CLAIMS.map((c) => c.ai()); runs++; draw(); });
+    draw();
+  });
+</script>
+
+<style is:global>
+  .mtc {
+    margin: 2rem 0 2.5rem;
+    width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    font-family: var(--display);
+    container-type: inline-size;
+  }
+  .mtc .app {
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+  .mtc .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .mtc .modes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .mtc .modes button, .mtc .again { font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; border-radius: 999px; padding: 0.35rem 0.8rem; background: none; border: 1px solid var(--accent); color: var(--accent); }
+  .mtc .modes button[aria-pressed='true'] { background: var(--accent); color: var(--paper-raised); }
+  .mtc .modes button.r { border-color: var(--accent-2); color: var(--accent-2); }
+  .mtc .modes button.r[aria-pressed='true'] { background: var(--accent-2); color: var(--paper-raised); }
+  .mtc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .mtc .hint { margin: 0.75rem 0.9rem 0; font-family: var(--serif); font-size: 0.88rem; color: var(--ink-soft); }
+  .mtc .pool { margin: 0.7rem 0.9rem 0; padding: 0.6rem 0.7rem; border: 1px dashed var(--rule); border-radius: 12px; }
+  .mtc .lbl { margin: 0 0 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); }
+  .mtc .boxes { display: grid; gap: 0.6rem; padding: 0.7rem 0.9rem 0; }
+  .mtc .box { border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.7rem 0.7rem; background: var(--paper); min-width: 0; min-height: 4.2rem; }
+  .mtc .box.key { border-left: 4px solid var(--accent); }
+  .mtc.is-rule .box.key { border-left-color: var(--accent-2); }
+  .mtc .bn { margin: 0 0 0.4rem; font-size: 0.95rem; line-height: 1.3; align-items: baseline; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 0.5rem; }
+  .mtc .bn .c { white-space: nowrap; font-size: 0.72rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .mtc .tiles { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .mtc .tile {
+    font: inherit; font-size: 0.82rem; font-weight: 600; display: inline-flex; gap: 0.4rem; align-items: baseline;
+    padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--paper-raised); color: var(--ink); cursor: pointer;
+  }
+  .mtc .tile.static { cursor: default; }
+  .mtc .tile .n { font-size: 0.72rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .mtc .tile.def { border-color: var(--accent-2); }
+  .mtc .tile.off { border-style: dashed; color: var(--ink-faint); }
+  .mtc .result { margin: 0.8rem 0.9rem 0.95rem; }
+  .mtc .big { margin: 0 0 0.2rem; font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .mtc.is-rule .big { color: var(--accent-2); }
+  .mtc .status { margin: 0; font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+  .mtc .note { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+  .mtc.flash .big { animation: mtc-pop 0.35s ease-out; }
+  @keyframes mtc-pop { from { opacity: 0.25; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .mtc.flash .big { animation: none; } }
+
+  @container (min-width: 560px) {
+    .mtc .bar, .mtc .boxes { padding-inline: 1.25rem; }
+    .mtc .hint, .mtc .pool, .mtc .result { margin-inline: 1.25rem; }
+    .mtc .boxes { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -77,7 +77,8 @@
     "glossary/ai-moderated-interviews": "d4d746b2cfaa",
     "glossary/search-smuggling": "7e5dd74f0599",
     "writing/ai-is-a-mindset": "ddaf35304b2e",
-    "glossary/ai-brain-fry": "404000bb47a9"
+    "glossary/ai-brain-fry": "404000bb47a9",
+    "glossary/entity-resolution": "231711c47d1b"
   },
   "links": [
     {
@@ -1096,12 +1097,12 @@
       "why": "An AI asking, and maybe a bot answering"
     },
     {
-      "a": "future/entity-resolution",
+      "a": "glossary/entity-resolution",
       "b": "future/entity-extraction",
       "why": "Spotting a name, then knowing which one it is"
     },
     {
-      "a": "future/entity-resolution",
+      "a": "glossary/entity-resolution",
       "b": "future/data-readiness",
       "why": "Messy records merged into one clean view"
     },
@@ -1274,6 +1275,31 @@
       "a": "glossary/ai-brain-fry",
       "b": "future/prompt-caching",
       "why": "Switching tasks is a cache miss for people too"
+    },
+    {
+      "a": "glossary/entity-resolution",
+      "b": "glossary/embeddings",
+      "why": "Finds matches by meaning when spellings differ"
+    },
+    {
+      "a": "glossary/entity-resolution",
+      "b": "glossary/llm-as-a-judge",
+      "why": "A model rules on the murky middle pairs"
+    },
+    {
+      "a": "glossary/entity-resolution",
+      "b": "glossary/text-to-sql",
+      "why": "Both need terms defined once, up front"
+    },
+    {
+      "a": "glossary/entity-resolution",
+      "b": "future/semantic-layer",
+      "why": "The expert's rulebook, written once"
+    },
+    {
+      "a": "glossary/entity-resolution",
+      "b": "future/golden-sets",
+      "why": "Known pairs to check the matching against"
     }
   ],
   "future": [
@@ -1672,12 +1698,6 @@
       "label": "Overclaiming",
       "source": "named",
       "area": "where-it-goes-wrong"
-    },
-    {
-      "id": "future/entity-resolution",
-      "label": "Entity resolution",
-      "source": "named",
-      "area": "market-research"
     },
     {
       "id": "future/alternative-data",
