@@ -233,6 +233,12 @@
     "seconds": 221,
     "model": "fish-audio/s2.1-pro"
   },
+  "glossary/triangulation": {
+    "file": "glossary-triangulation",
+    "hash": "18c7dd71a248",
+    "seconds": 133,
+    "model": "fish-audio/s2.1-pro"
+  },
   "glossary/velocity-sickness": {
     "file": "glossary-velocity-sickness",
     "hash": "3cb8c4186a9e",
