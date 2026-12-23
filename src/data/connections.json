@@ -78,7 +78,8 @@
     "glossary/search-smuggling": "7e5dd74f0599",
     "writing/ai-is-a-mindset": "ddaf35304b2e",
     "glossary/ai-brain-fry": "404000bb47a9",
-    "glossary/entity-resolution": "231711c47d1b"
+    "glossary/entity-resolution": "231711c47d1b",
+    "glossary/triangulation": "41be1bd9c06f"
   },
   "links": [
     {
@@ -1300,6 +1301,36 @@
       "a": "glossary/entity-resolution",
       "b": "future/golden-sets",
       "why": "Known pairs to check the matching against"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "glossary/search-smuggling",
+      "why": "Sources only help if the search was fair"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "glossary/entity-resolution",
+      "why": "Missing stores may be filed under another name"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "glossary/nowcasting",
+      "why": "Estimates built from several partial sources"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "glossary/loop-engineering",
+      "why": "Letting the method improve as it runs"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "writing/crisis-of-consistency",
+      "why": "AI needs telling which sources to trust"
+    },
+    {
+      "a": "glossary/triangulation",
+      "b": "future/deep-research",
+      "why": "Gathers sources fast, but still has to weigh them"
     }
   ],
   "future": [

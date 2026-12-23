@@ -89,7 +89,7 @@ export const LEARNING_PATH = [
     intro: 'The bigger picture: what AI does to research, to work and to the people doing it. Most of my named ideas live here.',
     slugs: [
       'slot-machine-effect', 'plausibility-trap', 'search-smuggling', 'synthetic-respondents', 'bot-respondents', 'ai-moderated-interviews', 'symmetry-tax', 'ai-slop', 'model-collapse', 'velocity-sickness', 'ai-brain-fry',
-      'secret-cyborgs', 'insight-engineers', 'data-as-a-moat', 'nowcasting', 'entity-resolution', 'authorised-intruders',
+      'secret-cyborgs', 'insight-engineers', 'data-as-a-moat', 'nowcasting', 'entity-resolution', 'triangulation', 'authorised-intruders',
     ],
   },
 ] as const;
