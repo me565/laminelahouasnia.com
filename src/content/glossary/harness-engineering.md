@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/harness-engineering.png
-  alt: "Three long lines of wind blow in from the left across an empty field and into the sails of a violet windmill. Two small sacks of flour stand on the ground beside the mill's door."
-  caption: "The wind does nothing useful on its own. The mill catches it, turns it and brakes it, and the flour comes out at the door."
+  alt: "Two identical white horses. On the left one rears up on its hind legs with nothing on it. On the right the other walks calmly in a violet harness, with a bridle, collar, straps and reins, pulling a cart loaded with boxes while a driver holds the reins."
+  caption: "Same horse, same strength. The harness is what turns it into work."
 draft: false
 ---
 

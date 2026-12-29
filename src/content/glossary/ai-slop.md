@@ -7,8 +7,8 @@ pubDate: "2026-12-03"
 visual:
   kind: image
   src: ../../assets/glossary/ai-slop.png
-  alt: "A man at a desk keeps his eyes on his laptop while his other hand drops a violet report into a wastepaper bin. The bin is full of white reports, and every one, the violet one included, has the same clip-art lightbulb on its cover."
-  caption: "Same clip-art cover as everything else in the bin, so it goes in unread. The violet one was the good one."
+  alt: "A bored canteen chef looks away as he tips violet mush onto a plate. The board above him reads: Today, 1. Slop, 2. Slop, 3. Slop. Across the room a diner screws up his face, cheeks full, after a spoonful of the same mush."
+  caption: "He didn't look at what he was serving, and you can taste it."
 ---
 
 AI slop is AI used without care, attention or expertise. It's the equivalent of typing "write me a report on topic X" into an assistant and sending whatever comes back. The term was popularised by the programmer [Simon Willison in 2024](https://simonwillison.net/2024/May/8/slop/), and it has stuck because everyone recognises it the moment they see it.

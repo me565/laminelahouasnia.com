@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/prompt-engineering.png
-  alt: "Seen from behind, a person sits at a desk facing a wall. Pinned in the middle of the wall is a violet brief with five bulleted lines. Beside it are two sample pages: a neat one with a tick next to it and a messy one crossed out. On the desk lies the finished page, laid out exactly like the neat sample."
-  caption: "The brief sets out the steps, and the two samples show what good looks like. The finished page matches the one with the tick."
+  alt: "At the hairdresser's, a woman with long hair sits in the chair and holds up her phone, which shows a photo of a short bob on a violet screen. Her violet speech bubble reads: Chin length. Straight fringe. Like this. The hairdresser listens, scissors in hand."
+  caption: "The hairdresser knows how to cut hair. Only she knows what a good cut looks like to her, so she says it and shows it."
 draft: false
 ---
 
