@@ -1,6 +1,6 @@
 ---
 term: "Harness engineering"
-summary: "Building everything around an AI model that turns it into a working agent: its loop, tools, memory, guardrails and checks. The model is the wind; the harness is the windmill."
+summary: "Building everything around an AI model that turns it into a working agent: its loop, tools, memory, guardrails and checks. The model is the horse; the harness is what puts it to work."
 aka: ["agent harness", "AI harness", "harness engineer"]
 noLink: []
 group: agents
