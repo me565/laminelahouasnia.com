@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/triangulation.png
-  alt: "A detective in a wide-brimmed hat, seen from behind, looks at a wall of evidence. Three cards show a saloon car, the same car at night under a street lamp, and a van that has been crossed out. Threads run from the first two cards to one large card holding a violet saloon car."
-  caption: "Two accounts turn out to be the same car. The third never saw it."
+  alt: "The same man is measured three times against a height chart. Barefoot he comes out at 175 cm, in violet platform boots at 188 cm, and barefoot in a tall violet top hat at 196 cm."
+  caption: "Three measurements of the same man. Once you spot the boots and the hat, you know which one to trust."
 draft: false
 ---
 

@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/slot-machine-effect.png
-  alt: "A desk calculator with a violet slot-machine lever fixed to its side, pulled halfway down."
-  caption: "A tool you need to give the same answer every time, run like a gamble."
+  alt: "A desk calculator with a violet slot-machine lever fixed to its side. The display reads 2 + 2 =, and three paper slips underneath give three different answers: 4, 5 and 3."
+  caption: "Same question, three pulls of the lever, three different answers."
 ---
 
 Gen AI is probabilistic. Ask it the same question twice and you won't get the same answer, because every time it predicts the next word it's effectively rolling dice, within limits set by settings like [temperature and top-p](/glossary/temperature-and-top-p/). That's fine until you need a fixed answer. I call it the Slot Machine Effect: you want a deterministic outcome, but you're pulling the lever on a probabilistic process.

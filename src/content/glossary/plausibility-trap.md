@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/plausibility-trap.png
-  alt: "A presentation easel shows a confident rising bar chart. It stands on a mound of sand, and under one leg the sand is sliding away in violet grains, so the easel has started to lean."
-  caption: "The chart looks great. The ground under it is already giving way."
+  alt: "A visitor with a suitcase gazes up at the grand front of a house with tall columns. From the side you can see it's only a thin flat panel, held up from behind by three violet wooden props."
+  caption: "It looks like a grand house from the front. Walk round the side before you move in."
 ---
 
 AI is incredibly good at sounding credible. The Plausibility Trap is what happens when that polish does the convincing. An answer has a professional, well-researched veneer on top, so it feels safe to act on, but underneath it's a house built on sand. Nothing solid is backing up the claims. The AI may have hallucinated, pulled the wrong data, mixed up definitions or stitched together sources that don't agree, and none of that shows on the surface.
