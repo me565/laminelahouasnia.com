@@ -299,6 +299,12 @@
     "seconds": 355,
     "model": "fish-audio/s2.1-pro"
   },
+  "writing/speed-is-the-moat": {
+    "file": "writing-speed-is-the-moat",
+    "hash": "f6ede2c89a08",
+    "seconds": 281,
+    "model": "fish-audio/s2.1-pro"
+  },
   "writing/the-plausibility-trap": {
     "file": "writing-the-plausibility-trap",
     "hash": "e6fa3f048654",
