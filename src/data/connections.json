@@ -11,7 +11,8 @@
     "writing/the-plausibility-trap": "A dangerously wrong answer",
     "writing/the-symmetry-tax": "AI's rule of three",
     "writing/three-ai-predictions-2026": "3 AI Predictions for 2026",
-    "writing/ai-is-a-mindset": "Noticing what AI can do"
+    "writing/ai-is-a-mindset": "Noticing what AI can do",
+    "writing/speed-is-the-moat": "Staying ahead of the copies"
   },
   "areas": {
     "writing/crisis-of-consistency": "where-it-goes-wrong",
@@ -24,7 +25,8 @@
     "writing/the-plausibility-trap": "where-it-goes-wrong",
     "writing/the-symmetry-tax": "where-it-goes-wrong",
     "writing/three-ai-predictions-2026": "ai-at-work",
-    "writing/ai-is-a-mindset": "ai-at-work"
+    "writing/ai-is-a-mindset": "ai-at-work",
+    "writing/speed-is-the-moat": "ai-at-work"
   },
   "reviewed": {
     "glossary/context-window": "daa68ca5f86e",
@@ -79,7 +81,8 @@
     "writing/ai-is-a-mindset": "ddaf35304b2e",
     "glossary/ai-brain-fry": "404000bb47a9",
     "glossary/entity-resolution": "231711c47d1b",
-    "glossary/triangulation": "41be1bd9c06f"
+    "glossary/triangulation": "41be1bd9c06f",
+    "writing/speed-is-the-moat": "b6009c1e9094"
   },
   "links": [
     {
@@ -1331,6 +1334,21 @@
       "a": "glossary/triangulation",
       "b": "future/deep-research",
       "why": "Gathers sources fast, but still has to weigh them"
+    },
+    {
+      "a": "writing/speed-is-the-moat",
+      "b": "glossary/loop-engineering",
+      "why": "The outer loop is the engine"
+    },
+    {
+      "a": "writing/speed-is-the-moat",
+      "b": "glossary/data-as-a-moat",
+      "why": "Data only protects you while it keeps coming"
+    },
+    {
+      "a": "writing/speed-is-the-moat",
+      "b": "future/ai-native",
+      "why": "Redesigning the work around AI, not swapping it in"
     }
   ],
   "future": [
