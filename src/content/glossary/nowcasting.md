@@ -9,8 +9,8 @@ related: []
 visual:
   kind: image
   src: ../../assets/glossary/nowcasting.png
-  alt: "A supermarket roof and its car park seen from straight above, three rows of bays mostly filled with paper cars. A violet viewfinder frame picks out two of them, as if a satellite were counting."
-  caption: "The car park fills up long before the sales figures arrive."
+  alt: "Two halves side by side. On the left, headed Now: a good guess, an ice cream seller looks out at a long queue in the sunshine and thinks: Busy! About 300 today. On the right, headed Later: the exact count, it is night, the kiosk is empty, and the seller sits with stacks of coins beside a sheet that reads 312 sold."
+  caption: "The queue tells her roughly how the day is going, hours before the till does."
 draft: false
 ---
 

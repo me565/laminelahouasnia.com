@@ -6,7 +6,7 @@ rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/forget-ai-fluency-market-research-needs-insight-lamine-lahouasnia-cpkxc/"
 image:
   src: ../../assets/writing/insight-engineers.png
-  alt: "A woman at a workbench fits a violet gear into a small machine she is building herself. On the shelf behind her sits a row of identical boxed tools, unopened."
+  alt: "One woman split down the middle. Her left half, headed Insight, wears a blazer and glasses and holds a clipboard with a bar chart. Her right half, headed Engineer, wears a hard hat and violet overalls and holds a spanner."
 ---
 
 Nobody in market research is still debating whether to use AI. That question is settled.
