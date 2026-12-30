@@ -6,7 +6,7 @@ rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/humans-terrible-fact-checkers-so-why-our-go-to-ai-lamine-lahouasnia-rp6fc/"
 image:
   src: ../../assets/writing/humans-are-terrible-fact-checkers.png
-  alt: "A tired man on a stool peers through a magnifying glass at a long paper scroll of grey lines. Behind him, on the part he has already checked, one violet line has slipped past unnoticed."
+  alt: "A yawning man props his head on one hand, three coffee mugs beside him, as he checks a list of AI answers on a screen. Every line has a tick, including the violet one that says there are 25 hours in a day."
 ---
 
 Last week, after the widely reported Deloitte AI incident, I asked my network what they saw as the single most important guardrail for our industry.

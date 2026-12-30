@@ -6,7 +6,7 @@ rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/symmetry-tax-how-ais-rule-three-costing-you-real-lamine-lahouasnia-rarzc/"
 image:
   src: ../../assets/writing/the-symmetry-tax.png
-  alt: "A tray with three square compartments, each holding an identical white cube, sits on a table. Beside it, an irregular violet shape that fits none of the compartments tips over the table's edge."
+  alt: "Five customers each say something different about a product, and one says, in a violet bubble, “It made me ill”. Beside them, the AI’s report lists its top 3 findings: price, taste and design."
 ---
 
 I love the Rule of Three.

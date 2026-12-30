@@ -6,7 +6,7 @@ rewritten: "2026-12-03"
 originalUrl: "https://www.linkedin.com/pulse/why-artificial-market-intelligence-neither-nor-lamine-lahouasnia-yax1c/"
 image:
   src: ../../assets/writing/neither-artificial-nor-intelligent.png
-  alt: "A man stands at the wheel of a small boat on a calm sea, steering by a violet hand-drawn map laid out on the console in front of him."
+  alt: "Two halves. Not artificial: a grandmother, a man and a girl hand over pages they wrote, which fly into a violet laptop. Not intelligent: the same laptop finishes “Once upon a…” by picking the likeliest word, time, at 97%."
 ---
 
 History is full of incumbents who thought their expertise was a moat and didn't change until it was too late. Encyclopædia Britannica had centuries of verified, specialist knowledge, and it was still overtaken by something more accessible and digital.
