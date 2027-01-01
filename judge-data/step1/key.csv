@@ -1,0 +1,158 @@
+id,code,set,fold,chunk,pos,concept,verdict,borderline,fail_kinds,cold,era,source
+T002,p055,tuning,B,B2,18,Skills,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T006,p146,tuning,B,B1,19,Skills,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T007,p073,locked,,,,MCP,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T009,p131,locked,,,,The Slot Machine Effect,Fail,yes,analogy,yes,old,100-picture test set (29-30 Dec)
+T014,p061,tuning,A,A2,13,The Plausibility Trap,Fail,yes,"analogy,staging",yes,old,100-picture test set (29-30 Dec)
+T017,p018,tuning,B,B2,9,Skills,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T019,p134,tuning,B,B1,14,Prompt engineering,Fail,yes,analogy,yes,old,100-picture test set (29-30 Dec)
+T021,p107,tuning,B,B3,7,Prompt engineering,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T030,p008,locked,,,,Article: The Symmetry Tax,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T032,p043,locked,,,,MCP,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T033,p082,tuning,B,B3,1,Quote: I looked in your cup,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T038,p036,locked,,,,Article: Neither Artificial nor Intelligent,Fail,,"staging,analogy",yes,old,100-picture test set (29-30 Dec)
+T041,p039,locked,,,,MCP,Fail,,"analogy,style",yes,old,100-picture test set (29-30 Dec)
+T042,p080,tuning,B,B3,3,Triangulation,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T050,p095,tuning,A,A2,1,Text-to-SQL,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T054,p105,tuning,A,A1,19,Article: Speed is the moat,Fail,yes,"style,drawing",yes,old,100-picture test set (29-30 Dec)
+T056,p011,tuning,A,A3,14,The Plausibility Trap,Fail,,staging,yes,old,100-picture test set (29-30 Dec)
+T057,p074,tuning,A,A3,2,Article: Humans Are Terrible Fact-Checkers,Fail,,"analogy,staging",yes,old,100-picture test set (29-30 Dec)
+T058,p044,tuning,B,B3,12,LLM as a judge,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T062,p071,tuning,A,A1,11,AI-moderated interviews,Fail,,composition,yes,old,100-picture test set (29-30 Dec)
+T063,p113,locked,,,,Entity resolution,Fail,,"analogy,drawing",yes,old,100-picture test set (29-30 Dec)
+T064,p133,tuning,B,B1,15,Insight Engineers,Fail,,"drawing,staging",yes,old,100-picture test set (29-30 Dec)
+T066,p049,tuning,A,A2,15,Text-to-SQL,Fail,,"analogy,drawing",yes,old,100-picture test set (29-30 Dec)
+T068,p016,tuning,B,B2,17,LLM as a judge,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T069,p062,tuning,A,A2,7,Loop engineering,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T071,p022,tuning,B,B1,9,Article: Insight Engineers,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T072,p076,tuning,B,B2,12,Quote: I looked in your cup,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T077,p004,locked,,,,Nowcasting,Fail,yes,trigger,yes,old,100-picture test set (29-30 Dec)
+T078,p085,tuning,A,A1,5,Article: Humans Are Terrible Fact-Checkers,Fail,yes,staging,yes,old,100-picture test set (29-30 Dec)
+T082,p157,tuning,A,A1,13,Bot respondents,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T084,p058,tuning,A,A3,17,AI slop,Fail,yes,trigger,yes,old,100-picture test set (29-30 Dec)
+T088,p097,locked,,,,Data poisoning,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T089,p149,tuning,B,B1,13,Harness engineering,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T091,p009,locked,,,,Plugins,Fail,,"staging,analogy",yes,old,100-picture test set (29-30 Dec)
+T092,p104,tuning,B,B2,10,Harness engineering,Fail,,"analogy,style",yes,old,100-picture test set (29-30 Dec)
+T097,p127,tuning,A,A1,1,Sycophancy,Fail,,analogy,yes,old,100-picture test set (29-30 Dec)
+T098,p121,tuning,B,B1,1,Action layer,Fail,yes,drawing,yes,old,100-picture test set (29-30 Dec)
+T099,p054,tuning,A,A3,6,Text-to-SQL,Fail,,"analogy,drawing",yes,old,100-picture test set (29-30 Dec)
+T100,p087,locked,,,,Article: Neither Artificial nor Intelligent,Fail,,drawing,yes,old,100-picture test set (29-30 Dec)
+T010,p041,tuning,B,B2,15,RLHF,Fail,,drawing,no,old,100-picture test set (29-30 Dec)
+T012,p006,tuning,A,A2,19,Human in the loop,Fail,,drawing,no,old,100-picture test set (29-30 Dec)
+T022,p115,tuning,A,A3,13,Loop engineering,Fail,,analogy,no,old,100-picture test set (29-30 Dec)
+T048,p046,tuning,A,A2,14,Loop engineering,Fail,,analogy,no,old,100-picture test set (29-30 Dec)
+T070,p035,locked,,,,MCP,Fail,,analogy,no,old,100-picture test set (29-30 Dec)
+T087,p128,tuning,A,A1,9,Text-to-SQL,Fail,,analogy,no,old,100-picture test set (29-30 Dec)
+T090,p072,locked,,,,Context window,Fail,,style,no,old,100-picture test set (29-30 Dec)
+T093,p050,tuning,A,A3,10,Hallucination,Fail,,"analogy,drawing",no,old,100-picture test set (29-30 Dec)
+T096,p030,locked,,,,Data poisoning,Fail,,analogy,no,old,100-picture test set (29-30 Dec)
+T003,p001,tuning,A,A3,18,"Quote: Go fast alone, go far together",Pass,,,yes,old,100-picture test set (29-30 Dec)
+T023,p048,locked,,,,Agentic AI,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T036,p114,locked,,,,Quote: Anger as a hot coal,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T044,p101,locked,,,,Entity resolution,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T045,p111,locked,,,,Synthetic respondents,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T047,p155,tuning,A,A1,2,Hallucination,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T053,p051,tuning,B,B2,4,Data as a moat,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T059,p038,tuning,A,A2,8,Model collapse,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T067,p057,tuning,B,B1,10,Quote: The train of life,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T074,p078,locked,,,,Prompt injection,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T079,p005,tuning,A,A1,3,Authorised intruders,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T081,p025,locked,,,,Synthetic respondents,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T094,p151,tuning,A,A3,1,Loop engineering,Pass,,,yes,old,100-picture test set (29-30 Dec)
+T004,p136,locked,,,,The Symmetry Tax,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T005,p068,tuning,A,A3,12,RAG,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T008,p130,tuning,A,A1,16,Article: I Asked AI a Market Research Question,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T013,p031,tuning,A,A1,14,Evals,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T020,p017,locked,,,,Search smuggling,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T024,p145,tuning,B,B2,14,Action layer,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T031,p150,tuning,A,A3,7,Human in the loop,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T034,p003,tuning,B,B2,16,Embeddings,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T035,p007,tuning,B,B2,1,Velocity sickness,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T037,p147,tuning,B,B3,17,Insight Engineers,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T039,p026,locked,,,,Context window,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T049,p012,tuning,B,B3,8,Context engineering,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T052,p135,tuning,B,B2,6,Guardrails,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T055,p100,tuning,A,A2,17,Article: Speed is the moat,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T060,p047,tuning,B,B3,9,Secret cyborgs,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T065,p081,locked,,,,Progressive disclosure,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T073,p033,locked,,,,Quote: Zhuangzi's empty boat,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T080,p070,tuning,A,A3,9,Memory,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+T085,p124,tuning,A,A1,12,Bot respondents,Pass,yes,,yes,old,100-picture test set (29-30 Dec)
+X01,p027,tuning,B,B2,19,Harness engineering,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X04,p092,tuning,A,A3,15,Article: Humans Are Terrible Fact-Checkers,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X05,p028,tuning,B,B3,18,Article: Insight Engineers,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X09,p088,locked,,,,Article: The Symmetry Tax,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X20,p109,tuning,B,B2,13,Quote: I looked in your cup,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X30,p010,tuning,B,B2,2,Prompt engineering,Pass,,,no,redraw,"batches 2-4 (30 Dec), exam copy"
+X31,p069,tuning,A,A1,6,Text-to-SQL,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X32,p141,tuning,A,A3,16,AI-moderated interviews,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X35,p102,tuning,B,B1,18,Action layer,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X39,p065,locked,,,,MCP,Pass,,,no,redraw,"batches 2-4 (30 Dec), exam copy"
+X45,p108,locked,,,,Article: Neither Artificial nor Intelligent,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X46,p143,tuning,B,B1,12,Skills,Pass,,,no,redraw,"batches 2-4 (30 Dec), exam copy"
+X47,p112,locked,,,,Nowcasting,Pass,,,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X25,p034,tuning,B,B1,2,Skills,Fail,,analogy,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X40,p132,locked,,,,MCP,Fail,,analogy,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X41,p063,tuning,B,B1,11,Prompt engineering,Fail,,staging,yes,redraw,"batches 2-4 (30 Dec), exam copy"
+X49,p075,tuning,A,A3,3,AI slop,Fail,,"trigger,analogy",yes,redraw,"batches 2-4 (30 Dec), exam copy"
+N-slot,p021,locked,,,,The Slot Machine Effect,Pass,,,yes,redraw,30 Dec new pictures
+N-syco,p139,tuning,A,A3,11,Sycophancy,Pass,,,yes,redraw,30 Dec new pictures
+N-plaus,p090,tuning,A,A3,4,The Plausibility Trap,Pass,,,yes,redraw,30 Dec new pictures
+N-judge1,p037,tuning,B,B2,7,LLM as a judge,Pass,,,yes,redraw,30 Dec new pictures
+N-tri1,p152,tuning,B,B1,8,Triangulation,Fail,,analogy,yes,redraw,30 Dec new pictures
+N-tri2,p066,tuning,B,B3,4,Triangulation,Pass,,,no,redraw,30 Dec new pictures
+N-judge2,p093,tuning,B,B3,16,LLM as a judge,Pass,,,no,redraw,30 Dec new pictures
+N-slop2,p020,tuning,A,A2,16,AI slop,Pass,yes,,no,redraw,30 Dec new pictures
+N-plug,p106,locked,,,,Plugins,Pass,yes,,yes,redraw,30 Dec new pictures
+L86,p042,tuning,B,B3,5,Overclaiming,Pass,,,yes,new,loop rows 86-90 (30 Dec)
+L87,p077,locked,,,,Model drift,Fail,,staging,yes,new,loop rows 86-90 (30 Dec)
+L87v2,p094,locked,,,,Model drift,Pass,,,no,new,loop rows 86-90 (30 Dec)
+L88,p140,tuning,B,B1,5,Human on the loop,Pass,,,yes,new,loop rows 86-90 (30 Dec)
+L89,p013,tuning,A,A2,4,Grounding,Pass,,,yes,new,loop rows 86-90 (30 Dec)
+L90,p056,locked,,,,AI washing,Pass,,,yes,new,loop rows 86-90 (30 Dec)
+L91,p098,tuning,B,B3,11,Reward hacking,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L92,p019,locked,,,,Few-shot prompting,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L93,p023,tuning,B,B2,5,Agent sprawl,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L94,p059,tuning,A,A2,10,Jailbreak,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L95,p103,locked,,,,Synthetic data,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L96,p120,tuning,B,B2,8,Tool use (v1),Fail,,"analogy,staging",yes,new,loop rows 91-105 (31 Dec)
+L97,p084,tuning,A,A1,8,Chain of thought,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L98,p122,tuning,A,A2,2,Benchmark contamination (v1),Fail,,"analogy,staging,style",yes,new,loop rows 91-105 (31 Dec)
+L99,p086,tuning,A,A1,4,Small language models,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L100,p118,tuning,A,A1,15,Knowledge cutoff,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L096v2,p148,tuning,B,B3,13,Tool use (v2),Pass,,,no,new,loop rows 91-105 (31 Dec)
+L098v2,p089,tuning,A,A3,5,Benchmark contamination (v2),Pass,,,no,new,loop rows 91-105 (31 Dec)
+L101,p110,tuning,A,A3,8,Multimodal AI,Fail,,"repetition,drawing",yes,new,loop rows 91-105 (31 Dec)
+L102,p144,tuning,A,A1,17,Citations,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L103,p096,tuning,B,B1,6,Multi-agent AI,Pass,,,yes,new,loop rows 91-105 (31 Dec)
+L104,p024,tuning,B,B2,11,System prompt,Pass,yes,,yes,new,loop rows 91-105 (31 Dec)
+L105,p053,locked,,,,"Garbage in, garbage out",Pass,yes,,yes,new,loop rows 91-105 (31 Dec)
+D01,p083,tuning,A,A1,18,Red teaming,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D02,p154,tuning,A,A2,12,Watermarking,Fail,,unknown,yes,new,"decisive test, half drawn weak (31 Dec)"
+D03,p014,locked,,,,Personalisation,Fail,yes,unknown,yes,new,"decisive test, half drawn weak (31 Dec)"
+D04,p142,tuning,B,B2,3,Latency,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D05,p129,tuning,B,B3,15,Data labelling,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D06,p099,tuning,B,B1,17,On-device AI,Fail,,unknown,yes,new,"decisive test, half drawn weak (31 Dec)"
+D07,p052,tuning,A,A2,18,Model routing,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D08,p117,locked,,,,Distillation,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D09,p015,tuning,B,B1,4,Open weights,Pass,,,yes,new,"decisive test, half drawn weak (31 Dec)"
+D10,p137,tuning,A,A2,9,Overfitting,Fail,,unknown,yes,new,"decisive test, half drawn weak (31 Dec)"
+F01,p079,tuning,B,B3,6,Human handoff,Pass,,,yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F02,p032,tuning,A,A2,11,Prompt chaining,Fail,,drawing,yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F03,p040,tuning,B,B1,7,Redacting personal data,Pass,,,yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F04,p045,locked,,,,Model card,Fail,,"analogy,drawing",yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F05,p156,tuning,B,B3,14,Rate limits,Fail,,drawing,yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F06,p119,tuning,B,B3,10,Training vs inference,Fail,,"drawing,analogy",yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F07,p116,tuning,B,B1,16,Inference cost,Fail,,"drawing,analogy",yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F08,p153,locked,,,,AI alignment,Fail,,"analogy,drawing",yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F09,p123,tuning,B,B3,2,Benchmarks,Fail,,"analogy,drawing",yes,new,"fresh test, unchecked first drawings (31 Dec)"
+F10,p126,locked,,,,Deepfakes,Pass,,,yes,new,"fresh test, unchecked first drawings (31 Dec)"
+E1,p067,tuning,B,B1,3,Tokenization,Pass,,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E2,p029,locked,,,,Prompt caching,Pass,,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E3,p091,tuning,A,A2,6,Data drift,Pass,yes,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E4,p060,tuning,A,A2,5,Zero-shot prompting,Pass,yes,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E5,p002,tuning,A,A1,10,Quantization,Pass,,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E6,p125,locked,,,,Self-consistency,Fail,,analogy,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E7,p064,tuning,A,A2,3,Vector database,Pass,,,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
+E9,p138,tuning,A,A1,7,Grounding,Fail,,trigger,yes,new,"autonomous run 2, shipped by gates (1 Jan)"
