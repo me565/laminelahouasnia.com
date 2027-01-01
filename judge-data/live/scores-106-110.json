@@ -1,0 +1,99 @@
+{
+ "date": "2027-01-01",
+ "batch": "batch-1798808966-AAMseTynKfBUqH3MlQW9",
+ "cost": 0.85,
+ "cut_off": 62,
+ "row106 Automation bias": {
+  "a sat-nav and pond": [
+   77,
+   77,
+   77
+  ],
+  "b sunny forecast in rain": [
+   66,
+   66,
+   66
+  ],
+  "c cook and timer": [
+   36,
+   35,
+   33
+  ],
+  "shown": "a"
+ },
+ "row107 Temperature": {
+  "c pizzas": [
+   35,
+   35,
+   35
+  ],
+  "d ice creams (redraw with faces)": [
+   62,
+   62,
+   62
+  ],
+  "e barber (redraw with faces)": [
+   56,
+   54,
+   54
+  ],
+  "shown": "d",
+  "held_back": "first ice-cream and barber drawings: faces blank"
+ },
+ "row108 Shadow AI": {
+  "a phone under desk": [
+   30,
+   30,
+   30
+  ],
+  "b photographing document": [
+   42,
+   42,
+   42
+  ],
+  "c what IT sees": [
+   20,
+   20,
+   20
+  ],
+  "shown": null,
+  "note": "none reached 62; three more to be drawn once"
+ },
+ "row109 Catastrophic forgetting": {
+  "a bookshelf": [
+   66,
+   66,
+   66
+  ],
+  "b juggler and unicycle": [
+   30,
+   30,
+   35
+  ],
+  "d suitcase": [
+   22,
+   17,
+   17
+  ],
+  "shown": "a",
+  "held_back": "teacher at blackboard: third arm"
+ },
+ "row110 Vibe coding": {
+  "a deckchair and house": [
+   62,
+   62,
+   62
+  ],
+  "b coding vs vibe coding": [
+   55,
+   55,
+   55
+  ],
+  "c restaurant kitchen": [
+   20,
+   17,
+   15
+  ],
+  "shown": "a"
+ }
+}
