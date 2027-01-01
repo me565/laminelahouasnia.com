@@ -1,0 +1,11 @@
+{"test":"Memory judge: does giving the model Lamine's past verdicts in his own words, plus the pictures shown just before, let it predict his pass/fail?",
+"written":"2026-12-31 before running",
+"pictures":"the same 25 as prereg3 (his verdicts known: 7 fails, 18 passes)",
+"caveat":"development test: Claude knows his verdicts on these 25, so this can only rule the approach out or earn it a fresh test; it cannot prove it",
+"memory":"about 40 of his past verdicts with his words, from the test set and batches 2-4 and log rows 86-90, none about these 25 concepts",
+"batch_view":"each picture is sent with up to 2 pictures shown to him just before it, in his viewing order",
+"model":"openai/gpt-6.2-sol, asked 3 times per picture, majority verdict",
+"pass_mark":"catch at least 6 of 7 fails AND wrongly fail at most 2 of 18 passes",
+"if_passed":"run it once on the next fresh batch, pass mark set first, before trusting it",
+"if_failed":"stop building judges for now; autonomy comes from raising first-time passes to 9 of 10 and spot-checking"}
+{"amendment_before_running":"to keep the request small, each run sends all 27 pictures in one request, in his viewing order (so the model sees the whole batch, not just the 2 before each). 3 runs, majority per picture. The two redrawn pictures shown to him in between (tool use v2, benchmark contamination v2) are included as context only and not scored."}

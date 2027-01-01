@@ -1,0 +1,6 @@
+{"amendment":"Written 2027-01-01 01:37 SGT after E1-E6 were marked (5 pass incl. 2 borderline, 1 fail), at Lamine's request to grow the sample rather than stop.",
+"what":"Replace the 3 dropped ideas (Automation bias, Emergent abilities, Shadow AI) with 3 new ideas so that 10 ship, restoring the original bar.",
+"new_ideas":["Temperature","Knowledge distillation","Grounding"],
+"loop":"same as prereg7. Gate A prompt was not saved in a file; it is rewritten from his metaphor rules and stored as gateA_prompt.txt before use.",
+"pass_mark":"at least 9 of 10 shipped pass. With E6 already failed, E7 and all new shipped pictures must pass. If a new idea is dropped, it is not replaced again; then the 90%-of-shipped rule applies.",
+"honesty_notes":["Result as first registered: FAILED (needed 7/7, got a fail on E6). Reported alongside whatever this extension shows.","Drop rate is reported separately: ideas dropped / ideas tried.","Borderline passes count as passes, as in review 7."]}

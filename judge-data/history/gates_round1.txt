@@ -1,0 +1,3 @@
+Round 1 gates (B2 + S) on f1-f9: only F4 passed B2; S rejected F2 F4 F5 F6 F7 F8. Combined: 0 of 9 pass.
+B2: F1 pose differs between halves; F2 dress form floats; F3 rack sliced; F5 bubble border crosses 'house!' (my lettering); F6 fan cards don't share pivot; F7 model differs between halves; F8 output paper turns purple; F9 feet cut off.
+S: F2 notebook faces viewer; F4 sat-nav faces viewer; F5 canvas faces viewer, child paints from the side; F6 pivot; F7 booklet upside down to builder; F8 source sheet held up for viewer, not face down on glass.

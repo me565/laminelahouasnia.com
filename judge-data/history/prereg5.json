@@ -1,0 +1,7 @@
+{"test":"Fresh confirmation of the memory judge","written":"2026-12-31 03:15 SGT, before drawing",
+"pictures":"10 brand-new ideas drawn tonight, first drawing of each shown as is (no Claude self-check, no held-back drawings), so the batch has a natural share of misses",
+"judge":"memory judge: about 40 older verdicts plus all verdicts and words from 31 Dec (rows 91-105 and the 10 test pictures), the whole new batch in one request, plus a text list of recent scenes; gpt-6.2-sol, 3 runs, majority; run and saved BEFORE Lamine marks",
+"pass_mark":"agrees with Lamine on at least 9 of 10, AND wrongly fails at most 1 of his passes, AND misses at most 1 of his fails",
+"limited_if":"fewer than 2 fails: report agreement but say the fail-catching is untested",
+"if_passed":"start the semi-automated loop: judge marks everything; Lamine sees every judge fail plus a random 1 in 5 of judge passes; any miss he finds goes into the judge's memory",
+"if_failed":"Lamine keeps marking; judge runs alongside as a second opinion until it earns trust"}

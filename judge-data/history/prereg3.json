@@ -1,0 +1,8 @@
+{"test":"Can the model plus Lamine's rule stand in for his pass/fail?","written":"2026-12-31 02:35 SGT, before any new picture is drawn or marked",
+"pictures":"25 first versions: log rows 91-105 (15, verdicts known: fails 96, 98, 101) + 10 new ideas drawn tonight (rows 106-115), about half deliberately weaker, marked cold by Lamine (pass/fail only)",
+"model":"openai/gpt-6.2-sol, the same 8-check prompt as 31 Dec step 2, one run, no retries",
+"rule":"model-predicted FAIL if it ticks objects or violet, or ticks both stranger and cause. sets_apart and the rest ignored",
+"pass_mark":"catch at least 75% of Lamine's fails (rounded up) AND wrongly fail at most 2 of his passes",
+"inconclusive_if":"fewer than 8 fails among the 25",
+"if_passed":"recommend a semi-automated loop: it draws and checks itself; Lamine sees everything it flags plus a random 1 in 5 of the rest",
+"if_failed":"Lamine keeps marking every picture"}

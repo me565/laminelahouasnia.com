@@ -1,0 +1,10 @@
+1|Pass||Drawing
+2|Pass||
+3|Pass||Cause
+4|Pass||Drawing,Sets apart
+5|Pass||Drawing
+6|Fail|Familiar,Real life|Sets apart,Drawing
+7|Pass||
+8|Fail|Stranger,Real life,Objects|Violet,Drawing
+9|Pass|Real life|Drawing|NOTE: motorbike not bicycle; postal worker not civilians
+10|Pass||Drawing

@@ -1,0 +1,7 @@
+{"test":"End-to-end autonomous loop: what it ships, does Lamine pass?","written":"2027-01-01 01:25 SGT, before any metaphor or drawing",
+"ideas":["Tokenization","Prompt caching","Data drift","Zero-shot prompting","Quantization","Self-consistency","Vector database","Automation bias","Shadow AI","Emergent abilities"],
+"loop":"1) Claude proposes 3 everyday scenes per idea; 2) gate A (gpt-6.2-sol, prompt as in prereg6) rejects weak ones and picks the best passing scene, avoiding repeated settings across the batch and recent batches; none passing = idea dropped; 3) up to 3 drawings per idea with the explainer-images rules; 4) each drawing must pass Claude's own zoomed check AND gate B2 (drawing faults only); 5) first drawing passing both is shipped; none = idea dropped. No human input until marking.",
+"marking":"Lamine marks only shipped pictures, cold, pass or fail, in shipped order",
+"pass_mark":"at least 9 of 10 shipped pictures pass (if fewer than 10 ship, at least 90% of those shipped, and at least 7 must ship to count)",
+"if_passed":"run a second batch the same way; two passes in a row = autonomous with 1-in-5 spot checks and a tripwire",
+"if_failed":"his reasons go into the gates and rules; Lamine keeps marking"}

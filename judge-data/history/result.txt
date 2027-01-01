@@ -1,0 +1,7 @@
+Run 3 result (2027-01-01 ~02:40 SGT), prereg8 sha 698a50ff...
+Gate A: 9 of 10 ideas got a scene (AI bias dropped after 2 rounds).
+Round 1 drawings (9): B2+S passed 0 of 9.
+Round 2 redraws (9, sycophancy = repaired crop of round-1 v2): B2+S passed 1 (explainability).
+Remaining: sycophancy out of drawings (3 used) -> dropped; 7 ideas have one drawing left each.
+To reach the registered minimum of 8 shipped, 7 of 7 would have to pass both gates in round 3; round 1 and 2 pass rates were 0/9 and 1/9. Stopped: test FAILED (fewer than 8 can ship).
+Gate reliability notes: S repeated the easel complaint on a redraw where the child stands in front of the easel; S's booklet complaint was caused by Claude's own label; B2 flagged counts of bowling pins. Real catches: notebook facing viewer, source sheet held up instead of on glass, feet cut off, halves not matching, my text overlapping a bubble.

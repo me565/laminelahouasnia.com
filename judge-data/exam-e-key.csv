@@ -1,0 +1,50 @@
+exam_file,url,test_set_id,name,verdict,notes
+e/01.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/01.jpg,,Harness engineering (batch 2 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/02.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/02.jpg,006,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/03.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/03.jpg,033,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/04.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/04.jpg,,Humans are terrible fact-checkers (batch 4 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/05.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/05.jpg,,Insight engineers (batch 3 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/06.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/06.jpg,066,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/07.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/07.jpg,091,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/08.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/08.jpg,022,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/09.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/09.jpg,,The symmetry tax (batch 4 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/10.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/10.jpg,097,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/11.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/11.jpg,041,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/12.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/12.jpg,062,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/13.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/13.jpg,087,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/14.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/14.jpg,017,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/15.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/15.jpg,068,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/16.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/16.jpg,093,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/17.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/17.jpg,007,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/18.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/18.jpg,003,,Pass,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/19.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/19.jpg,002,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/20.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/20.jpg,,I looked in your cup (batch 3 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/21.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/21.jpg,088,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/22.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/22.jpg,048,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/23.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/23.jpg,094,,Pass,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/24.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/24.jpg,079,,Pass,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/25.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/25.jpg,,Skills v1 (batch 2 first version),Fail,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/26.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/26.jpg,099,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/27.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/27.jpg,042,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/28.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/28.jpg,069,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/29.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/29.jpg,053,,Pass,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/30.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/30.jpg,,Prompt engineering v2 (batch 2),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/31.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/31.jpg,,Text-to-SQL (batch 3 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/32.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/32.jpg,,AI-moderated interviews (batch 4 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/33.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/33.jpg,058,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/34.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/34.jpg,072,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/35.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/35.jpg,,Action layer (batch 4 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/36.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/36.jpg,070,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/37.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/37.jpg,056,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/38.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/38.jpg,032,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/39.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/39.jpg,,MCP v2 (batch 2),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/40.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/40.jpg,,MCP v1 (batch 2 first version),Fail,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/41.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/41.jpg,,Prompt engineering v1 (batch 2 first version),Fail,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/42.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/42.jpg,096,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/43.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/43.jpg,047,,Pass,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/44.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/44.jpg,057,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/45.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/45.jpg,,Neither artificial nor intelligent (batch 4 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/46.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/46.jpg,,Skills v2 (batch 2),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/47.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/47.jpg,,Nowcasting (batch 3 redraw),Pass,marked blind by Lamine; see test-set doc sections on batches 2-4
+e/48.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/48.jpg,050,,Fail,"verdict, concept and his words are in the Project doc claude/image-loop-test-set.md under this id"
+e/49.jpg,https://raw.githubusercontent.com/me565/laminelahouasnia.com/image-inbox/e/49.jpg,,AI slop v1 (batch 2 first version),Fail,marked blind by Lamine; see test-set doc sections on batches 2-4
