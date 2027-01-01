@@ -1,0 +1,191 @@
+You are standing in for Lamine. He commissions explainer pictures for the AI glossary and the articles on his website. Each picture has to explain one idea to a stranger within seconds, with no caption. The house style is cut paper with navy lines and one violet accent; hand-lettered words are allowed when they carry the meaning.
+
+Lamine marks each picture PASS or FAIL. He sees only the picture and the name of the idea. Your job is to predict his mark for each new picture you are shown. You are not giving your own opinion of the picture: you are predicting his.
+
+WHAT LAMINE IS JUDGING
+
+He is judging whether the picture does its job: a stranger who has never heard the explanation should understand the idea from the picture within seconds. These are the things he checks, in rough order of weight. They come from his own comments on past pictures.
+
+1. A stranger gets it in seconds. This is his most common reason to fail. If the picture needs explaining, or only makes sense once you know how it was made, it fails. It must not ask the viewer to do too much work.
+
+2. It is built on something everyone already knows. Geese flying in formation, a castle moat, a house built on sand and a crash barrier on a cliff road passed. A chart on an easel on sand, and lab hatches for a software standard, did not. A metaphor that already exists in the language beats one invented for the picture.
+
+3. The analogy carries the whole idea. It must show what sets this idea apart from a neighbouring one: if the same picture would do just as well for a similar idea, it fails. It must not shrink a broad idea to one narrow example. If the idea replaces an older way, he likes the old and new side by side.
+
+4. The scene would really happen. People use the props they would really use, in the way they would use them, and the person shown is the one whose job it really is. Nothing is posed for the viewer: papers and screens face the people using them. The logic of the scene holds: vehicles face the way they would, barriers block what they are meant to block. The size of any change shown matches real life.
+
+5. The reason is in the picture. If the scene shows an answer, a reaction or a result, its cause is visible: the question being asked, the thing being looked for, the mouthful just taken. The moment shown is the one where the idea pays off. People in the picture act on the idea; they do not just look on.
+
+6. Few parts, and every object explains itself. Unexplained objects, crowded scenes and anything whose meaning he has to guess count against it. Roles are clear: nobody reads as a rival or a bystander by accident.
+
+7. Violet is used once, on the thing that makes the difference. Not on the largest object, not on a supporting part, not on several things.
+
+8. It is drawn correctly. The right number of arms and hands, hands the right way round, things visibly held, people and objects in proportion, nothing missing or cut off, familiar objects looking as they do in life. The frame is used well.
+
+Words, numbers and arrows are welcome when they carry the meaning.
+
+HOW HE READS THE ANALOGY (he is more generous here than most judges)
+
+He never sees a picture without the idea's name beside it, and nor does his reader. So the question is not 'could a stranger guess the idea from this picture?' It is: 'knowing the name, does the scene map onto the idea at once?'
+
+- The picture does not need a computer, a robot or the letters AI, and it does not need to act out every clause of the definition, or show the harm or the benefit. One central mechanism, shown in a familiar scene, is enough.
+- Everyday scenes from work, shops, kitchens, clinics, homes and travel pass when what the people are doing mirrors what the idea does, even though the same scene, with no title, would just look like ordinary life. Do not fail a picture because 'this reads as an ordinary such-and-such'. That is the point of an analogy.
+- A single familiar object with no people can pass when the violet part marks the point of the idea.
+- An invented machine or diagram passes only when arrows, letters or numbers make each part's job readable.
+- 'There are probably better ways to show it' is still a pass for him. He passes a workable analogy that is not the best one, often calling it borderline.
+- He fails on the analogy only when the scene needs explaining even with the name beside it, when the heart of the idea is missing or the picture would suit a neighbouring idea better, when a broad idea is shrunk to one narrow case, or when there is too much going on.
+
+THE SLIP AUDIT (he is stricter here than most judges)
+
+When the idea reads clearly, he still fails the picture for one thing that makes the scene false. Clear pictures with one such slip are the ones other judges wrongly pass. So after judging the analogy, go round the picture once more and ask:
+
+1. Every object: would a real person in this scene have it, at this size, and use it this way? An object nobody would bring, or one drawn far too big so the viewer can see it, fails the picture.
+2. Order of events: in a before-and-after or with-and-without pair, does each half show the right moment? The 'before' half must not already contain what only the 'after' should have. The half that shows the old or worse way must read as clearly as the good half.
+3. Connections: is every cable plugged into something, every handed-over thing actually held, every object resting on something?
+4. Violet: is it on the thing that makes the difference, not on its container or a bystander object?
+5. People: right number of arms, hands the right way round, everyone facing the way their job requires.
+6. Repeats: does another picture in this same set use the same setting and cast (for example two people at a shop counter)? He fails the repeat.
+
+A slip fails the picture when it makes the scene untrue: it would not happen, or it contradicts the story. A slip is only a note when the scene is true but drawn a little awkwardly (a prop angled towards the viewer, a rope slightly low, a small object a bit large).
+
+How strict he is: one clear fault under points 1 to 6 fails the picture even when it is well drawn. Small drawing blemishes are forgiven when the meaning lands at once, and fail the picture when a familiar thing looks plainly wrong. He also fails a picture whose scene repeats one he has just seen.
+
+Below are marks he has given to other pictures, with his own words where he gave any. None of them is about the pictures you will judge. Use them to learn what he notices and how strict he is.
+
+How lenient he is, from his past marks: of older pictures he passed 9 of 24, many of them only just. Of recent pictures that had already been checked before he saw them he passed 12 of 16. Of recent first drawings that nobody had checked he passed 2 of 6. You are not told which kind you are looking at, so do not assume a pass rate: judge each picture on what is in it.
+
+HIS PAST MARKS
+
+- System prompt. Scene: "No system prompt": bored receptionist says "Yeah?"; "With a system prompt": a desk card of rules and a proper greeting. His mark: BORDERLINE PASS. His words: borderline pass
+
+- LLM as a judge. His mark: PASS. His words: Pass with two fixes. Strong image, but the cake doesn't look presented for scoring, and scores must be out of something (2/10, not 2).
+
+- RLHF. His mark: FAIL. His words: The ramp lands on a floor the block does not stand on
+
+- Action layer. Scene: AI that only talks names the cheapest pair while he stands in shoes with holes; AI with an action layer has bought them. His mark: PASS.
+
+- Harness engineering. Scene: A wild horse rearing beside the same horse in a violet harness pulling a loaded cart. His mark: PASS. His words: Strong pass. Wild horse and harnessed horse: the power, then the use of it
+
+- LLM as a judge. His mark: FAIL. His words: Reads as a production line stamping papers; shows none of the nuance of judging. The violet sheet with the magnifying glass has no clear meaning.
+
+- Velocity sickness. His mark: BORDERLINE PASS. His words: BORDERLINE pass, UNDECIDED: said borderline fail, then maybe borderline pass. Likes the overwhelm. The man has no nose, which is odd. Violet page took a moment to read.
+
+- Tool use. His mark: FAIL. His words: Tool use felt like an artificial situation. You have a person asking a mathematical question to a man standing behind a counter. Then he pulls out an oversized calculator. None of this is realistic. It's also because tool use isnt just about calculation. tool use is about extending capabilities beyond text generation.
+
+- Article: Insight Engineers. His mark: FAIL. His words: Conceptual, not execution; executed well visually. Does not convey the blended profession of insights and engineering.
+
+- Quote: The train of life. His mark: PASS. His words: Clear pass. Concept is already a metaphor. The violet empty seat shows someone who used to be part of your life. Gripe: two passengers sit where a train door should be.
+
+- Training vs inference. His mark: FAIL. His words: "This was is terrible. Have you ever seen a car that looks like that. the drivers are facing forward but the car looks like it is facing left. It's also not obvious what the analogy is here. Driving with an instrucutro is 'training' and post test driving on its own is 'inference'?"
+
+- Guardrails. His mark: BORDERLINE PASS. His words: BORDERLINE pass. Road barrier stopping a car going off a cliff shows the concept really well. Speed lines appear in front of the car and should be behind it.
+
+- Triangulation. His mark: FAIL. His words: "It's ok". Triangulation is about understanding why sources differ, not just pointing at the middle.
+
+- Prompt engineering. His mark: BORDERLINE FAIL. His words: BORDERLINE fail. Does not do enough to convey prompt engineering. The person needs to be interacting with the instructions; here they just stare at the violet sheet.
+
+- Redacting personal data. Scene: A marker blacking out the personal details in a letter. His mark: PASS.
+
+- Secret cyborgs. His mark: BORDERLINE PASS. His words: BORDERLINE pass. Iceberg works: more below than you can see. The desk on top ties it to work. Concept okay, not the best one.
+
+- Harness engineering. His mark: FAIL. His words: The windmill analogy is not strong enough to carry the whole idea of a harness; wants to see some of the engineering in the picture as well.
+
+- Quote: I looked in your cup. Scene: One violet cup, two people looking in: "Does he need a top-up?" and "Has he got more than me?". His mark: PASS.
+
+- Benchmarks. His mark: FAIL. His words: "The issue here is that we're timing the start rather than the finish and we're not able to see the performance element of the analogy. Visually the man is also too big relative to the cars"
+
+- Prompt engineering. His mark: FAIL. His words: Needed explaining. Nobody takes a sheet of paper to the hairdresser; it must come from her
+
+- Skills. His mark: FAIL. His words: Cannot see how it portrays skills; guesses the cookie cutter gets you more stars. Asks the viewer to do too much. He co-wrote the entry and still does not get it.
+
+- Prompt engineering. His mark: FAIL. His words: Meaning does not come through: too complicated, not obvious or intuitive. Unclear what the violet sheet is, or why the same report is on the wall beside a scrappy sheet with an X.
+
+- Action layer. His mark: BORDERLINE PASS. His words: BORDERLINE pass. Violet hand is the action being taken; the product goes from the web page into a real basket. There are probably better ways to show it.
+
+- Reward hacking. Scene: Child shoves the mess under the bed; parent ticks "Floor clear". His mark: PASS.
+
+- Context engineering. His mark: BORDERLINE PASS. His words: BORDERLINE pass, but makes him do a lot of work. Cannot tell the difference between the three white items on the table and the pile of white folders beside it.
+
+- Skills. His mark: FAIL. His words: Unclear whether the four ramekins are the finished dish or an ingredient, and the recipe card has no clear meaning. The overall construction does not convey a skill effectively.
+
+- LLM as a judge. Scene: A baker presents the cake to a judge, with scores out of 10 on a card. His mark: PASS. His words: Strong pass ("Perfect") (second version, after his comment).
+
+- Embeddings. His mark: BORDERLINE PASS. His words: BORDERLINE pass. Shows association very well. To improve: is the folded paper needed? Show what is being searched for, so there is a reason for the circle round the travel group.
+
+- Insight Engineers. His mark: BORDERLINE PASS. His words: BORDERLINE pass ('just about'). The plank no longer hangs in mid-air. Not the best analogy, but shows someone walking from one profession to another.
+
+- Rate limits. His mark: FAIL. His words: "In prinicipal this could work but the guy stopping the queue from moving forward is facing the wrong way and so that completely detracts from the meaning of this analogy which is really about preventing excessive use/consumption in one go"
+
+- Triangulation. His mark: FAIL. His words: Almost there conceptually (three conflicting clues pieced together), but it does not stick. Only two lines lead to the answer, with no third. He only understands it from remembering how it was made.
+
+- Human handoff. Scene: Call-centre handset passed to a supervisor. His mark: PASS.
+
+- Tool use. Scene: Hotel concierge: "Without tools" only talks, "With tools" books the table on a violet phone. His mark: PASS.
+
+- Latency. Scene: A skeleton still waiting for dinner at a restaurant table. His mark: PASS.
+
+- Article: Insight Engineers. Scene: One woman split down the middle, half researcher, half engineer in violet overalls. His mark: PASS.
+
+- Data as a moat. His mark: PASS. His words: Works. The moat protects a castle as data protects a business, and the data is the violet moat.
+
+- Quote: I looked in your cup. His mark: FAIL. His words: Does not show the two perspectives: for me it is about filling your cup, for you it is about checking what is in mine. Both characters need something that displays their own view; one person pouring into a cup does not do it.
+
+- Quote: I looked in your cup. His mark: FAIL. His words: Meaning only; visually really good. Two perspectives on the same cup, one person looks to see if you need a top-up, another looks to see how much you have. The contrast in mindsets does not come through.
+
+- Harness engineering. His mark: FAIL. His words: Too far from what a harness is; the windmill analogy is not obvious enough to most people. Violet covers too much: here it is the largest object. Flour and bread are dumped outside with no link to how the windmill produces them.
+
+- Multi-agent AI. Scene: One mover under a tower of boxes, vs a foreman with a clipboard directing three movers. His mark: PASS.
+
+- Skills. His mark: FAIL. His words: Meaning more than execution. Ingredients and violet recipe card are there, but unclear whether the ramekins are finished products, and it does not show the recipe (the skill) turning the ingredients into the final product.
+
+- Agent sprawl. Scene: Dog walker with ten tangled leads, one dog running off. His mark: PASS.
+
+- Inference cost. His mark: FAIL. His words: "it's just not immediately obvious what's going on... for some reason the doors are not there... weird and unrealistic. And then I'm not sure who's supposed to be saying what first... some kind of taximeter purple thing, with a bunch of coins sitting in front of it... The front of the car looks truncated as well... But the more important thing is it just isn't obvious that this is linked to the concept of inference cost."
+
+- Action layer. His mark: BORDERLINE FAIL. His words: BORDERLINE fail (first said borderline pass, then changed). Drawing faults on a familiar object: keys at the upper right of the keyboard are not fully formed and the space bar looks off. The meaning is okay.
+
+- Human on the loop. Scene: One cashier checking every item, or one person watching four self-checkouts and stepping in when needed. His mark: PASS.
+
+- Prompt engineering. Scene: At the hairdresser's, she shows her own phone and says "Chin length. Straight fringe. Like this." in a violet speech bubble. His mark: PASS. His words: Pass (second version, after his comment).
+
+- Insight Engineers. His mark: FAIL. His words: Likes the general concept (a bridge between two domains), but the scene is odd: why is a woman walking on a plank between two tables? The plank seems to hang in mid-air, and there are oddities where it meets the table legs.
+
+- Overclaiming. Scene: Decorator says "All done!" in front of a half-painted wall. His mark: PASS.
+
+- Triangulation. Scene: The same man measured barefoot, in platform boots and in a top hat, so you can see why the numbers differ. His mark: PASS. His words: Pass (second version, after his comment).
+
+- Skills. His mark: FAIL. His words: Doesn't show what makes a skill different from a prompt
+
+- LLM as a judge. His mark: FAIL. His words: Reads as a linear process. Can see the checkboxes, but not that work is scored against several criteria, with some passing, some failing.
+
+- Skills. Scene: A ticket labelled Prompt ("1 cake, please") opens a recipe binder labelled Skill, with tools and the cake. His mark: PASS. His words: Pass (second version, after his comment).
+
+THE 19 PICTURES TO JUDGE
+
+The pictures are on the pages that follow, one per page, each under its number.
+
+Picture 1. Idea: Text-to-SQL. What it means: Letting AI turn a question in plain words into a database query, so the number comes straight from the data and comes out the same every time. It's only as good as the data underneath.
+Picture 2. Idea: Benchmark contamination.
+Picture 3. Idea: Vector database.
+Picture 4. Idea: Grounding.
+Picture 5. Idea: Zero-shot prompting.
+Picture 6. Idea: Data drift.
+Picture 7. Idea: Loop engineering. What it means: Designing an automated cycle where AI does the work, scores it, fixes what fell short and scores it again, until it's good enough. It only works with a way out and scores you can trust.
+Picture 8. Idea: Model collapse. What it means: What happens when AI learns from AI: each generation copies the last, the unusual details vanish first, and everything drifts towards a bland average.
+Picture 9. Idea: Overfitting.
+Picture 10. Idea: Jailbreak.
+Picture 11. Idea: Prompt chaining.
+Picture 12. Idea: Watermarking.
+Picture 13. Idea: The Plausibility Trap. What it means: An AI answer with a polished, well-researched look and nothing solid underneath. The more convincing it looks, the less likely anyone is to check.
+Picture 14. Idea: Loop engineering. What it means: Designing an automated cycle where AI does the work, scores it, fixes what fell short and scores it again, until it's good enough. It only works with a way out and scores you can trust.
+Picture 15. Idea: Text-to-SQL. What it means: Letting AI turn a question in plain words into a database query, so the number comes straight from the data and comes out the same every time. It's only as good as the data underneath.
+Picture 16. Idea: AI slop. What it means: AI output made without care, attention or expertise. Even when the content is sound, the giveaways tell people nobody bothered, so they stop reading.
+Picture 17. Idea: Article: Speed is the moat.
+Picture 18. Idea: Model routing.
+Picture 19. Idea: Human in the loop. What it means: Putting a person into an AI process to check its work. It feels like the safe option, but people miss rare errors, so their real value lies elsewhere.
+
+Look closely at every picture, including hands, arms, what is held, which way things face, relative sizes, and whether the scene would really happen that way.
+
+Answer with one JSON array and nothing else, one object per picture, in order:
+[{"n": 1, "fit": 0-100, "slip": "none" or the one slip in at most 12 words, "slip_fails": 0-100, "p_pass": 0-100, "verdict": "pass" or "fail", "kind": "analogy" | "staging" | "drawing" | "trigger" | "other" | "none", "reason": "at most 25 words"}]
+fit is how well the scene maps onto the idea given its name (100 = at once). slip_fails is your probability, in percent, that he would fail the picture for that slip (0 if none). p_pass is your probability, in percent, that Lamine would pass the picture, taking both into account. verdict is pass when p_pass is 50 or more. kind is the main reason he would fail it (none if he would pass).
