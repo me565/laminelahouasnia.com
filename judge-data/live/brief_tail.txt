@@ -1,0 +1,5 @@
+Look closely at every picture, including hands, arms, what is held, which way things face, relative sizes, and whether the scene would really happen that way.
+
+Answer with one JSON array and nothing else, one object per picture, in order:
+[{"n": 1, "verdict": "pass" or "fail", "p_pass": 0 to 100, "kind": "analogy" | "staging" | "drawing" | "trigger" | "other" | "none", "reason": "at most 25 words"}]
+p_pass is your probability, in percent, that Lamine would pass the picture. verdict is pass when p_pass is 50 or more. kind is the main reason he would fail it (none if he would pass).
