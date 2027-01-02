@@ -1,0 +1,36 @@
+{
+ "date": "2027-01-02",
+ "batch": "batch-1798888640-y0NbbFms62v1HQfvuwp2",
+ "judge_cost": 0.85,
+ "cut_off": 62,
+ "row116 Deskilling": {
+  "a splitting the bill, dead phone": 70,
+  "b phone numbers then and now": 64,
+  "c handwriting": 48,
+  "shown": "a"
+ },
+ "row117 Data silo": {
+  "a three desks, repeating himself": 63,
+  "b jigsaw pieces in booths": 58,
+  "c three gardens": 28,
+  "shown": "a"
+ },
+ "row118 Technical debt": {
+  "a taped pipe": 63,
+  "b table on book stacks": 43,
+  "c chained extension leads": 51,
+  "shown": "a"
+ },
+ "row119 Edge case": {
+  "a ticket barriers and a double bass": 77,
+  "b ten-box name form": 26,
+  "c cat flap and a Great Dane": 42,
+  "shown": "a"
+ },
+ "row120 Single point of failure": {
+  "b only key down the drain": 62,
+  "c one bridge closed": 66,
+  "d fairy lights (redraw; first had lit and unlit bulbs mixed up)": 36,
+  "shown": "c"
+ }
+}
