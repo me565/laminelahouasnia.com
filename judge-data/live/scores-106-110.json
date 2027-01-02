@@ -56,8 +56,25 @@
    20,
    20
   ],
-  "shown": null,
-  "note": "none reached 62; three more to be drawn once"
+  "shown": "e",
+  "note": "none reached 62; three more to be drawn once",
+  "redraw 2 Jan": {
+   "d over her shoulder at a tablet": [
+    55,
+    55,
+    57
+   ],
+   "e approved vs actually use": [
+    71,
+    73,
+    73
+   ],
+   "f proud IT manager": [
+    56,
+    46,
+    56
+   ]
+  }
  },
  "row109 Catastrophic forgetting": {
   "a bookshelf": [
@@ -95,5 +112,12 @@
    15
   ],
   "shown": "a"
+ },
+ "his marks": {
+  "106": "pass",
+  "107": "pass",
+  "108": "pass",
+  "109": "pass",
+  "110": "pass"
  }
 }
