@@ -32,5 +32,13 @@
   "b angler and one big fish": 66,
   "d flipchart (redraw; first had solid dark hair)": 40,
   "shown": "b"
- }
+ },
+ "his marks": {
+  "121": "pass",
+  "122": "pass",
+  "123": "pass",
+  "124": "FAIL (meaning: a rollercoaster's drop is the thrill, not a let-down)",
+  "125": "pass"
+ },
+ "trial": "19 of 20 passed first time; pass mark 18"
 }
