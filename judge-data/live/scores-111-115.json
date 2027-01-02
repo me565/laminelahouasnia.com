@@ -1,0 +1,53 @@
+{
+ "date": "2027-01-02",
+ "batches": [
+  "batch-1798885975-TjGEntIEkWqqzmKeokXn",
+  "batch-1798887017-EOkBuvkV79O8TyTjlLrP"
+ ],
+ "judge_cost": 1.18,
+ "cut_off": 62,
+ "row111 Fine-tuning": {
+  "a guide dog": 80,
+  "b tailored suit": 42,
+  "c doctor to heart specialist": 64,
+  "shown": "a"
+ },
+ "row112 Bias in training data": {
+  "first set": {
+   "b gym pollster": 57,
+   "c short builder's doorway": 28,
+   "d white swans book (redraw, first had solid dark hair)": 59
+  },
+  "second set": {
+   "e swans, book on lap": 42,
+   "f gym pollster with tally": 33,
+   "g boy, woman doctor, poster of male doctors": 65
+  },
+  "shown": "g"
+ },
+ "row113 Explainability": {
+  "a referee and replay screen": 63,
+  "b mechanic and brake disc": 62,
+  "c driving test result": 20,
+  "shown": "a"
+ },
+ "row114 Vendor lock-in": {
+  "a printer and ink": 62,
+  "b power tools and battery": 13,
+  "d coffee pods (redraw, first had shopper merged into trolley)": 32,
+  "shown": "a"
+ },
+ "row115 Pilot purgatory": {
+  "first set": {
+   "a learner car side view": 42,
+   "b free samples, unopened shop": 37,
+   "c man in learner pool, lifeguard": 56
+  },
+  "second set": {
+   "d learner car front view": 62,
+   "e man in learner pool, children moving on": 69,
+   "f man on stabilisers": 64
+  },
+  "shown": "e"
+ }
+}
